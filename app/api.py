@@ -103,6 +103,7 @@ def _fail_orphaned_jobs() -> int:
 
 def _export_job_sync(job_id: str) -> None:
     try:
+        # export_job also sets data/publish_requested for the scheduled push task
         export_job_id(job_store, job_id)
     except Exception:  # noqa: BLE001
         logger.exception("Job sync export failed for %s", job_id)
