@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Prices · Equity Research</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260807b" />
+</head>
+<body>
+  {% set active_nav = 'prices' %}
+  {% include "partials/nav.html" %}
+  <main class="wrap wide">
+    <header class="row">
+      <div>
+        <p class="brand">Price ranges</p>
+        <p class="sub">Company · ticker · EV/EBITDA &amp; DCF bear / base / bull</p>
+      </div>
+      <div class="actions">
+        <a class="btn secondary" href="/">New research</a>
+      </div>
+    </header>
+
+    <p class="fine">
+      Latest completed research per ticker.
+      {% if with_prices is defined %}{{ with_prices }} of {{ rows|length }} with priced scenarios.{% endif %}
+      Missing cells mean that template did not produce a structured valuation (re-run equity / memo / valuation / deep to fill).
+    </p>
+
+    {% if rows %}
+    <div class="dash-table-wrap prices-wrap">
+      <table class="dash-table prices-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Ticker</th>
+            <th class="num">Spot</th>
+            <th class="num group-start" colspan="3">EV/EBITDA</th>
+            <th class="num group-start" colspan="3">DCF</th>
+          </tr>
+          <tr class="subhead">
+            <th></th>
+            <th></th>
+            <th></th>
+            <th class="num group-start">Bear</th>
+            <th class="num">Base</th>
+            <th class="num">Bull</th>
+            <th class="num group-start">Bear</th>
+            <th class="num">Base</th>
+            <th class="num">Bull</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td class="company-cell">
+              {% if r.report_href %}
+              <a class="link" href="{{ r.report_href }}">{{ r.company }}</a>
+              {% else %}
+              {{ r.company }}
+              {% endif %}
+            </td>
+            <td><a class="link" href="{{ r.href }}"><strong>{{ r.ticker }}</strong></a></td>
+            <td class="num">{% if r.spot is not none %}${{ '%.2f'|format(r.spot) }}{% else %}—{% endif %}</td>
+            <td class="num group-start">{% if r.ev_bear is not none %}${{ '%.2f'|format(r.ev_bear) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if r.ev_base is not none %}${{ '%.2f'|format(r.ev_base) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if r.ev_bull is not none %}${{ '%.2f'|format(r.ev_bull) }}{% else %}—{% endif %}</td>
+            <td class="num group-start">{% if r.dcf_bear is not none %}${{ '%.2f'|format(r.dcf_bear) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if r.dcf_base is not none %}${{ '%.2f'|format(r.dcf_base) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if r.dcf_bull is not none %}${{ '%.2f'|format(r.dcf_bull) }}{% else %}—{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="banner warn-soft">No completed research jobs yet. Run an equity-analyst note, memo, valuation, or deep dive, then refresh this page.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -171,12 +171,25 @@ def format_drivers_markdown(result: dict[str, Any]) -> str:
     lines = [
         "## Key driver analysis (quarterly)",
         "",
-        "Pearson / Spearman correlations of quarterly stock returns with fundamentals.",
-        "",
     ]
+    if not result.get("ok"):
+        lines.append(
+            "Insufficient historical quarterly data to establish statistically significant "
+            "factor correlations."
+        )
+        lines.append("")
+        return "\n".join(lines) + "\n"
+
+    lines.append(
+        "Pearson / Spearman correlations of quarterly stock returns with fundamentals."
+    )
+    lines.append("")
     drivers = result.get("drivers") or []
     if not drivers:
-        lines.append("_No driver statistics available._")
+        lines.append(
+            "Insufficient historical quarterly data to establish statistically significant "
+            "factor correlations."
+        )
         lines.append("")
         return "\n".join(lines) + "\n"
 

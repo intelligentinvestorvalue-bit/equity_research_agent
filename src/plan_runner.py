@@ -158,6 +158,15 @@ def _format_report(plan: ResearchPlan, ctx: ToolContext) -> str:
         lines.append(drv_md.rstrip())
         lines.append("")
 
+    if getattr(ctx, "associate", None) is not None and ctx.associate.get("markdown"):
+        from src.associate_engine import format_associate_markdown
+
+        # Skip standalone associate dump when the single-pass memo already covers it.
+        if not (ctx.memo and ctx.memo.get("markdown")):
+            assoc_md = ctx.associate.get("report_markdown") or format_associate_markdown(ctx.associate)
+            lines.append(assoc_md.rstrip())
+            lines.append("")
+
     if ctx.memo is not None and ctx.memo.get("markdown"):
         lines.append(ctx.memo["markdown"].rstrip())
         lines.append("")
@@ -212,47 +221,70 @@ def _format_report(plan: ResearchPlan, ctx: ToolContext) -> str:
 
     if ctx.sections is not None:
         meta = ctx.sections.get("meta") or {}
+        filing_date = meta.get("filing_date") or meta.get("reportDate") or "—"
+        form = meta.get("form") or meta.get("form_type") or "10-K"
+        accession = meta.get("accession_number") or meta.get("accession") or "—"
+        company_meta = meta.get("companyName") or meta.get("entityName") or "—"
+        ok = bool(ctx.sections.get("extraction_ok"))
+        c1 = int(ctx.sections.get("item_1_chars") or 0)
+        c1a = int(ctx.sections.get("item_1a_chars") or 0)
+        c7 = int(ctx.sections.get("item_7_chars") or 0)
         lines += [
             "## SEC filing" + cite(f"{plan.ticker} 10-K"),
-            f"- Extraction OK: {ctx.sections.get('extraction_ok')}",
-            f"- Item 1 chars: {ctx.sections.get('item_1_chars')}",
-            f"- Item 1A chars: {ctx.sections.get('item_1a_chars')}",
-            f"- Item 7 chars: {ctx.sections.get('item_7_chars')}",
-            f"- Meta: {meta}",
+            f"- Filing: {form} dated {filing_date} for {company_meta}",
+            f"- Accession: {accession}",
+            f"- Local extraction: {'succeeded' if ok else 'failed or incomplete'} "
+            f"(Item 1: {c1:,} chars; Item 1A: {c1a:,} chars; Item 7: {c7:,} chars)",
             "",
         ]
+        if not ok or min(c1, c1a, c7) == 0:
+            lines.append(
+                "- Note: one or more Item sections were empty locally; qualitative blocks may use "
+                "**[Web SEC Fallback]** synthesis tagged as such."
+            )
+            lines.append("")
 
     # Standalone business overview when memo did not run (or as qualitative companion)
     if ctx.nlp_business and not (ctx.memo and ctx.memo.get("markdown")):
         biz = (ctx.nlp_business.get("markdown") or "").strip()
-        if biz:
+        if biz and "No Item 1 Business text extracted" not in biz and "No text extracted" not in biz:
+            src = (
+                "_Source: **[Web SEC Fallback]** after local Item 1 extraction failed._"
+                if ctx.nlp_business.get("fallback")
+                else "_Source: latest 10-K Item 1 (Business), summarized locally._"
+            )
             lines += [
                 "## Company setup & business model",
                 "",
                 re.sub(r"^###\s+Item 1[^\n]*\n+", "", biz, count=1, flags=re.I).strip(),
                 "",
-                "_Source: latest 10-K Item 1 (Business), summarized locally._",
+                src,
                 "",
             ]
 
-    if ctx.nlp_business or ctx.nlp_1a or ctx.nlp_7:
-        lines += ["## Qualitative analysis (local LLM)", ""]
-        if ctx.nlp_business and (ctx.memo and ctx.memo.get("markdown")):
-            # Already embedded in Company setup; still keep a short pointer
-            lines.append(
-                f"_Item 1 Business summary mode: {(ctx.nlp_business or {}).get('mode')} "
-                f"(see Company setup & business model)._"
-            )
-            lines.append("")
-        elif ctx.nlp_business:
-            lines.append(ctx.nlp_business.get("markdown") or "")
-            lines.append("")
-        if ctx.nlp_1a:
-            lines.append(ctx.nlp_1a.get("markdown") or "")
-            lines.append("")
-        if ctx.nlp_7:
-            lines.append(ctx.nlp_7.get("markdown") or "")
-            lines.append("")
+    if (ctx.nlp_business or ctx.nlp_1a or ctx.nlp_7) and not (ctx.memo and ctx.memo.get("markdown")):
+        from src.nlp_engine import sanitize_public_markdown
+
+        memo_md = ((ctx.memo or {}).get("markdown") or "")
+        if "## SEC Qualitative Analysis" in memo_md:
+            pass  # already in institutional memo spine
+        else:
+            lines += ["## SEC Qualitative Analysis (Items 1, 1A, & 7)", ""]
+            if ctx.nlp_business:
+                md = sanitize_public_markdown((ctx.nlp_business.get("markdown") or "").strip())
+                if md and "No text extracted" not in md and "No Item 1 Business text extracted" not in md:
+                    lines.append(md)
+                    lines.append("")
+            if ctx.nlp_1a:
+                md = sanitize_public_markdown((ctx.nlp_1a.get("markdown") or "").strip())
+                if md and "No text extracted" not in md:
+                    lines.append(md)
+                    lines.append("")
+            if ctx.nlp_7:
+                md = sanitize_public_markdown((ctx.nlp_7.get("markdown") or "").strip())
+                if md and "No text extracted" not in md:
+                    lines.append(md)
+                    lines.append("")
 
     if ctx.errors:
         lines += ["## Run warnings", ""]
@@ -281,7 +313,10 @@ def run_planned_research(
     plan: ResearchPlan,
     progress: ProgressCb | None = None,
     think: ThinkCb | None = None,
+    llm_provider: str = "ollama",
 ) -> dict[str, Any]:
+    from src.llm_providers import normalize_provider, set_llm_provider, reset_llm_provider
+
     progress = progress or _noop
     think = think or _noop_think
     ticker = plan.ticker.upper().strip()
@@ -290,6 +325,43 @@ def run_planned_research(
     plan_queries: list[str] = []
     for sec in plan.enabled_sections():
         plan_queries.extend(sec.queries or [])
+    provider = normalize_provider(llm_provider)
+    token = set_llm_provider(provider)
+    try:
+        if provider == "google":
+            from src.llm_providers import google_available
+
+            if not google_available():
+                progress(
+                    "warn",
+                    "Google AI selected but GOOGLE_AI_API_KEY / GEMINI_API_KEY is missing — "
+                    "narrative sections will use sanitized rule-based prose (no Ollama fallback).",
+                )
+        return _run_planned_research_inner(
+            plan,
+            progress=progress,
+            think=think,
+            ticker=ticker,
+            started=started,
+            evidence=evidence,
+            plan_queries=plan_queries,
+            provider=provider,
+        )
+    finally:
+        reset_llm_provider(token)
+
+
+def _run_planned_research_inner(
+    plan: ResearchPlan,
+    *,
+    progress: ProgressCb,
+    think: ThinkCb,
+    ticker: str,
+    started: str,
+    evidence: EvidenceStore,
+    plan_queries: list[str],
+    provider: str,
+) -> dict[str, Any]:
     ctx = ToolContext(
         ticker=ticker,
         evidence=evidence,
@@ -298,18 +370,31 @@ def run_planned_research(
         plan_multiples=plan.multiples.model_dump() if getattr(plan, "multiples", None) else None,
         plan_goal=plan.goal or "",
         plan_queries=plan_queries,
+        llm_provider=provider,
     )
 
-    think("think", f"Executing approved plan for {ticker} ({plan.template}).")
+    think(
+        "think",
+        f"Executing approved plan for {ticker} ({plan.template}) via LLM provider `{provider}`.",
+    )
+
+    ctx.single_pass_memo = any(
+        "draft_memo_sections" in (s.tools or []) for s in plan.enabled_sections()
+    )
+    ctx.plan_template = getattr(plan, "template", "") or ""
 
     # Run tools section-by-section so search_web can use per-section queries
+    from src.job_control import JobCancelled, check_cancelled
+
     seen: set[str] = set()
     for sec in plan.enabled_sections():
+        check_cancelled()
         progress("plan", f"Section: {sec.title}")
         think("act", f"Running section `{sec.id}`: {sec.title}")
         ctx.active_section_id = sec.id
         ctx.active_section_queries = list(sec.queries or [])
         for name in sec.tools:
+            check_cancelled()
             # Dedupe non-web tools; allow search_web multiple times
             if name != "search_web" and name in seen:
                 continue
@@ -321,6 +406,8 @@ def run_planned_research(
                 continue
             try:
                 fn(ctx)
+            except JobCancelled:
+                raise
             except Exception as exc:  # noqa: BLE001
                 logger.exception("Tool %s failed", name)
                 ctx.errors.append(f"{name}: {exc}")
@@ -329,9 +416,11 @@ def run_planned_research(
     ctx.active_section_queries = []
 
     # Iterative gap-fill (Gemini-style think → act)
+    check_cancelled()
     loop_result = run_research_loop(plan, ctx, progress=progress, think=think)
     ctx.loop_result = loop_result  # type: ignore[attr-defined]
 
+    check_cancelled()
     progress("charts", "Rendering charts")
     think("act", "Building revenue/FCF, valuation, and peer charts.")
     charts_meta = generate_research_charts(
@@ -407,6 +496,9 @@ def run_planned_research(
 
     md = _format_report(plan, ctx)
     progress("critique", "Self-critique pass")
+    from src.job_control import check_cancelled
+
+    check_cancelled()
     think("think", "Reviewing draft for unsupported claims and fragile assumptions.")
     critique = critique_report(md, plan, ctx)
     md = critique.get("final_markdown") or md
@@ -447,6 +539,7 @@ def run_planned_research(
             "item_1a_mode": (ctx.nlp_1a or {}).get("mode"),
             "item_7_mode": (ctx.nlp_7 or {}).get("mode"),
             "ollama_up": nlp_engine_flag(),
+            "provider": provider,
         }
 
     progress("done", "Planned research complete")
@@ -454,6 +547,7 @@ def run_planned_research(
     return {
         "ticker": ticker,
         "mode": plan.mode,
+        "llm_provider": provider,
         "generated_at": started,
         "plan": plan.to_public_dict(),
         "quant": quant,
@@ -489,6 +583,6 @@ def run_planned_research(
 
 
 def nlp_engine_flag() -> bool:
-    from src.nlp_engine import ollama_available
+    from src.llm_providers import provider_available
 
-    return ollama_available()
+    return provider_available()

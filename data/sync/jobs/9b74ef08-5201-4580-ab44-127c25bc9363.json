@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-18T17:27:46.207510+00:00",
+  "job": {
+    "id": "9b74ef08-5201-4580-ab44-127c25bc9363",
+    "ticker": "KEEL",
+    "mode": "gems",
+    "goal": "",
+    "template": "gems",
+    "collaborative": false,
+    "llm_provider": "gemini_web",
+    "status": "completed",
+    "stage": "done",
+    "message": "Completed 3 Gem reports via gemini-web-pro",
+    "created_at": "2026-12-18T17:20:27.051294+00:00",
+    "finished_at": "2026-12-18T17:20:35.792395+00:00",
+    "plan": null,
+    "result": {
+      "kind": "gems",
+      "ticker": "KEEL",
+      "company_name": "Keel Infrastructure Corp.",
+      "job_id": "9b74ef08-5201-4580-ab44-127c25bc9363",
+      "llm_provider": "gemini_web",
+      "model": "gemini-web-pro",
+      "created_at": "2026-12-18T17:27:46.185187+00:00",
+      "goal": "",
+      "gem_reports": [
+        {
+          "id": "fundamental_deep_dive",
+          "name": "Fundamental Deep Dive & Sell-Side Analyst",
+          "short_title": "Fundamental Sell-Side",
+          "icon": "\ud83d\udcca",
+          "tagline": "Wall Street consensus variance, revenue segment models, earnings quality, and DCF triangulation.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Fundamental Deep Dive & Sell-Side Analyst\n\n*Analysis failed after 3 attempts: Gemini Web did not return a valid report for Fundamental Deep Dive & Sell-Side Analyst (extracted only 0 chars).*",
+          "pdf_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/fundamental_deep_dive.pdf",
+          "docx_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/fundamental_deep_dive.docx",
+          "md_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/fundamental_deep_dive.md",
+          "pdf_bytes_len": 2607,
+          "docx_bytes_len": 36838,
+          "error": "Gemini Web did not return a valid report for Fundamental Deep Dive & Sell-Side Analyst (extracted only 0 chars).",
+          "status": "failed",
+          "attempts": 3
+        },
+        {
+          "id": "forensic_accounting_bear",
+          "name": "Forensic Accounting & Red-Team Bear Case",
+          "short_title": "Forensic & Red-Team Bear",
+          "icon": "\ud83d\udd0d",
+          "tagline": "Accounting red flags, working capital anomalies, Altman Z-Score, and short-seller thesis.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Forensic Accounting & Red-Team Bear Case\n\n*Analysis failed after 3 attempts: Gemini Web did not return a valid report for Forensic Accounting & Red-Team Bear Case (extracted only 0 chars).*",
+          "pdf_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/forensic_accounting_bear.pdf",
+          "docx_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/forensic_accounting_bear.docx",
+          "md_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/forensic_accounting_bear.md",
+          "pdf_bytes_len": 2606,
+          "docx_bytes_len": 36838,
+          "error": "Gemini Web did not return a valid report for Forensic Accounting & Red-Team Bear Case (extracted only 0 chars).",
+          "status": "failed",
+          "attempts": 3
+        },
+        {
+          "id": "management_catalyst",
+          "name": "Management Governance & Catalyst Engine",
+          "short_title": "Governance & Catalysts",
+          "icon": "\ud83c\udfaf",
+          "tagline": "Executive compensation alignment, insider ownership, operational milestones, and catalyst calendar.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Management Governance & Catalyst Engine\n\n*Analysis failed after 3 attempts: Gemini Web did not return a valid report for Management Governance & Catalyst Engine (extracted only 0 chars).*",
+          "pdf_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/management_catalyst.pdf",
+          "docx_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/management_catalyst.docx",
+          "md_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/results/management_catalyst.md",
+          "pdf_bytes_len": 2599,
+          "docx_bytes_len": 36837,
+          "error": "Gemini Web did not return a valid report for Management Governance & Catalyst Engine (extracted only 0 chars).",
+          "status": "failed",
+          "attempts": 3
+        }
+      ],
+      "all_zip_url": "/gems/9b74ef08-5201-4580-ab44-127c25bc9363/all-reports.zip",
+      "report_count": 3,
+      "email_status": {
+        "sent": true,
+        "message": "Successfully emailed 3 individual PDF(s) to intelligentinvestorvalue@gmail.com",
+        "recipient": "intelligentinvestorvalue@gmail.com",
+        "pdf_count": 3,
+        "attached_files": [
+          "KEEL_fundamental_deep_dive.pdf",
+          "KEEL_forensic_accounting_bear.pdf",
+          "KEEL_management_catalyst.pdf"
+        ]
+      }
+    },
+    "error": null,
+    "thoughts": [
+      {
+        "ts": "2026-12-18T17:20:35.858778+00:00",
+        "kind": "think",
+        "message": "Initializing multi-Gem research for KEEL across 3 specialized Gem(s) using gemini-web-pro."
+      },
+      {
+        "ts": "2026-12-18T17:20:38.658753+00:00",
+        "kind": "act",
+        "message": "[Starting] Running Fundamental Deep Dive & Sell-Side Analyst (Fundamental Sell-Side) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:20:39.091917+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Fundamental Deep Dive & Sell-Side Analyst\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:20:43.392172+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:20:50.944784+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Fundamental Deep Dive & Sell-Side Analyst. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:21:34.303352+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 42s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:21:35.287475+00:00",
+        "kind": "think",
+        "message": "Gem 'Fundamental Deep Dive & Sell-Side Analyst' encountered an error on attempt 1/3 (Gemini Web did not return a valid report for Fundamental Deep Dive & Sell-Side Analyst (extracted only 0 chars).). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:21:55.301852+00:00",
+        "kind": "act",
+        "message": "[Starting] Running Forensic Accounting & Red-Team Bear Case (Forensic & Red-Team Bear) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:21:55.320083+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Forensic Accounting & Red-Team Bear Case\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:21:57.858475+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:22:05.915736+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Forensic Accounting & Red-Team Bear Case. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:22:53.154865+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 47s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:22:54.087228+00:00",
+        "kind": "think",
+        "message": "Gem 'Forensic Accounting & Red-Team Bear Case' encountered an error on attempt 1/3 (Gemini Web did not return a valid report for Forensic Accounting & Red-Team Bear Case (extracted only 0 chars).). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:23:14.101482+00:00",
+        "kind": "act",
+        "message": "[Starting] Running Management Governance & Catalyst Engine (Governance & Catalysts) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:23:14.132022+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Management Governance & Catalyst Engine\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:23:15.968686+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:23:22.096300+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Management Governance & Catalyst Engine. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:23:44.998368+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 22s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:23:46.159327+00:00",
+        "kind": "think",
+        "message": "Gem 'Management Governance & Catalyst Engine' encountered an error on attempt 1/3 (Gemini Web did not return a valid report for Management Governance & Catalyst Engine (extracted only 0 chars).). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:24:06.178821+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Fundamental Deep Dive & Sell-Side Analyst (Fundamental Sell-Side) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:24:06.213791+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Fundamental Deep Dive & Sell-Side Analyst\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:24:08.160039+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:24:16.174794+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Fundamental Deep Dive & Sell-Side Analyst. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:24:52.089227+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 35s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:24:52.853893+00:00",
+        "kind": "think",
+        "message": "Gem 'Fundamental Deep Dive & Sell-Side Analyst' encountered an error on attempt 2/3 (Gemini Web did not return a valid report for Fundamental Deep Dive & Sell-Side Analyst (extracted only 0 chars).). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:12.894752+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Forensic Accounting & Red-Team Bear Case (Forensic & Red-Team Bear) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:13.093908+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Forensic Accounting & Red-Team Bear Case\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:14.760803+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:21.011077+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Forensic Accounting & Red-Team Bear Case. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:30.189727+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 9s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:25:30.576606+00:00",
+        "kind": "think",
+        "message": "Gem 'Forensic Accounting & Red-Team Bear Case' encountered an error on attempt 2/3 (Gemini Web did not return a valid report for Forensic Accounting & Red-Team Bear Case (extracted only 0 chars).). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:50.591266+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Management Governance & Catalyst Engine (Governance & Catalysts) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:50.607221+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Management Governance & Catalyst Engine\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:52.249743+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:25:59.605677+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Management Governance & Catalyst Engine. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:26:25.486252+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 25s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:26:26.488587+00:00",
+        "kind": "think",
+        "message": "Gem 'Management Governance & Catalyst Engine' encountered an error on attempt 2/3 (Gemini Web did not return a valid report for Management Governance & Catalyst Engine (extracted only 0 chars).). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:26:46.521152+00:00",
+        "kind": "act",
+        "message": "[Attempt 3/3] Running Fundamental Deep Dive & Sell-Side Analyst (Fundamental Sell-Side) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:26:46.550749+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Fundamental Deep Dive & Sell-Side Analyst\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:26:48.210252+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:26:52.920281+00:00",
+        "kind": "act",
+        "message": "Switching Gemini Web mode from 'prompt_suggestion\nWrite engaging social captions' to '3.1 Pro'\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:26:55.387279+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Fundamental Deep Dive & Sell-Side Analyst. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:05.221403+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 9s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:27:05.755717+00:00",
+        "kind": "think",
+        "message": "[FAILED] Fundamental Deep Dive & Sell-Side Analyst failed after 3 attempts: Gemini Web did not return a valid report for Fundamental Deep Dive & Sell-Side Analyst (extracted only 0 chars).. Adding failed report to results."
+      },
+      {
+        "ts": "2026-12-18T17:27:06.202454+00:00",
+        "kind": "act",
+        "message": "[Attempt 3/3] Running Forensic Accounting & Red-Team Bear Case (Forensic & Red-Team Bear) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:06.228640+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Forensic Accounting & Red-Team Bear Case\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:07.870049+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:12.754741+00:00",
+        "kind": "act",
+        "message": "Switching Gemini Web mode from 'prompt_suggestion\nWrite engaging social captions' to '3.1 Pro'\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:15.136202+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Forensic Accounting & Red-Team Bear Case. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:24.325299+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 9s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:27:24.768725+00:00",
+        "kind": "think",
+        "message": "[FAILED] Forensic Accounting & Red-Team Bear Case failed after 3 attempts: Gemini Web did not return a valid report for Forensic Accounting & Red-Team Bear Case (extracted only 0 chars).. Adding failed report to results."
+      },
+      {
+        "ts": "2026-12-18T17:27:24.858622+00:00",
+        "kind": "act",
+        "message": "[Attempt 3/3] Running Management Governance & Catalyst Engine (Governance & Catalysts) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:24.877212+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Management Governance & Catalyst Engine\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:27.144608+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:32.286749+00:00",
+        "kind": "act",
+        "message": "Switching Gemini Web mode from 'prompt_suggestion\nWrite engaging social captions' to '3.1 Pro'\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:34.688183+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Management Governance & Catalyst Engine. Waiting for generation to complete\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:43.859463+00:00",
+        "kind": "think",
+        "message": "[DONE] Generation finished in 9s with 0 characters."
+      },
+      {
+        "ts": "2026-12-18T17:27:44.196850+00:00",
+        "kind": "think",
+        "message": "[FAILED] Management Governance & Catalyst Engine failed after 3 attempts: Gemini Web did not return a valid report for Management Governance & Catalyst Engine (extracted only 0 chars).. Adding failed report to results."
+      },
+      {
+        "ts": "2026-12-18T17:27:44.522863+00:00",
+        "kind": "act",
+        "message": "Dispatching 3 individual PDF report(s) to intelligentinvestorvalue@gmail.com\u2026"
+      },
+      {
+        "ts": "2026-12-18T17:27:46.152040+00:00",
+        "kind": "think",
+        "message": "Email successfully sent with 3 individual PDF attachment(s) to intelligentinvestorvalue@gmail.com."
+      },
+      {
+        "ts": "2026-12-18T17:27:46.176207+00:00",
+        "kind": "think",
+        "message": "Completed research for 3 Gem(s). Individual PDFs and Word files ready."
+      }
+    ]
+  },
+  "charts": []
+}

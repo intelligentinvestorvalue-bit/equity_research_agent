@@ -1,4 +1,4 @@
-"""Collaborative research planner: Ollama when available, else templates."""
+"""Collaborative research planner: active LLM provider when enabled, else templates."""
 
 from __future__ import annotations
 
@@ -7,10 +7,7 @@ import logging
 import re
 from typing import Any
 
-import httpx
-
-from src.config import settings
-from src.nlp_engine import ollama_available
+from src.llm_providers import generate, normalize_provider, provider_available
 from src.plan_schema import (
     PlanConstraints,
     PlanSection,
@@ -101,10 +98,10 @@ def build_template_plan(
 
     sections = sections_for_template(tid, ticker, company=company, goal=goal)
     # Income/valuation/memo collaborative plans should use deep execution mode for web/SEC tools
-    exec_mode = "fast" if tid == "fast" and mode == "fast" else ("deep" if tid in {"valuation", "deep", "income", "memo"} else mode)
+    exec_mode = "fast" if tid == "fast" and mode == "fast" else ("deep" if tid in {"valuation", "deep", "income", "memo", "equity"} else mode)
     if tid == "fast":
         exec_mode = "fast"
-    elif tid in {"valuation", "deep", "income", "memo"}:
+    elif tid in {"valuation", "deep", "income", "memo", "equity"}:
         exec_mode = "deep"
 
     from src.multiples import default_multiples
@@ -141,23 +138,13 @@ def _extract_json(text: str) -> dict[str, Any] | None:
             return None
 
 
-def _ollama_plan_json(ticker: str, mode: str, goal: str) -> dict[str, Any] | None:
+def _llm_plan_json(ticker: str, mode: str, goal: str, provider: str) -> dict[str, Any] | None:
     prompt = PLANNER_PROMPT.format(
         ticker=ticker.upper(),
         mode=mode,
         goal=goal.strip() or "(none — use a solid default equity plan)",
     )
-    url = f"{settings.ollama_base_url}/api/generate"
-    payload = {
-        "model": settings.ollama_model,
-        "prompt": prompt,
-        "stream": False,
-        "options": {"temperature": 0.2},
-    }
-    with httpx.Client(timeout=12.0) as client:
-        r = client.post(url, json=payload)
-        r.raise_for_status()
-        raw = (r.json() or {}).get("response", "")
+    raw = generate(prompt, provider)
     return _extract_json(raw)
 
 
@@ -176,6 +163,7 @@ _ALLOWED = {
     "get_earnings",
     "fetch_recent_filings",
     "analyze_drivers",
+    "analyze_associate",
     "draft_memo_sections",
     "search_web",
 }
@@ -226,7 +214,7 @@ def _coerce_plan(ticker: str, mode: str, goal: str, data: dict[str, Any]) -> Res
         mode=mode,
         sections=sections,
         constraints=PlanConstraints(mode=mode),
-        planner_mode="ollama",
+        planner_mode="llm",
     )
     plan.summary_markdown = plan_summary_markdown(plan)
     return plan
@@ -237,34 +225,38 @@ def generate_plan(
     mode: str = "deep",
     goal: str = "",
     template: str = "auto",
+    llm_provider: str | None = None,
 ) -> ResearchPlan:
-    """Build a research plan from a goal-based template (Ollama optional refine)."""
+    """Build a research plan from a goal-based template (LLM optional refine)."""
     import os
 
     mode = "fast" if (mode or "").lower() in {"fast"} else "deep"
     ticker = ticker.upper().strip()
     goal = (goal or "").strip()
     template = (template or "auto").strip().lower() or "auto"
+    provider = normalize_provider(llm_provider)
 
     built = build_template_plan(ticker, mode=mode, goal=goal, template=template)
 
-    # Optional Ollama refine only for generic deep/auto paths
+    # Optional LLM refine only for generic deep/auto paths
     if os.getenv("OLLAMA_PLANNER", "").strip() not in {"1", "true", "yes"}:
+        # Also allow LLM_PLANNER=1 for Google/Ollama refine under selected provider
+        if os.getenv("LLM_PLANNER", "").strip() not in {"1", "true", "yes"}:
+            return built
+    if built.template in {"valuation", "income", "memo", "equity"}:
         return built
-    if built.template in {"valuation", "income", "memo"}:
-        return built
-    if not ollama_available():
+    if not provider_available(provider):
         return built
 
     try:
-        data = _ollama_plan_json(ticker, built.mode, goal or built.goal)
+        data = _llm_plan_json(ticker, built.mode, goal or built.goal, provider)
         if data:
             coerced = _coerce_plan(ticker, built.mode, goal or built.goal, data)
             coerced.template = built.template
             coerced.assumptions = built.assumptions
             return coerced
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Ollama planner failed (%s); using template", exc)
+        logger.warning("LLM planner failed (%s); using template", exc)
 
     return built
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{{ ticker }} · Equity dossier</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20260724" />
+  <link rel="stylesheet" href="/static/styles.css?v=20260822" />
 </head>
 <body>
   {% include "partials/nav.html" %}
@@ -18,6 +18,7 @@
         <a class="btn" href="/?ticker={{ ticker }}&amp;from_scratch=1">Re-run from scratch</a>
         <a class="btn secondary" href="/?ticker={{ ticker }}">New run (use cache)</a>
         {% if latest_pack_id %}
+        <a class="btn secondary" href="/jobs/{{ latest_pack_id }}/report.pdf?disposition=inline" target="_blank">View full pack PDF</a>
         <a class="btn secondary" href="/jobs/{{ latest_pack_id }}/report">Open full pack</a>
         {% endif %}
         <a class="btn secondary" href="/dashboard">Dashboard</a>
@@ -29,10 +30,20 @@
       <div class="template-menu" role="tablist">
         {% for m in menu %}
           {% if m.href %}
-          <a class="template-menu-item {% if m.id == 'all' %}accent{% endif %}" href="{{ m.href }}">
-            <strong>{{ m.label }}</strong>
-            <span class="muted">{{ m.status }}{% if m.created_at %} · {{ m.created_at[:16].replace('T',' ') }}{% endif %}</span>
-          </a>
+          <div class="template-menu-item {% if m.id == 'all' %}accent{% endif %}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+              <a class="link-overlay" href="{{ m.href }}" style="color: inherit; text-decoration: none;">
+                <strong>{{ m.label }}</strong>
+              </a>
+              <div class="actions" style="margin:0; gap:0.25rem;">
+                <a class="btn compact" href="{{ m.pdf_inline_href }}" target="_blank" title="View {{ m.label }} PDF report in browser">View PDF</a>
+                <a class="btn secondary compact" href="{{ m.pdf_download_href }}" title="Download {{ m.label }} PDF report">PDF</a>
+              </div>
+            </div>
+            <span class="muted" style="display:block; margin-top: 0.35rem;">
+              {{ m.status }}{% if m.created_at %} · {{ m.created_at[:16].replace('T',' ') }}{% endif %}
+            </span>
+          </div>
           {% else %}
           <div class="template-menu-item missing">
             <strong>{{ m.label }}</strong>
@@ -53,9 +64,17 @@
       <p class="scenario-label">Job history</p>
       <ul class="recent-list">
         {% for j in jobs %}
-        <li>
-          <a class="link" href="{{ j.href }}">{{ j.template }}</a>
-          <span class="muted">{{ j.status }} · {{ j.created_at[:16] }}</span>
+        <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0;">
+          <div>
+            <a class="link" href="{{ j.href }}">{{ j.template_label or j.template }}</a>
+            <span class="muted">· {{ j.status }} · {{ j.created_at[:16] }}</span>
+          </div>
+          {% if j.status == 'completed' %}
+          <div class="actions" style="margin: 0; gap: 0.25rem;">
+            <a class="btn secondary compact" href="{{ j.pdf_inline_href }}" target="_blank">View PDF</a>
+            <a class="btn secondary compact" href="{{ j.pdf_download_href }}">Download PDF</a>
+          </div>
+          {% endif %}
         </li>
         {% endfor %}
       </ul>

@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-10-09T04:34:30.851116+00:00",
+  "job": {
+    "id": "0a9b3ad6-e270-4343-ac24-b2b62a64bebb",
+    "ticker": "FIG",
+    "mode": "gems",
+    "goal": "",
+    "template": "gems",
+    "collaborative": false,
+    "llm_provider": "gemini_web",
+    "status": "failed",
+    "stage": "error",
+    "message": "Interrupted by app restart while running (researching: Google Deep Research actively analyzing web sources for Technical Analysis & Quantitative Factor Desk (2m elapsed)\u2026). Re-run the ticker to continue.",
+    "created_at": "2026-10-09T01:20:27.046445+00:00",
+    "finished_at": "2026-10-09T04:34:30.658304+00:00",
+    "plan": null,
+    "result": null,
+    "error": "Interrupted by app restart while running (researching: Google Deep Research actively analyzing web sources for Technical Analysis & Quantitative Factor Desk (2m elapsed)\u2026). Re-run the ticker to continue.",
+    "thoughts": [
+      {
+        "ts": "2026-10-09T03:29:45.475933+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:29:47.211875+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Technical Analysis & Quantitative Factor Desk. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:31:49.254735+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Technical Analysis & Quantitative Factor Desk\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:35:50.442686+00:00",
+        "kind": "think",
+        "message": "Gem 'Technical Analysis & Quantitative Factor Desk' encountered an error on attempt 1/3 (Google Gemini encountered an error while researching Technical Analysis & Quantitative Factor Desk. The report generation was aborted by Google backend.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:36:10.480134+00:00",
+        "kind": "act",
+        "message": "[Starting] Running Regulatory, Legal, Antitrust & ESG Risk Auditor (Regulatory & Legal Auditor) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:36:10.503369+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Regulatory, Legal, Antitrust & ESG Risk Auditor\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:36:12.000723+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:36:19.102848+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:36:20.749749+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Regulatory, Legal, Antitrust & ESG Risk Auditor. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:38:21.047388+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Regulatory, Legal, Antitrust & ESG Risk Auditor\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:45:32.071320+00:00",
+        "kind": "think",
+        "message": "Gem 'Regulatory, Legal, Antitrust & ESG Risk Auditor' encountered an error on attempt 1/3 (Google Gemini encountered an error while researching Regulatory, Legal, Antitrust & ESG Risk Auditor. The report generation was aborted by Google backend.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:45:52.103222+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Fundamental Deep Dive & Sell-Side Analyst (Fundamental Sell-Side) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:45:52.146070+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Fundamental Deep Dive & Sell-Side Analyst\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:45:53.618135+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:46:00.693382+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:46:02.363018+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Fundamental Deep Dive & Sell-Side Analyst. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:46:35.535472+00:00",
+        "kind": "think",
+        "message": "Gem 'Fundamental Deep Dive & Sell-Side Analyst' encountered an error on attempt 2/3 (Google Gemini rejected prompt for Fundamental Deep Dive & Sell-Side Analyst with account error. An existing Deep Research task may still be running in the background.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:46:55.549723+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running High-Growth & Tech Equity Investor (Growth & Tech Investor) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:46:55.565349+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for High-Growth & Tech Equity Investor\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:46:57.292437+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:47:04.307947+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:47:06.054450+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to High-Growth & Tech Equity Investor. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:47:28.975204+00:00",
+        "kind": "think",
+        "message": "Gem 'High-Growth & Tech Equity Investor' encountered an error on attempt 2/3 (Google Gemini rejected prompt for High-Growth & Tech Equity Investor with account error. An existing Deep Research task may still be running in the background.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:47:49.009489+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Quality & Value Compounder (Quality Compounder) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:47:49.056374+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Quality & Value Compounder\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:47:50.598078+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:47:57.765228+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:47:59.591048+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Quality & Value Compounder. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:48:14.588700+00:00",
+        "kind": "think",
+        "message": "Gem 'Quality & Value Compounder' encountered an error on attempt 2/3 (Google Gemini rejected prompt for Quality & Value Compounder with account error. An existing Deep Research task may still be running in the background.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:48:34.611123+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Forensic Accounting & Red-Team Bear Case (Forensic & Red-Team Bear) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:48:34.637486+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Forensic Accounting & Red-Team Bear Case\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:48:36.089635+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:48:43.120571+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:48:44.740032+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Forensic Accounting & Red-Team Bear Case. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:49:09.915066+00:00",
+        "kind": "think",
+        "message": "Gem 'Forensic Accounting & Red-Team Bear Case' encountered an error on attempt 2/3 (Google Gemini rejected prompt for Forensic Accounting & Red-Team Bear Case with account error. An existing Deep Research task may still be running in the background.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:49:29.934731+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Management Governance & Catalyst Engine (Governance & Catalysts) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:49:29.959880+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Management Governance & Catalyst Engine\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:49:31.952466+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:49:39.322390+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:49:40.974970+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Management Governance & Catalyst Engine. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:51:41.066363+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Management Governance & Catalyst Engine\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:59:12.070563+00:00",
+        "kind": "think",
+        "message": "Gem 'Management Governance & Catalyst Engine' encountered an error on attempt 2/3 (Google Gemini encountered an error while researching Management Governance & Catalyst Engine. The report generation was aborted by Google backend.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:59:32.100687+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Institutional Flows & Options Execution (Options & Institutional Flows) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:59:32.145927+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Institutional Flows & Options Execution\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:59:34.102761+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T03:59:41.344143+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T03:59:43.012671+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Institutional Flows & Options Execution. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:01:43.525895+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Institutional Flows & Options Execution\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:09:44.927037+00:00",
+        "kind": "think",
+        "message": "Gem 'Institutional Flows & Options Execution' encountered an error on attempt 2/3 (Google Gemini encountered an error while researching Institutional Flows & Options Execution. The report generation was aborted by Google backend.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:10:04.961604+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Industry Structure, Porter's 5 Forces & Peer Benchmarking (Competitive & Peers) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:10:05.009290+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Industry Structure, Porter's 5 Forces & Peer Benchmarking\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:10:06.636027+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:10:13.614047+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T04:10:15.549558+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Industry Structure, Porter's 5 Forces & Peer Benchmarking. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:12:17.556455+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Industry Structure, Porter's 5 Forces & Peer Benchmarking\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:12:58.279033+00:00",
+        "kind": "think",
+        "message": "Gem 'Industry Structure, Porter's 5 Forces & Peer Benchmarking' encountered an error on attempt 2/3 (Google Gemini encountered an error while researching Industry Structure, Porter's 5 Forces & Peer Benchmarking. The report generation was aborted by Google backend.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:13:18.299502+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Macroeconomic, Interest Rates & Geopolitical Strategist (Macro & Geopolitics) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:13:18.315128+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Macroeconomic, Interest Rates & Geopolitical Strategist\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:13:20.038340+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:13:27.171314+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T04:13:28.876448+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Macroeconomic, Interest Rates & Geopolitical Strategist. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:13:43.803083+00:00",
+        "kind": "think",
+        "message": "Gem 'Macroeconomic, Interest Rates & Geopolitical Strategist' encountered an error on attempt 2/3 (Google Gemini rejected prompt for Macroeconomic, Interest Rates & Geopolitical Strategist with account error. An existing Deep Research task may still be running in the background.). Deferring to retry queue to try another Gem first. Cooling off 20s\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:14:03.833620+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Dividend Safety & Total Shareholder Yield Specialist (Dividends & Capital Return) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:14:03.891039+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Dividend Safety & Total Shareholder Yield Specialist\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:14:05.459326+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:14:12.630094+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T04:14:14.309899+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Dividend Safety & Total Shareholder Yield Specialist. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:15:56.188848+00:00",
+        "kind": "act",
+        "message": "Deep research plan synthesized. Launching autonomous web research\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:15:59.380056+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Dividend Safety & Total Shareholder Yield Specialist\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:20:14.533056+00:00",
+        "kind": "think",
+        "message": "Google Deep Research completed for Dividend Safety & Total Shareholder Yield Specialist. Extracting institutional report\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:20:47.434995+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 32848 characters from Google Deep Research on Gemini Web for Dividend Safety & Total Shareholder Yield Specialist."
+      },
+      {
+        "ts": "2026-10-09T04:20:51.461905+00:00",
+        "kind": "think",
+        "message": "\u2713 Dividend Safety & Total Shareholder Yield Specialist successfully completed on attempt 2/3."
+      },
+      {
+        "ts": "2026-10-09T04:20:51.473873+00:00",
+        "kind": "act",
+        "message": "[Attempt 2/3] Running Technical Analysis & Quantitative Factor Desk (Technicals & Quant Momentum) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:20:51.492823+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Technical Analysis & Quantitative Factor Desk\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:20:53.651535+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:21:01.170975+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-09T04:21:03.220413+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Technical Analysis & Quantitative Factor Desk. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:21:45.978886+00:00",
+        "kind": "act",
+        "message": "Deep research plan synthesized. Launching autonomous web research\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:21:49.358315+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Technical Analysis & Quantitative Factor Desk\u2026"
+      },
+      {
+        "ts": "2026-10-09T04:34:30.834162+00:00",
+        "kind": "gap",
+        "message": "Interrupted by app restart while running (researching: Google Deep Research actively analyzing web sources for Technical Analysis & Quantitative Factor Desk (2m elapsed)\u2026). Re-run the ticker to continue."
+      }
+    ]
+  },
+  "charts": []
+}

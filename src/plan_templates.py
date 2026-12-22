@@ -11,17 +11,22 @@ TEMPLATES: dict[str, dict[str, Any]] = {
     "auto": {
         "id": "auto",
         "label": "Auto (from goal)",
-        "description": "Pick valuation / income / deep / memo / fast from your goal text",
+        "description": "Pick equity / memo / valuation / income / deep / fast from your goal text",
     },
     "all": {
         "id": "all",
         "label": "All templates (full pack)",
-        "description": "Run memo + valuation + deep + income + fast for one equity; view each in its own tab",
+        "description": "Run equity-analyst MD note + memo + valuation + deep + income + fast; each in its own tab",
     },
     "memo": {
         "id": "memo",
         "label": "Institutional deep dive (memo)",
         "description": "Thesis memo: KPIs, EV/EBITDA + DCF, peers, catalysts, falsifiers, earnings, drivers",
+    },
+    "equity": {
+        "id": "equity",
+        "label": "Equity analyst (MD note)",
+        "description": "Managing Director single-pass note: table-first segments, WACC, DCF matrix, peer comps, kill switches",
     },
     "valuation": {
         "id": "valuation",
@@ -46,11 +51,11 @@ TEMPLATES: dict[str, dict[str, Any]] = {
 }
 
 # Templates included in a full-pack run (order = UI tab order)
-PACK_TEMPLATE_IDS: list[str] = ["memo", "valuation", "deep", "income", "fast"]
+PACK_TEMPLATE_IDS: list[str] = ["equity", "memo", "valuation", "deep", "income", "fast"]
 
 
 def list_templates() -> list[dict[str, Any]]:
-    order = ["all", "auto", "memo", "valuation", "deep", "income", "fast"]
+    order = ["all", "auto", "equity", "memo", "valuation", "deep", "income", "fast"]
     return [TEMPLATES[k] for k in order if k in TEMPLATES]
 
 
@@ -63,6 +68,14 @@ def infer_template_from_goal(goal: str, mode: str = "deep") -> str:
         return "fast"
 
     all_kw = ("all templates", "full pack", "every template", "run all", "complete pack")
+    equity_kw = (
+        "equity analyst",
+        "md note",
+        "managing director",
+        "table-first",
+        "segment teardown",
+        "kill switch",
+    )
     memo_kw = (
         "memo",
         "thesis",
@@ -91,6 +104,8 @@ def infer_template_from_goal(goal: str, mode: str = "deep") -> str:
 
     if any(k in g for k in all_kw):
         return "all"
+    if any(k in g for k in equity_kw):
+        return "equity"
     if any(k in g for k in memo_kw):
         return "memo"
     if any(k in g for k in valuation_kw):
@@ -116,21 +131,19 @@ def resolve_template_id(template: str | None, goal: str = "", mode: str = "deep"
 
 
 def _company_queries(ticker: str, company: str | None, goal: str) -> tuple[list[str], list[str]]:
-    """Analyst-focused and driver-focused query packs."""
-    name = company or ticker
+    """Analyst-focused and driver-focused query packs (topics only; tool wraps with company)."""
     goal = (goal or "").strip()
     analyst = [
-        f"{ticker} analyst price target",
-        f"{name} stock rating OR consensus OR upgrade OR downgrade",
+        "stock analyst price target OR consensus",
+        "stock rating OR upgrade OR downgrade OR wall street",
     ]
     drivers = [
-        f"{name} {ticker} outlook OR catalyst OR commodity OR uranium OR rare earth OR vanadium",
-        f"{ticker} sector drivers OR market demand",
+        "outlook OR catalyst OR commodity OR demand drivers",
+        "sector drivers OR market demand OR competitive position",
     ]
     if goal:
-        # Peel commodity-ish tokens from goal into driver queries
-        drivers.insert(0, f"{ticker} {goal}")
-        analyst.append(f"{ticker} {goal} analyst")
+        drivers.insert(0, goal)
+        analyst.append(f"{goal} analyst view")
     return analyst[:3], drivers[:3]
 
 
@@ -244,7 +257,7 @@ def income_sections(ticker: str, company: str | None = None, goal: str = "") -> 
             title="Recent news & catalysts",
             tools=["search_web"],
             notes="Near-term events that could spoil a short-premium thesis",
-            queries=[f"{ticker} news", f"{name} earnings OR catalyst"],
+            queries=["stock news OR headline risk", "earnings OR catalyst OR guidance"],
             enabled=True,
         ),
         PlanSection(
@@ -312,14 +325,14 @@ def memo_sections(ticker: str, company: str | None = None, goal: str = "") -> li
             title="(6a) Street / narrative web",
             tools=["search_web"],
             notes="Analyst targets, thesis debates, guidance headlines",
-            queries=analyst_q + [f"{ticker} guidance OR investor day OR catalyst"],
+            queries=analyst_q + ["guidance OR investor day OR catalyst"],
         ),
         PlanSection(
             id="web_drivers",
             title="(6b) Drivers & proxies",
             tools=["search_web"],
             notes="Operating KPIs, contracts, refinancing, sector drivers",
-            queries=driver_q + [f"{name} {ticker} backlog OR contract OR refinancing OR leverage"],
+            queries=driver_q + ["backlog OR contract OR refinancing OR leverage"],
         ),
         PlanSection(
             id="sec_fetch",
@@ -352,6 +365,12 @@ def memo_sections(ticker: str, company: str | None = None, goal: str = "") -> li
             notes="Guidance cues and operating commentary",
         ),
         PlanSection(
+            id="associate",
+            title="(7e2) Associate forensics — segments, ops, credit, guidance",
+            tools=["analyze_associate"],
+            notes="Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+        ),
+        PlanSection(
             id="scenario_ranges",
             title="(7f) Headwind / tailwind price ranges",
             tools=["build_scenario_ranges"],
@@ -379,7 +398,10 @@ def memo_sections(ticker: str, company: str | None = None, goal: str = "") -> li
             id="memo",
             title="(9) Thesis memo sections",
             tools=["draft_memo_sections"],
-            notes="Exec summary, variant perception, catalysts, falsifiers, limitations",
+            notes=(
+                "Lead-analyst memo: rating + blended PT, variant perception, segment forensics, "
+                "credit/leases, UFCF DCF + comps, catalysts & falsifiers"
+            ),
         ),
     ]
 
@@ -393,6 +415,19 @@ def fast_sections(ticker: str, company: str | None = None, goal: str = "") -> li
     return sections
 
 
+def equity_sections(ticker: str, company: str | None = None, goal: str = "") -> list[PlanSection]:
+    """Managing Director equity-analyst note (table-first single pass)."""
+    sections = memo_sections(ticker, company, goal)
+    for sec in sections:
+        if sec.id == "memo":
+            sec.title = "(9) MD equity-analyst note"
+            sec.notes = (
+                "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, "
+                "peer comps, 3x3 grid, catalyst kill switches"
+            )
+    return sections
+
+
 def sections_for_template(
     template_id: str,
     ticker: str,
@@ -400,13 +435,14 @@ def sections_for_template(
     company: str | None = None,
     goal: str = "",
 ) -> list[PlanSection]:
-    tid = template_id if template_id in {"valuation", "deep", "income", "fast", "memo"} else "deep"
+    tid = template_id if template_id in {"valuation", "deep", "income", "fast", "memo", "equity"} else "deep"
     builders = {
         "valuation": valuation_sections,
         "deep": deep_sections,
         "income": income_sections,
         "fast": fast_sections,
         "memo": memo_sections,
+        "equity": equity_sections,
     }
     return builders[tid](ticker, company, goal)
 
@@ -416,6 +452,7 @@ def default_goal_for_template(template_id: str, goal: str = "") -> str:
         return goal.strip()
     defaults = {
         "all": "Full research pack across all templates",
+        "equity": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
         "memo": "Institutional deep dive: thesis, priced-in scenarios, catalysts, falsifiers",
         "valuation": "Estimate intrinsic value under base / bull / bear scenarios",
         "deep": "Deep diligence: fundamentals, DCF, web, 10-K risks & MD&A",

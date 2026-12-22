@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-08-11T19:56:35.897602+00:00",
+  "job": {
+    "id": "a654fb37-4639-4925-80ce-ad37cab2e001",
+    "ticker": "BCML",
+    "mode": "deep",
+    "goal": "Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).",
+    "template": "all",
+    "collaborative": false,
+    "llm_provider": "ollama",
+    "status": "failed",
+    "stage": "error",
+    "message": "Interrupted by app restart while running (memo: [valuation] Drafting memo thesis sections for BCML). Re-run the ticker to continue.",
+    "created_at": "2026-08-11T18:34:48.313572+00:00",
+    "finished_at": "2026-08-11T19:56:35.823768+00:00",
+    "plan": null,
+    "result": {
+      "kind": "pack",
+      "ticker": "BCML",
+      "template": "all",
+      "template_reports": [
+        {
+          "id": "memo",
+          "label": "Institutional deep dive (memo)",
+          "status": "completed",
+          "report_markdown": "# BCML \u2014 Planned Research Report\n\n> Not investment advice. Local research draft only.\n\n**Goal:** Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).\n**Mode:** deep\n**Template:** memo\n**Planner:** template\n\n## Plan executed\n\n- **(1) Snapshot, KPIs & capital structure** (`fundamentals`): get_fundamentals\n  - Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).\n- **(2) EV/EBITDA priced-in scenarios** (`multiples`): run_ev_ebitda\n  - Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n- **(3) DCF cross-check** (`valuation`): run_dcf\n  - FCF DCF as second valuation lens vs multiples\n- **(4) Peer & factor comps** (`peers`): get_peer_comps\n  - Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n- **(5) Earnings & surprise history** (`earnings`): get_earnings\n  - EPS estimate vs actual vs 1-day move when available\n- **(6a) Street / narrative web** (`web_analysts`): search_web\n  - Analyst targets, thesis debates, guidance headlines\n- **(6b) Drivers & proxies** (`web_drivers`): search_web\n  - Operating KPIs, contracts, refinancing, sector drivers\n- **(7a) SEC 10-K intake** (`sec_fetch`): fetch_10k\n  - Latest 10-K for business, risks, and MD&A\n- **(7b) Recent 10-Q / 8-K headlines** (`recent_filings`): fetch_recent_filings\n  - Catalyst calendar inputs \u2014 meta only, not full parse\n- **(7c) Business overview (Item 1)** (`business`): summarize_item_1\n  - Company setup & business model from 10-K Item 1\n- **(7d) Risk factors (Item 1A)** (`risks`): summarize_item_1a\n  - Falsification inputs from filing risks\n- **(7e) MD&A (Item 7)** (`mda`): summarize_item_7\n  - Guidance cues and operating commentary\n- **(7f) Headwind / tailwind price ranges** (`scenario_ranges`): build_scenario_ranges\n  - Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n- **(7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`): run_altman_z\n  - Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n- **(8) Quarterly driver correlations** (`drivers`): analyze_drivers\n  - Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n- **(9) Thesis memo sections** (`memo`): draft_memo_sections\n  - Wall Street forensic memo: exec/thesis, quality of earnings, financial health, valuation assumptions, variant perception, catalysts, falsifiers, limitations\n\n## Fundamentals [S1]\n- Company: BayCom Corp\n- Sector / industry: Financial Services / Banks - Regional\n- Price: 31.27\n- 52-week range: $26.78 \u2013 $34.98\n- Market cap: $341.13M\n- Enterprise value: $198.49M\n- Shares outstanding: 10.91M\n- Beta: 0.296\n- Book equity: $338.55M\n- Revenue (latest): $101.36M\n- EBITDA (latest): \u2014\n- Free cash flow (latest): $30.09M\n- Operating income: \u2014\n- Operating margin: \u2014\n- EV / EBITDA: \u2014\n- ROIC: \u2014\n- FCF yield: 8.8%\n- Debt / Equity: 0.06611943737188158\n- FCF / share: $2.76\n- Revenue / share: $9.29\n\n### Capital structure\n- Cash: $26.79M\n- Short-term debt: \u2014\n- Long-term debt: $8.73M\n- Total debt (reported, may include leases): $22.39M\n- Funded financial debt (bonds/bank): $8.73M\n- Lease liabilities (ASC 842 / capital leases): $13.66M\n- Net debt (total \u2212 cash): -$4.40M\n- Funded net debt (funded \u2212 cash): -$18.06M\n- Net debt / EBITDA (reported): \u2014\n- Funded net debt / EBITDA: \u2014\n- Working capital: \u2014\n- Total assets: $2.59B\n- Total liabilities: $2.26B\n- Retained earnings: $178.90M\n- Current ratio: \u2014\n\n### Growth\n- Revenue CAGR: 0.2%\n- FCF CAGR: -8.1%\n- Latest revenue YoY: 4.4%\n- Latest FCF YoY: 5.0%\n\n### Market expectations (yfinance, sparse)\n- Mean target: $32.00\n- Target range: $32.00 \u2013 $32.00\n- Recommendation: hold\n\n_Consensus revenue/EBITDA forecasts are often unavailable via free feeds; treat targets as point-in-time only._\n\n### Historical KPIs (multi-year)\n\n| Year | Revenue | OCF | Capex | FCF | EBITDA | LT debt | Cash | Net debt | Net income |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| 2025 | $101.36M | $31.83M | $1.75M | $30.09M | \u2014 | $8.73M | $26.79M | -$18.06M | $23.93M |\n| 2024 | $97.14M | $30.36M | $1.70M | $28.66M | \u2014 | $72.38M | $23.39M | $48.99M | $23.61M |\n| 2023 | $104.45M | $30.80M | $2.12M | $28.68M | \u2014 | $72.45M | $19.15M | $53.30M | $27.43M |\n| 2022 | $100.89M | $39.61M | $843.00K | $38.77M | \u2014 | $72.19M | $29.22M | $42.97M | $23.73M |\n\n## Charts\n\n### Revenue & FCF history\n![Revenue & FCF history](/charts/BCML_memo_revenue_fcf.png)\n\n### DCF scenario prices\n![DCF scenario prices](/charts/BCML_memo_dcf_scenarios.png)\n\n### Base-case FCF path\n![Base-case FCF path](/charts/BCML_memo_base_fcf_path.png)\n\n### EV/EBITDA scenario prices\n![EV/EBITDA scenario prices](/charts/BCML_memo_ev_ebitda_scenarios.png)\n\n### Headwind/tailwind price ranges\n![Headwind/tailwind price ranges](/charts/BCML_memo_scenario_ranges.png)\n\n### Normalized price vs peers\n![Normalized price vs peers](/charts/BCML_memo_peers_normalized.png)\n\n## DCF valuation (base / bull / bear) [S3]\n\n> Simplified revenue->FCF DCF. Not investment advice; assumptions are editable heuristics.\n\n- Spot price: $31.27\n- Base revenue: $101.36M\n- Shares: 10.91M\n- Net debt (Debt\u2212Cash): -$4.40M\n\n- Lease liabilities (not in funded DCF bridge): $13.66M\n- Reported net debt (incl. leases): -$4.40M\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">Growth</th><th class=\"num\">FCF margin</th><th class=\"num\">WACC</th><th class=\"num\">Term. g</th><th class=\"num\">Equity value</th><th class=\"num\">Share price</th><th class=\"num\">Upside</th></tr></thead><tbody><tr><td>bear</td><td class=\"num\">-2.6%</td><td class=\"num\">20.0%</td><td class=\"num\">12.0%</td><td class=\"num\">1.5%</td><td class=\"num\">$169.51M</td><td class=\"num\">$15.54</td><td class=\"num\">-50.3%</td></tr><tr><td>base</td><td class=\"num\">4.4%</td><td class=\"num\">25.0%</td><td class=\"num\">10.0%</td><td class=\"num\">2.5%</td><td class=\"num\">$378.95M</td><td class=\"num\">$34.74</td><td class=\"num\">11.1%</td></tr><tr><td>bull</td><td class=\"num\">11.4%</td><td class=\"num\">28.0%</td><td class=\"num\">9.0%</td><td class=\"num\">3.0%</td><td class=\"num\">$697.85M</td><td class=\"num\">$63.97</td><td class=\"num\">104.6%</td></tr></tbody></table></div>\n\n### Assumption notes\n- Base revenue growth seeded from historical rate (4.4%).\n\n\n### Base-case projected FCF\n\n- Year 1: revenue $105.77M, FCF $26.44M (PV $24.04M)\n- Year 2: revenue $110.38M, FCF $27.59M (PV $22.81M)\n- Year 3: revenue $115.18M, FCF $28.80M (PV $21.63M)\n- Year 4: revenue $120.19M, FCF $30.05M (PV $20.52M)\n- Year 5: revenue $125.42M, FCF $31.36M (PV $19.47M)\n- Terminal value $428.53M (PV $266.08M)\n\n## Valuation \u2014 EV/Sales scenarios\n\n> Priced-in model: implied price = (Revenue \u00d7 EV/Sales \u2212 net debt) \u00f7 shares. Not a forecast.\n\n- Spot: $31.27\n- Net debt used: -$4.40M\n- Operating metric: Revenue (EV/Sales)\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">Revenue (EV/Sales)</th><th class=\"num\">EV/Sales</th><th class=\"num\">Implied EV</th><th class=\"num\">Equity value</th><th class=\"num\">Implied price</th></tr></thead><tbody>\n<tr><td>bear</td><td class=\"num\">$86.16M</td><td class=\"num\">1.3x</td><td class=\"num\">$109.67M</td><td class=\"num\">$114.07M</td><td class=\"num\">$10.46</td></tr>\n<tr><td>base</td><td class=\"num\">$101.36M</td><td class=\"num\">2.0x</td><td class=\"num\">$198.49M</td><td class=\"num\">$202.89M</td><td class=\"num\">$18.60</td></tr>\n<tr><td>bull</td><td class=\"num\">$116.57M</td><td class=\"num\">2.6x</td><td class=\"num\">$308.16M</td><td class=\"num\">$312.56M</td><td class=\"num\">$28.65</td></tr>\n</tbody></table></div>\n\n### Assumption notes\n- EBITDA missing or non-positive \u2014 switched priced-in model to EV/Sales (no placeholder EBITDA).\n- Base EV/Sales seeded from current EV \u00f7 revenue (2.0x).\n\n## Scenario price ranges (headwinds & tailwinds) [S37]\n\n> Medium-term (18\u201336 months (medium / medium-long term)) driver \u2192 EV/EBITDA bridge. Distinct from the FCF DCF path. Not investment advice.\n\n- Spot: $31.27\n- Sparse Street mean target: $32.00\n- Anchor multiple: 2.0x (driver_ev_ebitda_bridge)\n- Anchor EBITDA: $101.36M\n- Probability-weighted midpoint: **$21.05** (heuristic weights, not a rating)\n- Driver extraction: `rules`\n\n### Headwinds (bear-case fuel)\n\n- **Balance-sheet / refinancing pressure** \u2014 sector=Financial Services industry=Banks - Regional revenue=101363000.0 ebitda=None fcf=30085000.0 net_debt=-4400000.0 nd_ebitda=None target=32.0 rec=hold _(source: fundamentals)_\n- **Competitive / pricing pressure** \u2014 Baycom Corp and its Competition by Segements... - CSIMarket Baycom's Competition by segments, comparisons of sales, income and profit margin by Product and service group - CSIMarke _(source: web)_\n\n### Tailwinds (bull-case fuel)\n\n- **Positive free cash flow** \u2014 FCF $30.09M (yield 8.8%) _(source: fundamentals)_\n- **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - An investment in our common stock is subject to risks inherent in our business. - Before making an investment decision, you should carefully consider t _(source: item_1a)_\n- **Multiple re-rating / Street upgrades** \u2014 BCML Analyst Ratings | BAYCOM CORP (NASDAQ...) | ChartMill.com Analyst ratings for BAYCOM CORP (NASDAQ:BCML): Analyst ratings, forecast, price target, upgrades and downgrades.Analy _(source: web)_\n- **Growth / execution upside** \u2014 Stock Score & Comprehensive Stock Analysis of BayCom Corp (BCML) - Tradingkey 2 weeks ago - BayCom Corp's fundamentals are relatively very healthy, and its growth potential is high _(source: web)_\n- **Contract / backlog wins** \u2014 Stock Score & Comprehensive Stock Analysis of BayCom Corp (BCML) - Tradingkey 2 weeks ago - BayCom Corp's fundamentals are relatively very healthy, and its growth potential is high _(source: web)_\n\n### Price ranges by case\n\n| Case | Prob. | Metric vs TTM | Multiple | Price low | Mid | High | Upside vs spot |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| bear | 0.18 | 0.78x | 1.5x | $10.19 | $11.27 | $12.36 | -64% |\n| base | 0.44 | 1.06x | 2.0x | $18.34 | $19.69 | $21.04 | -37% |\n| bull | 0.38 | 1.19x | 2.4x | $24.57 | $27.25 | $29.94 | -13% |\n\n#### Bear \u2014 headwinds dominate\n\nHeadwinds bite: weaker operating trajectory and multiple compression. Equity duration shrinks if cash generation fails to offset leverage / competitive pressure.\n\n- **Range:** $10.19 \u2013 $12.36 (mid $11.27) \u00b7 EBITDA $79.06M \u00b7 multiple 1.5x\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Financial Services industry=Banks - Regional revenue=101363000.0 ebitda=None fcf=30085000.0 net_debt=-4400000.0 nd_ebitda=None target=32.0 rec=hold\n- Driver: **Competitive / pricing pressure** \u2014 Baycom Corp and its Competition by Segements... - CSIMarket Baycom's Competition by segments, comparisons of sales, income and profit margin by Product and serv\n\n#### Base \u2014 mixed execution\n\nBalanced path: some tailwinds offset headwinds. Operating scale roughly holds with modest repair/normalization; valuation stays near the current EV/EBITDA anchor.\n\n- **Range:** $18.34 \u2013 $21.04 (mid $19.69) \u00b7 EBITDA $107.44M \u00b7 multiple 2.0x\n- Driver: **Positive free cash flow** \u2014 FCF $30.09M (yield 8.8%)\n- Driver: **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - An investment in our common stock is subject to risks inherent in our business. - Before making an investment decision, you should \n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Financial Services industry=Banks - Regional revenue=101363000.0 ebitda=None fcf=30085000.0 net_debt=-4400000.0 nd_ebitda=None target=32.0 rec=hold\n- Driver: **Competitive / pricing pressure** \u2014 Baycom Corp and its Competition by Segements... - CSIMarket Baycom's Competition by segments, comparisons of sales, income and profit margin by Product and serv\n\n#### Bull \u2014 tailwinds dominate\n\nTailwinds compound: operating improvement plus a re-rating toward peer or recovery multiples as balance-sheet and growth narratives improve.\n\n- **Range:** $24.57 \u2013 $29.94 (mid $27.25) \u00b7 EBITDA $120.62M \u00b7 multiple 2.4x\n- Driver: **Positive free cash flow** \u2014 FCF $30.09M (yield 8.8%)\n- Driver: **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - An investment in our common stock is subject to risks inherent in our business. - Before making an investment decision, you should \n- Driver: **Multiple re-rating / Street upgrades** \u2014 BCML Analyst Ratings | BAYCOM CORP (NASDAQ...) | ChartMill.com Analyst ratings for BAYCOM CORP (NASDAQ:BCML): Analyst ratings, forecast, price target, upgrades \n- Driver: **Growth / execution upside** \u2014 Stock Score & Comprehensive Stock Analysis of BayCom Corp (BCML) - Tradingkey 2 weeks ago - BayCom Corp's fundamentals are relatively very healthy, and its grow\n- Driver: **Contract / backlog wins** \u2014 Stock Score & Comprehensive Stock Analysis of BayCom Corp (BCML) - Tradingkey 2 weeks ago - BayCom Corp's fundamentals are relatively very healthy, and its grow\n\n### Method notes\n\n- Item 1A risks weighted toward headwinds.\n- Current ev_ebitda multiple missing; anchored at 2.0x.\n- Mapping follows Gemini/Perplexity-style scenario memos: qualitative drivers \u2192 operating metric & multiple paths \u2192 share-price ranges over a medium-term horizon.\n\n## Altman Z-score (medium-term bankruptcy risk) [S38]\n\n**Ticker:** BCML\n**Primary model:** `classic`\n**Z-score:** **\u2014** \u2014 Insufficient data\n\n### Medium-term read (18\u201336 months)\n\nCould not score medium-term bankruptcy risk \u2014 missing balance-sheet inputs.\n\n### Model scores\n\n| Model | Score | Zone guide |\n| --- | ---: | --- |\n| Classic public Z | \u2014 | >2.99 safe \u00b7 1.81\u20132.99 grey \u00b7 <1.81 distress |\n| Non-manufacturer Z'' | \u2014 | >2.60 safe \u00b7 1.10\u20132.60 grey \u00b7 <1.10 distress |\n\n### Inputs (latest statements / market)\n\n| Item | Value |\n| --- | ---: |\n| Total assets | $2.59B |\n| Total liabilities | $2.26B |\n| Working capital | \u2014 |\n| Current assets | \u2014 |\n| Current liabilities | \u2014 |\n| Retained earnings | $178.9M |\n| EBIT / operating income | \u2014 |\n| Sales / revenue | $101.4M |\n| Market value of equity | $341.1M |\n| Book equity | $338.6M |\n\n### Ratio components\n\n| Component | Definition | Value |\n| --- | --- | ---: |\n| X1 | Working capital / Total assets | \u2014 |\n| X2 | Retained earnings / Total assets | 0.069 |\n| X3 | EBIT / Total assets | \u2014 |\n| X4 | Market equity / Total liabilities | 0.151 |\n| X4b | Book equity / Total liabilities (Z'') | 0.150 |\n| X5 | Sales / Total assets | 0.039 |\n\n### Formulas\n\n- Classic Z = `1.2\u00b7X1 + 1.4\u00b7X2 + 3.3\u00b7X3 + 0.6\u00b7X4 + 1.0\u00b7X5`\n- Z'' = `6.56\u00b7X1 + 3.26\u00b7X2 + 6.72\u00b7X3 + 1.05\u00b7X4b`\n\n**Missing inputs:** working_capital, ebit\n\n**Data gaps / errors:**\n- Classic Z incomplete \u2014 missing x1_wc_ta, x3_ebit_ta\n\n- _Altman Z is a statistical screen from historical samples \u2014 not a forecast or credit rating._\n- _Use alongside liquidity, covenants, and refinancing calendar over an 18\u201336 month horizon._\n- _Sector/industry (Financial Services / Banks - Regional) leans non-manufacturing; primary screen uses Z'' when available._\n\n_Not investment advice. Altman thresholds are historical; banks/REITs/financials are poorly suited to these models._\n\n## Peer & factor comps\n\n- Sector / industry: Financial Services / Banks - Regional\n- Peers: JPM, BAC, WFC, C, GS\n\n| Ticker | Mkt cap | EV/EBITDA | ND/EBITDA | Beta | 1y | 5y | Vol |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| BCML | $341.1M | \u2014 | \u2014 | 0.30 | 17.7% | 88.2% | 28.3% |\n| JPM | $964.0B | \u2014 | \u2014 | 0.98 | 27.6% | 155.0% | 24.4% |\n| BAC | $448.0B | \u2014 | \u2014 | 1.17 | 41.8% | 72.6% | 26.6% |\n| WFC | $265.4B | \u2014 | \u2014 | 0.92 | 15.6% | 95.6% | 29.8% |\n| C | $228.1B | \u2014 | \u2014 | 1.10 | 50.4% | 117.1% | 29.3% |\n| GS | $302.1B | \u2014 | \u2014 | 1.29 | 47.2% | 182.9% | 28.6% |\n\n- Peer set (heuristic by sector/industry): JPM, BAC, WFC, C, GS\n- Beta vs JPM (daily, ~5y overlap): 0.39\n\n_Price returns are price-only (dividends ignored). Peer set is heuristic, not a formal comps universe._\n\n## Earnings, guidance & revision catalysts\n\n- Next earnings (calendar): 2026-10-22\n\n| Date | EPS est | EPS actual | Surprise | 1-day move |\n|---|---:|---:|---:|---:|\n| 2026-10-22 | 0.55 | \u2014 | \u2014 | \u2014 |\n| 2026-07-23 | 0.64 | 0.29 | -0.35 | -4.3% |\n| 2026-04-23 | 0.60 | 0.75 | 0.15 | 1.4% |\n| 2026-01-22 | 0.65 | 0.63 | -0.02 | -3.0% |\n| 2025-10-23 | 0.52 | 0.46 | -0.06 | -0.8% |\n| 2025-07-17 | 0.55 | 0.58 | 0.03 | -1.8% |\n| 2025-04-17 | 0.52 | 0.51 | -0.01 | -0.2% |\n| 2025-01-23 | 0.51 | 0.55 | 0.04 | 2.2% |\n| 2024-10-17 | 0.51 | 0.54 | 0.03 | 0.0% |\n| 2024-07-18 | 0.48 | 0.50 | 0.02 | 0.5% |\n| 2024-04-17 | 0.56 | 0.51 | -0.05 | 0.7% |\n| 2024-01-25 | 0.57 | 0.55 | -0.02 | -0.0% |\n\n_EPS surprise vs 1-day move Pearson r=0.739 (n=11, p\u22480.001); treat as suggestive only._\n\n_Guidance vs Street and adjusted EBITDA are often missing from free feeds; use web/SEC sections for narrative guidance._\n\n## Recent SEC filings (10-Q / 8-K)\n\n| Date | Form | Description |\n|---|---|---|\n| 2026-08-10 | 10-Q | [10-Q](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000072/bcml-20260630x10q.htm) |\n| 2026-07-24 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000068/bcml-20260721x8k.htm) |\n| 2026-07-23 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000066/bcml-20260723x8k.htm) |\n| 2026-07-22 | 8-K | [FORM 8-K](https://www.sec.gov/Archives/edgar/data/1730984/000092708926000133/bcml20260721_8k.htm) |\n| 2026-06-17 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000059/bcml-20260616x8k.htm) |\n| 2026-05-22 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000054/bcml-20260522x8k.htm) |\n| 2026-05-11 | 10-Q | [10-Q](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000048/bcml-20260331x10q.htm) |\n| 2026-04-23 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000032/bcml-20260423x8k.htm) |\n| 2026-04-23 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000031/bcml-20260421x8k.htm) |\n| 2026-04-09 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000019/bcml-20260407x8k.htm) |\n| 2026-03-16 | 10-K | [10-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000016/bcml-20251231x10k.htm) |\n| 2026-02-19 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1730984/000173098426000010/bcml-20260219x8k.htm) |\n\n_Headlines/meta only \u2014 documents not fully parsed in this pass._\n\n## Key driver analysis (quarterly)\n\nPearson / Spearman correlations of quarterly stock returns with fundamentals.\n\n| Driver | Pearson r | p | n | Spearman \u03c1 | p |\n|---|---:|---:|---:|---:|---:|\n| Revenue growth (YoY) | \u2014 | \u2014 | 1 | \u2014 | \u2014 |\n| Free cash flow | \u2014 | \u2014 | 4 | \u2014 | \u2014 |\n| FCF margin | \u2014 | \u2014 | 4 | \u2014 | \u2014 |\n| Operating cash flow | -0.812 | 0.016 | 5 | -0.700 | 0.090 |\n| Long-term debt level | -0.063 | 0.913 | 5 | 0.300 | 0.586 |\n| EBITDA | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |\n| Capex (abs) | 0.129 | 0.822 | 5 | -0.100 | 0.862 |\n\n- Correlations describe association, not causation.\n- Small samples (especially regime splits) are directional only.\n- Regime split at 2023-12-31 (sample midpoint); directional only.\n\n## Executive Summary & Investment Thesis\n\nBayCom Corp (BCML) trades near $31.27 with market cap $341.13M and EV $198.49M. Reported net debt is -$4.40M (ND/EBITDA \u2014); funded net debt is -$18.06M (funded ND/EBITDA \u2014). Latest revenue $101.36M, EBITDA \u2014, FCF $30.09M; operating margin \u2014.\n\n**Goal focus:** Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp)..\n\n- **Bull:** cash generation and strategic optionality re-rate equity as funded leverage falls and mix improves.\n- **Bear:** lease and funded debt overhang + execution risk dominate; FCF fails to fund reinvestment and refinancing.\n- **12\u201318m focus:** funded vs lease leverage trajectory, FCF durability, and whether sparse street targets already price execution risk.\n\nEV/EBITDA implied prices \u2014 bear $10.46 / base $18.60 / bull $28.65.\n\n## Financial Health & Quality of Earnings\n\n- Revenue $101.36M; Rev YoY 4.4%; Rev CAGR 0.2%.\n- Margins: operating \u2014; FCF $30.09M (FCF YoY 5.0%); FCF yield 8.8%; ROIC \u2014.\n- Net income vs FCF (newest first):\n  - 2025-12-31: NI $23.93M vs FCF $30.09M\n  - 2024-12-31: NI $23.61M vs FCF $28.66M\n  - 2023-12-31: NI $27.43M vs FCF $28.68M\n  - 2022-12-31: NI $23.73M vs FCF $38.77M\n- Capital structure: total debt $22.39M, funded debt $8.73M, lease liabilities $13.66M, cash $26.79M, reported net debt -$4.40M (ND/EBITDA \u2014), funded net debt -$18.06M (funded ND/EBITDA \u2014), D/E 0.06611943737188158, book equity $338.55M.\n- Liquidity / WC: working capital \u2014, current ratio \u2014.\n- Interest coverage (EBIT / interest): interest expense not systematically in free pack \u2014 mark unavailable.\n- Altman Z: not computed in this pass \u2014 run `run_altman_z` for medium-term bankruptcy framing.\n\n## Valuation Analysis (DCF & EV/EBITDA Sensitivity)\n\n- DCF framing: spot $31.27, base revenue $101.36M, shares 10909317.0, net debt -$4.40M (basis=reported).\n- DCF bear: revenue growth -2.6%, FCF margin 20.0%, WACC 12.0%, terminal g 1.5% \u2192 share $15.54.\n- DCF base: revenue growth 4.4%, FCF margin 25.0%, WACC 10.0%, terminal g 2.5% \u2192 share $34.74.\n- DCF bull: revenue growth 11.4%, FCF margin 28.0%, WACC 9.0%, terminal g 3.0% \u2192 share $63.97.\n- EV/EBITDA bear: EBITDA $86.16M \u00d7 1.2728518374554818 \u2192 equity $114.07M, share $10.46.\n- EV/EBITDA base: EBITDA $101.36M \u00d7 1.9582335960853565 \u2192 equity $202.89M, share $18.60.\n- EV/EBITDA bull: EBITDA $116.57M \u00d7 2.6436153547152315 \u2192 equity $312.56M, share $28.65.\n\n## SEC Qualitative Analysis (Items 1, 1A, & 7)\n\n### Item 1 \u2014 Business\n\n- Risk Factors\u201d below and the section captioned \u201cSpecial Note Regarding Forward-Looking Statements\u201d above and other cautionary statements set forth elsewhere in this Form 10-K.\n- BayCom\u2019s wholly owned banking subsidiary, United Business Bank, provides a broad range of financial services to businesses and business owners, as well as individual consumers, through its network of 34 full-service branches, with 16 locations in California, one in Nevada, one in Washington, five in New Mexico and 11 in Colorado.\n- We have also grown organically by leveraging the potential within metropolitan and community markets where we operate.\n\n### Item 1A \u2014 Risk Factors\n\n- An investment in our common stock is subject to risks inherent in our business.\n- Before making an investment decision, you should carefully consider the risks and uncertainties described below together with all the other information included in this Form 10-K.\n- The risks described below are not the only ones we face.\n\n### Item 7 \u2014 MD&A\n\n- and Analysis of Financial Condition and Results of Operations  This discussion and analysis reviews our consolidated financial statements and other relevant statistical data and is intended to enhance your understanding of our financial condition and results of operations.\n- Unless otherwise indicated, the financial information presented in this section reflects the consolidated financial condition and results of operations of BayCom Corp and its subsidiary, United Business Bank.\n- Because we conduct all of our material business operations through the Bank, the entire discussion relates to activities primarily conducted by the Bank.\n\n## Catalyst Calendar & Falsification Framework\n\n- Next earnings window (calendar): 2026-10-22\n- Peer tape to watch: JPM, BAC, WFC, C, GS\n- Monitor: FCF vs funded net debt, lease liabilities, reported ND/EBITDA, refinancing headlines, material 8-K strategy updates, and margin / WC trends next print.\n- Recent filing: 10-Q on 2026-08-10 \u2014 10-Q\n- Recent filing: 8-K on 2026-07-24 \u2014 8-K\n- Recent filing: 8-K on 2026-07-23 \u2014 8-K\n- Recent filing: 8-K on 2026-07-22 \u2014 FORM 8-K\n- Recent filing: 8-K on 2026-06-17 \u2014 8-K\n\n### Falsification triggers\n\n- Funded leverage re-rises without offsetting EBITDA / FCF growth.\n- Underlying FCF trends below levels needed to service funded debt and required capex.\n- Strategic thesis KPIs (from filings/web) stall for consecutive reporting periods.\n- Distressed refinancing, covenant stress, or major customer/contract loss headlines.\n\n### Source quality & limitations\n\n- Quantitative data from yfinance; qualitative from SEC + public web.\n- Lease vs funded split depends on statement line availability; treat missing lease lines as incomplete.\n- Peer sets are heuristic. This is a local research draft only \u2014 not investment advice.\n\n## Early proxy tracker\n\n| Proxy | Why it matters | Current signal | Source |\n| --- | --- | --- | --- |\n| Guidance / outlook | Forward cash/earnings path | BCML Analyst Ratings / BAYCOM CORP (NASDAQ...) / ChartMill.com Analyst ratings for BAYCOM CORP (NASDAQ:BCML): Analyst ratings, forecast, price target, upgrades and downgrades.Analy | BCML Analyst Ratings / BAYCOM CORP (NASDAQ...) / ChartMill.com |\n| Contract / backlog | Demand durability | BayCom Corp: Business Model, SWOT Analysis, and... - PitchGrade Established Market Position: BayCom Corp holds an established position in the Banks - Regional sector, with a track | BayCom Corp: Business Model, SWOT Analysis, and... - PitchGrade |\n| Margin / EBITDA | Mix and operating leverage | Baycom Corp and its Competition by Segements... - CSIMarket Baycom's Competition by segments, comparisons of sales, income and profit margin by Product and service group - CSIMarke | Baycom Corp and its Competition by Segements... - CSIMarket |\n\n_Proxies are heuristic extractions from public web/SEC context; verify against primary filings._\n\n## Catalyst calendar\n\n| Window | Catalyst | Notes |\n|---|---|---|\n| 2026-10-22 | Earnings | Next report date from yfinance calendar |\n| 2026-08-10 | 10-Q | 10-Q |\n| 2026-07-24 | 8-K | 8-K |\n| 2026-07-23 | 8-K | 8-K |\n| 2026-07-22 | 8-K | FORM 8-K |\n| 2026-06-17 | 8-K | 8-K |\n| 2026-05-22 | 8-K | 8-K |\n| 2026-05-11 | 10-Q | 10-Q |\n| 2026-04-23 | 8-K | 8-K |\n| 2026-04-23 | 8-K | 8-K |\n| 2026-04-09 | 8-K | 8-K |\n| 2026-03-16 | 10-K | 10-K |\n| 2026-02-19 | 8-K | 8-K |\n| Sep 18, 2026 | Web event | Is the options market predicting a spike in Bay Commercial Bank stock? |\n| May 26, 2026 | Web event | DA Davidson downgrades BayCom (BCML) |\n| Jun 11, 2026 | Web event | BCML | BayCom Corp. Analyst Estimates & Ratings \u2013 WSJBayCom Corp. (BCML) Stock Price Today - WSJBayCom Corp (BCML) Stock Price, News, Quote  |\n| Jun 11, 2026 | Web event | BayCom Corp. (BCML) Stock Price Today - WSJBayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ...BayCom Corp (BCML) Stock Price,  |\n| 2026-07-22 | Web event | BCML Price Today: BayCom Corp. Stock Price, Quote & Chart | MEXC |\n| July 1, 2026 | Web event | BayCom Corp (BCML) CEO receives 997-share stock grant |\n| June 29, 2026 | Web event | What is BayCom Corp (BCML) stock_business overview_development history |\n\n## Web research \u2014 web_analysts\n\n- Queries: BayCom Corp (BCML) stock analyst price target OR consensus, BayCom Corp (BCML) stock rating OR upgrade OR downgrade OR wall street, BayCom Corp (BCML) Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp). analyst view, BayCom Corp (BCML) guidance OR investor day OR catalyst\n- Unique hits: 20\n- Pages fetched: 1/3\n\n### Web synthesis \u2014 web_analysts\n- | www.marketscreener.com | https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/ Stock BCML BAYCOM CORP.\n- [HIT] Is the options market predicting a spike in Bay Commercial Bank stock?\n- | MSN | https://www.msn.com/en-us/money/top-stocks/is-the-options-market-predicting-a-spike-in-bay-commercial-bank-stock/ar-AA29QWbI Investors in BayCom Corp BCML need to pay close attention to the stock based on moves in the options market lately.\n\n### Sources found\n- [BayCom Corp: Target Price Consensus and Analysts...](https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/)\n  - Stock BCML BAYCOM CORP. Add to a list.Evolution of the Target Price: BayCom Corp. Changes in Analyst Recommendations: BayCom Corp.\n- [BayCom Analyst Ratings and Price Targets | NASDAQ:BCML](https://www.benzinga.com/quote/BCML/analyst-ratings)\n  - BayCom Corp has a consensus price target of $34 based on the ratings of 1 analysts.The analyst firm set a price target for $34.00 expecting BCML to rise to w\u2026\n- [BCML Analyst Ratings | BAYCOM CORP (NASDAQ...) | ChartMill.com](https://www.chartmill.com/stock/quote/BCML/analyst-ratings)\n  - Analyst ratings for BAYCOM CORP (NASDAQ:BCML): Analyst ratings, forecast, price target, upgrades and downgrades.Analysts have set a mean price target forecas\u2026\n- [BayCom Corp (BCML) Stock Forecast & Price Target - Investing.com](https://www.investing.com/equities/baycom-corp-consensus-estimates)\n  - Find the latest BayCom Corp (BCML) stock forecast, 12-month price target, predictions and analyst recommendations.\n- [Is the options market predicting a spike in Bay Commercial Bank stock?](https://www.msn.com/en-us/money/top-stocks/is-the-options-market-predicting-a-spike-in-bay-commercial-bank-stock/ar-AA29QWbI)\n  - Investors in BayCom Corp BCML need to pay close attention to the stock based on moves in the options market lately. That is because the Sep 18, 2026 $20 Put \u2026\n- [DA Davidson downgrades BayCom (BCML)](https://www.msn.com/en-us/money/topstocks/da-davidson-downgrades-baycom-bcml/ar-AA24968R)\n  - Fintel reports that on May 26, 2026, DA Davidson downgraded their outlook for BayCom (NasdaqGS:BCML) from Buy to Neutral. Analyst Price Forecast Suggests 8.5\u2026\n- [BayCom trades lower as Brean Capital downgrades post abrupt management change](https://seekingalpha.com/news/4574139-baycom-trades-lower-as-brean-capital-downgrades-post-abrupt-management-change)\n  - BayCom (BCML) was trading lower as Brean Capital cut its recommendation on the stock after the regional bank announced an abrupt management change. Shares we\u2026\n- [BayCom (BCML) Sees Hammer Chart Pattern: Time to Buy?](https://www.aol.com/news/baycom-bcml-sees-hammer-chart-101910517.html)\n  - BayCom Corp BCML has been struggling lately, but the selling pressure may be coming to an end soon. That is because BCML recently saw a Hammer Chart Pattern \u2026\n- [BCML | BayCom Corp. Analyst Estimates & Ratings \u2013 WSJBayCom Corp. (BCML) Stock Price Today - WSJBayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ...BayCom Corp (BCML) Stock Price, Quote, News & Analysis ...BCML Stock Price | BayCom Corp. Stock Quote (U.S.: Nasdaq ...BCML | BayCom Corp. Stock Overview (U.S.: Nasdaq) | Barron'sBayCom (BCML) Stock Price & Overview](https://www.wsj.com/market-data/quotes/BCML/research-ratings)\n  - BayCom Corp. analyst ratings, historical stock prices, earnings estimates & actuals. BCML updated stock price target summary. View the latest BayCom Corp. (B\u2026\n- [BayCom Corp. (BCML) Stock Price Today - WSJBayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ...BayCom Corp (BCML) Stock Price, Quote, News & Analysis ...BCML Stock Price | BayCom Corp. Stock Quote (U.S.: Nasdaq ...BCML | BayCom Corp. Stock Overview (U.S.: Nasdaq) | Barron'sBayCom (BCML) Stock Price & Overview](https://www.wsj.com/market-data/quotes/BCML)\n  - View the latest BayCom Corp. (BCML) stock price, news, historical charts, analyst ratings and financial information from WSJ. Find the latest BayCom Corp (BC\u2026\n- [BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ...](https://finance.yahoo.com/quote/BCML/?fr=sycsrp_catchall)\n  - Find the latest BayCom Corp (BCML) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- [BayCom Corp (BCML) Stock Price, Quote, News & Analysis ...BCML Stock Price | BayCom Corp. Stock Quote (U.S.: Nasdaq ...BCML | BayCom Corp. Stock Overview (U.S.: Nasdaq) | Barron'sBayCom (BCML) Stock Price & Overview](https://seekingalpha.com/symbol/BCML)\n  - A high-level overview of BayCom Corp (BCML) stock. View (BCML) real-time stock price, chart, news, analysis, analyst reviews and more. 18 hours ago \u00b7 BCML | \u2026\n\n### Search warnings\n- news:BayCom Corp (BCML) stock rating OR upgrade OR downgrade OR wall street: No results found.\n- news:BayCom Corp (BCML) guidance OR investor day OR catalyst: No results found.\n\n## Web research \u2014 web_drivers\n\n- Queries: BayCom Corp (BCML) Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp)., BayCom Corp (BCML) outlook OR catalyst OR commodity OR demand drivers, BayCom Corp (BCML) sector drivers OR market demand OR competitive position, BayCom Corp (BCML) backlog OR contract OR refinancing OR leverage\n- Unique hits: 13\n- Pages fetched: 2/3\n\n### Web synthesis \u2014 web_drivers\n- BayCom(BCML) stock is priced at $33.46, giving the company a market capitalization of 364.81M.\n- [HIT] BCML.OQ - BayCom Corp | www.reuters.com | https://www.reuters.com/markets/companies/BCML.OQ/ Christopher F.\n- [HIT] BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo Finance | finance.yahoo.com | https://finance.yahoo.com/quote/BCML/ BayCom Corp operates as the bank holding company for United Business Bank that provides various financial services to small and mid-sized businesses, service professionals, and individuals.\n\n### Sources found\n- [BayCom (BCML) \u2014 Buy and sell stocks commission-free on Robinhood](https://robinhood.com/us/en/stocks/BCML/)\n  - Christopher F. Baronas \u00b7 CEOChristopher F. Baronas ... BayCom(BCML) stock is priced at $33.46, giving the company a market capitalization of 364.81M.\n- [BayCom Corp (BCML) CEO receives 997-share stock grant](https://www.stocktitan.net/sec-filings/BCML/form-4-bay-com-corp-insider-trading-activity-9d4c376e66c2.html)\n  - July 1, 2026 - BayCom Corp director and President/CEO Christopher F. Baron received a grant of 997 shares of BayCom common stock. The shares were acquired as\u2026\n- [What is BayCom Corp (BCML) stock_business overview_development history](https://www.bitget.com/stock/nasdaq-bcml/what-is)\n  - June 29, 2026 - A significant catalyst for BayCom Corp is the leadership transition announced in April 2026. The appointment of a new President & CEO (Chris \u2026\n- [BCML.OQ - BayCom Corp](https://www.reuters.com/markets/companies/BCML.OQ/)\n  - Christopher F. Baron\n- [BayCom Corp Announces Executive Leadership Transition and Next-Phase Growth Strategy](https://www.businesswire.com/news/home/20260409648820/en/BayCom-Corp-Announces-Executive-Leadership-Transition-and-Next-Phase-Growth-Strategy)\n  - WALNUT CREEK, Calif.--(BUSINESS WIRE)--BayCom Corp (\u201cBayCom\u201d or the \u201cCompany\u201d) (NASDAQ: BCML), the holding company for United Business Bank (the \u201cBank\u201d or \u201cU\u2026\n- [BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo Finance](https://finance.yahoo.com/quote/BCML/)\n  - BayCom Corp operates as the bank holding company for United Business Bank that provides various financial services to small and mid-sized businesses, service\u2026\n- [BayCom Corp (BCML) Stock Price, Quote, News & Analysis | Seeking Alpha](https://seekingalpha.com/symbol/BCML)\n  - Displays mean and median monthly returns for BCML in order to identify seasonal patterns. BayCom Corp operates as the bank holding company for United Busines\u2026\n- [Stock Score & Comprehensive Stock Analysis of BayCom Corp (BCML) - Tradingkey](https://www.tradingkey.com/markets/stocks/bcml/stock-analysis)\n  - 2 weeks ago - BayCom Corp's fundamentals are relatively very healthy, and its growth potential is high.Its valuation is considered fairly valued, ranking 98 \u2026\n- [BayCom Corp: Business Model, SWOT Analysis, and... - PitchGrade](https://pitchgrade.com/companies/baycom-corp)\n  - Established Market Position: BayCom Corp holds an established position in the Banks - Regional sector, with a track record of serving customers and generatin\u2026\n- [Baycom Corp and its Competition by Segements... - CSIMarket](https://csimarket.com/stocks/competition.php?code=BCML)\n  - Baycom's Competition by segments, comparisons of sales, income and profit margin by Product and service group - CSIMarket.\n- [BayCom Corp (BCML) Stock Price, Earnings, Fundamentals... | LBank](https://www.lbank.com/stock/bcml)\n  - BCML stands for BayCom Corp, a bank holding company for United Business Bank. It operates in the financial services sector, specializing in providing commerc\u2026\n- [BayCom Corp Stock Price Today | NASDAQ: BCML... - Investing.com](https://www.investing.com/equities/baycom-corp)\n  - BayCom Corp stock price live, this page displays NASDAQ BCML stock exchange data. View the BCML premarket stock price ahead of the market session or assess t\u2026\n\n### Search warnings\n- news:BayCom Corp (BCML) outlook OR catalyst OR commodity OR demand drivers: No results found.\n- news:BayCom Corp (BCML) sector drivers OR market demand OR competitive position: No results found.\n- news:BayCom Corp (BCML) backlog OR contract OR refinancing OR leverage: No results found.\n\n## Web research \u2014 loop_followup\n\n- Queries: BayCom Corp (BCML) stock analyst price target OR consensus\n- Unique hits: 4\n- Pages fetched: 2/3\n\n### Web synthesis \u2014 loop_followup\n- [PAGE] BayCom (BCML) Stock Forecast & Analyst Price Targets | https://stockanalysis.com/stocks/bcml/forecast/ BayCom (BCML) Stock Forecast & Analyst Price Targets Collapse BayCom Corp (BCML) NASDAQ: BCML \u00b7 Real-Time Price \u00b7 USD Full Chart Watchlist Alerts Compare 31.14 +0.75 (2.47%) Aug 11, 2026, 2:41 PM EDT - Market open BayCom Stock Forecast Stock Price Forecast The 3 analysts with 12-month price forecasts for BayCom stock have an average target of $32, which predicts a 2.76% increase from the current stock price of 31.14.\n- This means that analysts believe this stock is likely to perform similarly to the overall market.\n- Davidson Hold Maintains $34 \u2192 $32 Hold Maintains $34 \u2192 $32 +2.76% Jul 29, 2026 Timothy Coffey Brean Capital Brean Capital Hold Downgrades $34 \u2192 $32 Hold Downgrades $34 \u2192 $32 +2.76% Apr 10, 2026 Financial Forecast Annual Quarterly Revenue This Year 100.03M from 94.45M Increased by 5.91% from 94.45M Revenue Next Year 103.83M from 100.03M Increased by 3.80% from 100.03M EPS This Year 1.56 from 2.18 Decreased by -28.59% from 2.18 EPS Next Year 2.39 from 1.56 Increased by 53.53% from 1.56 Fiscal Year FY 2025 FY 2026 FY 2027 Period Ending Dec 31, 2025 Dec 31, 2026 Dec 31, 2027 Revenue 94.45M 100.03M Upgrade Revenue Growth 3.64% 5.91% Upgrade Gross Profit 3.61M 3.99M Upgrade Gross Margin 3.82% 3.99% Upgrade Operating Income 36.69M 38.00M Upgrade Net Income 23.93M 13.64M Upgrade EPS 2.18 1.56 Upgrade EPS Growth 3.81% -28.59% Upgrade Forward PE - 20.00 Upgrade Dividend / Share 0.90 1.20 Upgrade Dividend Growth 100.00% 33.33% Upgrade No.\n\n### Sources found\n- [BayCom Corp (BCML) Stock Forecast, Price Targets and Analysts Predictions - TipRanks.com](https://www.tipranks.com/stocks/bcml/forecast)\n  - What is BCML\u2019s average 12-month price target, according to analysts? Based on analyst ratings, BayCom Corp\u2019s 12-month average price target is 32.00.\n- [BayCom (BCML) Stock Forecast & Analyst Price Targets](https://stockanalysis.com/stocks/bcml/forecast/)\n  - BayCom Corp (BCML) NASDAQ: BCML ... to 3 analysts polled by S&P Global, BayCom stock has a consensus rating of \"Hold\" and an average price target of $32.67....\n- [BayCom (BCML) Stock Price & Overview](https://stockanalysis.com/stocks/bcml/)\n  - Earnings were $23.93 million, an increase of 1.34%. ... According to 3 analysts, the average rating for BCML stock is \"Hold.\" The 12-month stock price target\u2026\n- [BCML Stock Forecast 2025 - Baycom Corp Price Targets & Predictions](https://tickernerd.com/stock/bcml-forecast/)\n  - The overall analyst consensus for BCML is bullish. Out of 3 Wall Street analysts, 2 rate it as Buy, 1 as Hold, and 0 as Sell, with a median price target of $\u2026\n\n### Search warnings\n- news:BayCom Corp (BCML) stock analyst price target OR consensus: No results found.\n\n## Web research \u2014 loop_followup\n\n- Queries: BayCom Corp (BCML) stock analyst price target OR consensus\n- Unique hits: 4\n- Pages fetched: 2/3\n\n### Web synthesis \u2014 loop_followup\n- [HIT] BayCom (BCML) Stock Forecast & Analyst Price Targets | stockanalysis.com | https://stockanalysis.com/stocks/bcml/forecast/ Jun 16, 2026 \u00b7 Stock forecasts and analyst price target predictions for BayCom Corp (BCML) stock, with detailed revenue and earnings estimates.\n- Stock Quote (U.S.: Nasdaq ...BCML Stock Quote Price and Forecast | CNNBank of America (BAC) Stock Forecast and Price Target 2026 | www.wsj.com | https://www.wsj.com/market-data/quotes/BCML/research-ratings BayCom Corp.\n- MarketBeat's consensus price targets are a mean average of the most recent available price targets set by each analyst that has set a price target for the stock in the last twelve months.\n\n### Sources found\n- [BayCom (BCML) Stock Forecast & Analyst Price Targets](https://stockanalysis.com/stocks/bcml/forecast/)\n  - Jun 16, 2026 \u00b7 Stock forecasts and analyst price target predictions for BayCom Corp (BCML) stock, with detailed revenue and earnings estimates.\n- [BCML | BayCom Corp. Analyst Estimates & Ratings \u2013 WSJBayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ...BayCom Corp (BCML) Stock Forecast, Price Target, and Price ...BCML Stock Price | BayCom Corp. Stock Quote (U.S.: Nasdaq ...BCML Stock Quote Price and Forecast | CNNBank of America (BAC) Stock Forecast and Price Target 2026](https://www.wsj.com/market-data/quotes/BCML/research-ratings)\n  - BayCom Corp. analyst ratings, historical stock prices, earnings estimates & actuals. BCML updated stock price target summary. Find the latest BayCom Corp (BC\u2026\n- [BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ...](https://finance.yahoo.com/quote/BCML/?fr=sycsrp_catchall)\n  - Find the latest BayCom Corp (BCML) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- [BayCom Corp (BCML) Stock Forecast, Price Target, and Price ...](https://seekingalpha.com/symbol/BCML/ratings/sell-side-ratings)\n  - Jun 12, 2026 \u00b7 Get detailed forecast and price target charts for BayCom Corp stock on Seeking Alpha. Click here to see the forecast for BCML stock\n\n### Search warnings\n- news:BayCom Corp (BCML) stock analyst price target OR consensus: No results found.\n\n## Web research \u2014 loop_followup\n\n- Queries: BayCom Corp (BCML) stock analyst price target OR consensus\n- Unique hits: 8\n- Pages fetched: 1/3\n\n### Web synthesis \u2014 loop_followup\n- | www.marketscreener.com | https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/ Stock BCML BAYCOM CORP.\n- [HIT] Is the options market predicting a spike in Bay Commercial Bank stock?\n- | Zacks Investment Research | https://www.msn.com/en-us/money/top-stocks/is-the-options-market-predicting-a-spike-in-bay-commercial-bank-stock/ar-AA29QWbI Investors in BayCom Corp BCML need to pay close attention to the stock based on moves in the options market lately.\n\n### Sources found\n- [BayCom Corp: Target Price Consensus and Analysts...](https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/)\n  - Stock BCML BAYCOM CORP. Add to a list.Evolution of the Target Price: BayCom Corp. Changes in Analyst Recommendations: BayCom Corp.\n- [BayCom Analyst Ratings and Price Targets | NASDAQ:BCML](https://www.benzinga.com/quote/BCML/analyst-ratings)\n  - BayCom Corp has a consensus price target of $34 based on the ratings of 1 analysts.The analyst firm set a price target for $34.00 expecting BCML to rise to w\u2026\n- [BCML Analyst Ratings | BAYCOM CORP (NASDAQ...) | ChartMill.com](https://www.chartmill.com/stock/quote/BCML/analyst-ratings)\n  - Analyst ratings for BAYCOM CORP (NASDAQ:BCML): Analyst ratings, forecast, price target, upgrades and downgrades.Analysts have set a mean price target forecas\u2026\n- [BayCom Corp (BCML) Stock Forecast & Price Target - Investing.com](https://www.investing.com/equities/baycom-corp-consensus-estimates)\n  - Find the latest BayCom Corp (BCML) stock forecast, 12-month price target, predictions and analyst recommendations.\n- [Is the options market predicting a spike in Bay Commercial Bank stock?](https://www.msn.com/en-us/money/top-stocks/is-the-options-market-predicting-a-spike-in-bay-commercial-bank-stock/ar-AA29QWbI)\n  - Investors in BayCom Corp BCML need to pay close attention to the stock based on moves in the options market lately. That is because the Sep 18, 2026 $20 Put \u2026\n- [DA Davidson downgrades BayCom (BCML)](https://www.msn.com/en-us/money/topstocks/da-davidson-downgrades-baycom-bcml/ar-AA24968R)\n  - Fintel reports that on May 26, 2026, DA Davidson downgraded their outlook for BayCom (NasdaqGS:BCML) from Buy to Neutral. Analyst Price Forecast Suggests 8.5\u2026\n- [BayCom trades lower as Brean Capital downgrades post abrupt management change](https://seekingalpha.com/news/4574139-baycom-trades-lower-as-brean-capital-downgrades-post-abrupt-management-change)\n  - BayCom (BCML) was trading lower as Brean Capital cut its recommendation on the stock after the regional bank announced an abrupt management change. Shares we\u2026\n- [BayCom (BCML) Sees Hammer Chart Pattern: Time to Buy?](https://www.aol.com/news/baycom-bcml-sees-hammer-chart-101910517.html)\n  - BayCom Corp BCML has been struggling lately, but the selling pressure may be coming to an end soon. That is because BCML recently saw a Hammer Chart Pattern \u2026\n\n## SEC filing [S25]\n- Filing: 10-K dated 2026-03-16 for \u2014\n- Accession: 0001730984-26-000016\n- Local extraction: succeeded (Item 1: 80,000 chars; Item 1A: 50,000 chars; Item 7: 50,000 chars)\n\n## Run warnings\n\n- altman: Classic Z incomplete \u2014 missing x1_wc_ta, x3_ebit_ta\n\n## Research loop (think \u2192 act)\n\n1. _ollama_ \u2014 Still need to analyze drivers and write memo sections. Missing analyst targets and drivers.\n   - act `search_web`: Missing analyst targets \u00b7 BayCom Corp (BCML) stock analyst price target OR consensus\n   - act `analyze_drivers`: Still need to analyze drivers \n2. _ollama_ \u2014 Still need to analyze drivers and write memo sections. Missing analyst targets and drivers.\n   - act `search_web`: Missing analyst targets \u00b7 BayCom Corp (BCML) stock analyst price target OR consensus\n   - act `analyze_drivers`: Still need to analyze drivers \n3. _ollama_ \u2014 Still need to analyze drivers and write memo sections. Missing analyst targets and drivers.\n   - act `search_web`: Missing analyst targets \u00b7 BayCom Corp (BCML) stock analyst price target OR consensus\n   - act `analyze_drivers`: Still need to analyze drivers \n\n## Sources\n\n- **[S1]** BCML fundamentals (yfinance)\n  - BayCom Corp: price=31.27, rev=101363000.0, fcf=30085000.0, shares=10909317.0, rev_cagr=0.0015437773764399587, ROIC=None, FCF yield=0.08819106382771155\n- **[S2]** BCML EV/EBITDA valuation (multiples)\n  - Base implied price=18.598087487970144, multiple=1.9582335960853565\n- **[S3]** BCML DCF valuation (dcf)\n  - Base share price=34.736637621812896, bull=63.96868467991694, bear=15.53848292091473\n- **[S4]** BCML peer comps (peers)\n  - Peers: JPM, BAC, WFC, C, GS; rows=6\n- **[S5]** BCML earnings history (earnings)\n  - rows=12; next=2026-10-22\n- **[S6]** BayCom Corp: Target Price Consensus and Analysts... (web) \u2014 https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/\n  - Stock BCML BAYCOM CORP. Add to a list.Evolution of the Target Price: BayCom Corp. Changes in Analyst Recommendations: BayCom Corp.\n- **[S7]** BayCom Analyst Ratings and Price Targets | NASDAQ:BCML (web) \u2014 https://www.benzinga.com/quote/BCML/analyst-ratings\n  - BayCom Corp has a consensus price target of $34 based on the ratings of 1 analysts.The analyst firm set a price target for $34.00 expecting BCML to rise to within 12 months (a p\u2026\n- **[S8]** BCML Analyst Ratings | BAYCOM CORP (NASDAQ...) | ChartMill.com (web) \u2014 https://www.chartmill.com/stock/quote/BCML/analyst-ratings\n  - Analyst ratings for BAYCOM CORP (NASDAQ:BCML): Analyst ratings, forecast, price target, upgrades and downgrades.Analysts have set a mean price target forecast of 31.96. This tar\u2026\n- **[S9]** BayCom Corp (BCML) Stock Forecast & Price Target - Investing.com (web) \u2014 https://www.investing.com/equities/baycom-corp-consensus-estimates\n  - Find the latest BayCom Corp (BCML) stock forecast, 12-month price target, predictions and analyst recommendations.\n- **[S10]** Is the options market predicting a spike in Bay Commercial Bank stock? (web) \u2014 https://www.msn.com/en-us/money/top-stocks/is-the-options-market-predicting-a-spike-in-bay-commercial-bank-stock/ar-AA29QWbI\n  - Investors in BayCom Corp BCML need to pay close attention to the stock based on moves in the options market lately. That is because the Sep 18, 2026 $20 Put had some of the high\u2026\n- **[S11]** DA Davidson downgrades BayCom (BCML) (web) \u2014 https://www.msn.com/en-us/money/topstocks/da-davidson-downgrades-baycom-bcml/ar-AA24968R\n  - Fintel reports that on May 26, 2026, DA Davidson downgraded their outlook for BayCom (NasdaqGS:BCML) from Buy to Neutral. Analyst Price Forecast Suggests 8.55% Upside As of May \u2026\n- **[S12]** BayCom trades lower as Brean Capital downgrades post abrupt management change (web) \u2014 https://seekingalpha.com/news/4574139-baycom-trades-lower-as-brean-capital-downgrades-post-abrupt-management-change\n  - BayCom (BCML) was trading lower as Brean Capital cut its recommendation on the stock after the regional bank announced an abrupt management change. Shares were 12.43% down to $2\u2026\n- **[S13]** BayCom (BCML) Sees Hammer Chart Pattern: Time to Buy? (web) \u2014 https://www.aol.com/news/baycom-bcml-sees-hammer-chart-101910517.html\n  - BayCom Corp BCML has been struggling lately, but the selling pressure may be coming to an end soon. That is because BCML recently saw a Hammer Chart Pattern which can signal tha\u2026\n- **[S14]** BayCom Corp: Target Price Consensus and Analysts Recommendations | BCML | US07272M1071 | MarketScreener (web_page) \u2014 https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/\n  - BayCom Corp: Target Price Consensus and Analysts Recommendations | BCML | US07272M1071 | MarketScreener BAYCOM CORP Add to a list PDF Report Consensus BayCom Corp Stocks BCML US\u2026\n- **[S15]** BayCom (BCML) \u2014 Buy and sell stocks commission-free on Robinhood (web) \u2014 https://robinhood.com/us/en/stocks/BCML/\n  - Christopher F. Baronas \u00b7 CEOChristopher F. Baronas ... BayCom(BCML) stock is priced at $33.46, giving the company a market capitalization of 364.81M.\n- **[S16]** BayCom Corp (BCML) CEO receives 997-share stock grant (web) \u2014 https://www.stocktitan.net/sec-filings/BCML/form-4-bay-com-corp-insider-trading-activity-9d4c376e66c2.html\n  - July 1, 2026 - BayCom Corp director and President/CEO Christopher F. Baron received a grant of 997 shares of BayCom common stock. The shares were acquired as a grant or award at\u2026\n- **[S17]** What is BayCom Corp (BCML) stock_business overview_development history (web) \u2014 https://www.bitget.com/stock/nasdaq-bcml/what-is\n  - June 29, 2026 - A significant catalyst for BayCom Corp is the leadership transition announced in April 2026. The appointment of a new President & CEO (Chris Baron) and CFO (Kevi\u2026\n- **[S18]** BCML.OQ - BayCom Corp (web) \u2014 https://www.reuters.com/markets/companies/BCML.OQ/\n  - Christopher F. Baron\n- **[S19]** BayCom Corp Announces Executive Leadership Transition and Next-Phase Growth Strategy (web) \u2014 https://www.businesswire.com/news/home/20260409648820/en/BayCom-Corp-Announces-Executive-Leadership-Transition-and-Next-Phase-Growth-Strategy\n  - WALNUT CREEK, Calif.--(BUSINESS WIRE)--BayCom Corp (\u201cBayCom\u201d or the \u201cCompany\u201d) (NASDAQ: BCML), the holding company for United Business Bank (the \u201cBank\u201d or \u201cUBB\u201d), today announce\u2026\n- **[S20]** BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo Finance (web) \u2014 https://finance.yahoo.com/quote/BCML/\n  - BayCom Corp operates as the bank holding company for United Business Bank that provides various financial services to small and mid-sized businesses, service professionals, and \u2026\n- **[S21]** BayCom Corp (BCML) Stock Price, Quote, News & Analysis | Seeking Alpha (web) \u2014 https://seekingalpha.com/symbol/BCML\n  - Displays mean and median monthly returns for BCML in order to identify seasonal patterns. BayCom Corp operates as the bank holding company for United Business Bank that provides\u2026\n- **[S22]** Stock Score & Comprehensive Stock Analysis of BayCom Corp (BCML) - Tradingkey (web) \u2014 https://www.tradingkey.com/markets/stocks/bcml/stock-analysis\n  - 2 weeks ago - BayCom Corp's fundamentals are relatively very healthy, and its growth potential is high.Its valuation is considered fairly valued, ranking 98 out of 395 in the Ba\u2026\n- **[S23]** BayCom: BCML Stock Price Quote & News | Robinhood (web_page) \u2014 https://robinhood.com/us/en/stocks/BCML/\n  - BayCom: BCML Stock Price Quote & News | Robinhood BayCom \u200c 1D 1W 1M 3M YTD 1Y 5Y ALL Why Robinhood? Robinhood gives you the tools you need to put your money in motion. You can b\u2026\n- **[S24]** BayCom CEO granted 997 common shares | BCML Insider Trading (web_page) \u2014 https://www.stocktitan.net/sec-filings/BCML/form-4-bay-com-corp-insider-trading-activity-9d4c376e66c2.html\n  - BayCom CEO granted 997 common shares | BCML Insider Trading Home Sec-filings BCML [Form 4] BayCom Corp Insider Trading Activity BayCom Corp (BCML) CEO receives 997-share stock g\u2026\n- **[S25]** BCML 10-K (sec)\n  - Item 1 chars=80000, Item 1A chars=50000, Item 7 chars=50000, ok=True, source=edgartools\n- **[S26]** BCML 10-Q 2026-08-10 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000173098426000072/bcml-20260630x10q.htm\n  - 10-Q\n- **[S27]** BCML 8-K 2026-07-24 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000173098426000068/bcml-20260721x8k.htm\n  - 8-K\n- **[S28]** BCML 8-K 2026-07-23 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000173098426000066/bcml-20260723x8k.htm\n  - 8-K\n- **[S29]** BCML 8-K 2026-07-22 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000092708926000133/bcml20260721_8k.htm\n  - FORM 8-K\n- **[S30]** BCML 8-K 2026-06-17 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000173098426000059/bcml-20260616x8k.htm\n  - 8-K\n- **[S31]** BCML 8-K 2026-05-22 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000173098426000054/bcml-20260522x8k.htm\n  - 8-K\n- **[S32]** BCML 10-Q 2026-05-11 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000173098426000048/bcml-20260331x10q.htm\n  - 10-Q\n- **[S33]** BCML 8-K 2026-04-23 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1730984/000173098426000032/bcml-20260423x8k.htm\n  - 8-K\n- **[S34]** Item 1 Business summary (nlp)\n  - ### Item 1 \u2014 Business - Risk Factors\u201d below and the section captioned \u201cSpecial Note Regarding Forward-Looking Statements\u201d above and other cautionary statements set forth elsewhe\u2026\n- **[S35]** Item 1A summary (nlp)\n  - ### Item 1A \u2014 Risk Factors - An investment in our common stock is subject to risks inherent in our business. - Before making an investment decision, you should carefully conside\u2026\n- **[S36]** Item 7 summary (nlp)\n  - ### Item 7 \u2014 MD&A - and Analysis of Financial Condition and Results of Operations  This discussion and analysis reviews our consolidated financial statements and other relevant \u2026\n- **[S37]** BCML scenario price ranges (scenarios)\n  - ok=True; base mid=19.68977323878296; headwinds=2; tailwinds=5\n- **[S38]** BCML Altman Z-score (altman)\n  - ok=False; model=classic; Z=None; zone=n/a\n- **[S39]** BCML driver analysis (drivers)\n  - ok=True; drivers=7\n- **[S40]** BCML memo sections (memo)\n  - mode=rules; proxies=3\n- **[S41]** BayCom Corp (BCML) Stock Forecast, Price Targets and Analysts Predictions - TipRanks.com (web) \u2014 https://www.tipranks.com/stocks/bcml/forecast\n  - What is BCML\u2019s average 12-month price target, according to analysts? Based on analyst ratings, BayCom Corp\u2019s 12-month average price target is 32.00.\n- **[S42]** BayCom (BCML) Stock Forecast & Analyst Price Targets (web) \u2014 https://stockanalysis.com/stocks/bcml/forecast/\n  - BayCom Corp (BCML) NASDAQ: BCML ... to 3 analysts polled by S&P Global, BayCom stock has a consensus rating of \"Hold\" and an average price target of $32.67....\n- **[S43]** BayCom (BCML) Stock Price & Overview (web) \u2014 https://stockanalysis.com/stocks/bcml/\n  - Earnings were $23.93 million, an increase of 1.34%. ... According to 3 analysts, the average rating for BCML stock is \"Hold.\" The 12-month stock price target is $32.67, which is\u2026\n- **[S44]** BCML Stock Forecast 2025 - Baycom Corp Price Targets & Predictions (web) \u2014 https://tickernerd.com/stock/bcml-forecast/\n  - The overall analyst consensus for BCML is bullish. Out of 3 Wall Street analysts, 2 rate it as Buy, 1 as Hold, and 0 as Sell, with a median price target of $31.00. Stock price p\u2026\n- **[S45]** BayCom (BCML) Stock Forecast & Analyst Price Targets (web_page) \u2014 https://stockanalysis.com/stocks/bcml/forecast/\n  - BayCom (BCML) Stock Forecast & Analyst Price Targets Collapse BayCom Corp (BCML) NASDAQ: BCML \u00b7 Real-Time Price \u00b7 USD Full Chart Watchlist Alerts Compare 31.14 +0.75 (2.47%) Aug\u2026\n- **[S46]** BayCom (BCML) Stock Price & Overview (web_page) \u2014 https://stockanalysis.com/stocks/bcml/\n  - BayCom (BCML) Stock Price & Overview Collapse BayCom Corp (BCML) NASDAQ: BCML \u00b7 Real-Time Price \u00b7 USD Full Chart Watchlist Alerts Compare 31.14 +0.75 (2.47%) Aug 11, 2026, 2:41 \u2026\n- **[S47]** BCML driver analysis (drivers)\n  - ok=True; drivers=7\n- **[S48]** BayCom (BCML) Stock Forecast & Analyst Price Targets (web) \u2014 https://stockanalysis.com/stocks/bcml/forecast/\n  - Jun 16, 2026 \u00b7 Stock forecasts and analyst price target predictions for BayCom Corp (BCML) stock, with detailed revenue and earnings estimates.\n- **[S49]** BCML | BayCom Corp. Analyst Estimates & Ratings \u2013 WSJBayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ...BayCom Corp (BCML) Stock Forecast, Price Target, and Price ...BCML Stock Price | BayCom Corp. Stock Quote (U.S.: Nasdaq ...BCML Stock Quote Price and Forecast | CNNBank of America (BAC) Stock Forecast and Price Target 2026 (web) \u2014 https://www.wsj.com/market-data/quotes/BCML/research-ratings\n  - BayCom Corp. analyst ratings, historical stock prices, earnings estimates & actuals. BCML updated stock price target summary. Find the latest BayCom Corp (BCML) stock quote, his\u2026\n- **[S50]** BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo ... (web) \u2014 https://finance.yahoo.com/quote/BCML/?fr=sycsrp_catchall\n  - Find the latest BayCom Corp (BCML) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- **[S51]** BayCom Corp (BCML) Stock Forecast, Price Target, and Price ... (web) \u2014 https://seekingalpha.com/symbol/BCML/ratings/sell-side-ratings\n  - Jun 12, 2026 \u00b7 Get detailed forecast and price target charts for BayCom Corp stock on Seeking Alpha. Click here to see the forecast for BCML stock\n- **[S52]** BayCom (BCML) Stock Forecast & Analyst Price Targets (web_page) \u2014 https://stockanalysis.com/stocks/bcml/forecast/\n  - BayCom (BCML) Stock Forecast & Analyst Price Targets Collapse BayCom Corp (BCML) NASDAQ: BCML \u00b7 Real-Time Price \u00b7 USD Full Chart Watchlist Alerts Compare 31.07 +0.68 (2.22%) Aug\u2026\n- **[S53]** BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo Finance (web_page) \u2014 https://finance.yahoo.com/quote/BCML/?fr=sycsrp_catchall\n  - BayCom Corp (BCML) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right column NasdaqGS - Nasdaq R\u2026\n- **[S54]** BCML driver analysis (drivers)\n  - ok=True; drivers=7\n- **[S55]** BayCom Corp: Target Price Consensus and Analysts... (web) \u2014 https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/\n  - Stock BCML BAYCOM CORP. Add to a list.Evolution of the Target Price: BayCom Corp. Changes in Analyst Recommendations: BayCom Corp.\n- **[S56]** BayCom Analyst Ratings and Price Targets | NASDAQ:BCML (web) \u2014 https://www.benzinga.com/quote/BCML/analyst-ratings\n  - BayCom Corp has a consensus price target of $34 based on the ratings of 1 analysts.The analyst firm set a price target for $34.00 expecting BCML to rise to within 12 months (a p\u2026\n- **[S57]** BCML Analyst Ratings | BAYCOM CORP (NASDAQ...) | ChartMill.com (web) \u2014 https://www.chartmill.com/stock/quote/BCML/analyst-ratings\n  - Analyst ratings for BAYCOM CORP (NASDAQ:BCML): Analyst ratings, forecast, price target, upgrades and downgrades.Analysts have set a mean price target forecast of 31.96. This tar\u2026\n- **[S58]** BayCom Corp (BCML) Stock Forecast & Price Target - Investing.com (web) \u2014 https://www.investing.com/equities/baycom-corp-consensus-estimates\n  - Find the latest BayCom Corp (BCML) stock forecast, 12-month price target, predictions and analyst recommendations.\n- **[S59]** Is the options market predicting a spike in Bay Commercial Bank stock? (web) \u2014 https://www.msn.com/en-us/money/top-stocks/is-the-options-market-predicting-a-spike-in-bay-commercial-bank-stock/ar-AA29QWbI\n  - Investors in BayCom Corp BCML need to pay close attention to the stock based on moves in the options market lately. That is because the Sep 18, 2026 $20 Put had some of the high\u2026\n- **[S60]** DA Davidson downgrades BayCom (BCML) (web) \u2014 https://www.msn.com/en-us/money/topstocks/da-davidson-downgrades-baycom-bcml/ar-AA24968R\n  - Fintel reports that on May 26, 2026, DA Davidson downgraded their outlook for BayCom (NasdaqGS:BCML) from Buy to Neutral. Analyst Price Forecast Suggests 8.55% Upside As of May \u2026\n- **[S61]** BayCom trades lower as Brean Capital downgrades post abrupt management change (web) \u2014 https://seekingalpha.com/news/4574139-baycom-trades-lower-as-brean-capital-downgrades-post-abrupt-management-change\n  - BayCom (BCML) was trading lower as Brean Capital cut its recommendation on the stock after the regional bank announced an abrupt management change. Shares were 12.43% down to $2\u2026\n- **[S62]** BayCom (BCML) Sees Hammer Chart Pattern: Time to Buy? (web) \u2014 https://www.aol.com/news/baycom-bcml-sees-hammer-chart-101910517.html\n  - BayCom Corp BCML has been struggling lately, but the selling pressure may be coming to an end soon. That is because BCML recently saw a Hammer Chart Pattern which can signal tha\u2026\n- **[S63]** BayCom Corp: Target Price Consensus and Analysts Recommendations | BCML | US07272M1071 | MarketScreener (web_page) \u2014 https://www.marketscreener.com/quote/stock/BAYCOM-CORP-43257906/consensus/\n  - BayCom Corp: Target Price Consensus and Analysts Recommendations | BCML | US07272M1071 | MarketScreener BAYCOM CORP Add to a list PDF Report Consensus BayCom Corp Stocks BCML US\u2026\n- **[S64]** BCML driver analysis (drivers)\n  - ok=True; drivers=7\n\n## Self-critique\n\n_Automated review (heuristic)._\n\n### Strengths\n- Combines local fundamentals, optional DCF scenarios, and cited sources where available.\n- Keeps a non-advisory framing for local research drafts.\n\n### Issues & gaps\n- Run recorded 1 tool warning(s); see Run warnings before relying on the draft.\n\n### Caution for readers\n- Treat scenario prices as sensitivity output, not a forecast.\n- Re-check primary filings and fresh market data before any decision.\n",
+          "charts": [
+            {
+              "id": "revenue_fcf",
+              "title": "Revenue & FCF history",
+              "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BCML_memo_revenue_fcf.png",
+              "filename": "BCML_memo_revenue_fcf.png",
+              "url": "/charts/BCML_memo_revenue_fcf.png"
+            },
+            {
+              "id": "dcf_scenarios",
+              "title": "DCF scenario prices",
+              "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BCML_memo_dcf_scenarios.png",
+              "filename": "BCML_memo_dcf_scenarios.png",
+              "url": "/charts/BCML_memo_dcf_scenarios.png"
+            },
+            {
+              "id": "base_fcf_path",
+              "title": "Base-case FCF path",
+              "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BCML_memo_base_fcf_path.png",
+              "filename": "BCML_memo_base_fcf_path.png",
+              "url": "/charts/BCML_memo_base_fcf_path.png"
+            },
+            {
+              "id": "ev_ebitda_scenarios",
+              "title": "EV/EBITDA scenario prices",
+              "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BCML_memo_ev_ebitda_scenarios.png",
+              "filename": "BCML_memo_ev_ebitda_scenarios.png",
+              "url": "/charts/BCML_memo_ev_ebitda_scenarios.png"
+            },
+            {
+              "id": "scenario_ranges",
+              "title": "Headwind/tailwind price ranges",
+              "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BCML_memo_scenario_ranges.png",
+              "filename": "BCML_memo_scenario_ranges.png",
+              "url": "/charts/BCML_memo_scenario_ranges.png"
+            },
+            {
+              "id": "peers_normalized",
+              "title": "Normalized price vs peers",
+              "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BCML_memo_peers_normalized.png",
+              "filename": "BCML_memo_peers_normalized.png",
+              "url": "/charts/BCML_memo_peers_normalized.png"
+            }
+          ],
+          "plan": {
+            "ticker": "BCML",
+            "goal": "Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).",
+            "mode": "deep",
+            "template": "memo",
+            "sections": [
+              {
+                "id": "fundamentals",
+                "title": "(1) Snapshot, KPIs & capital structure",
+                "enabled": true,
+                "tools": [
+                  "get_fundamentals"
+                ],
+                "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).",
+                "queries": []
+              },
+              {
+                "id": "multiples",
+                "title": "(2) EV/EBITDA priced-in scenarios",
+                "enabled": true,
+                "tools": [
+                  "run_ev_ebitda"
+                ],
+                "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+                "queries": []
+              },
+              {
+                "id": "valuation",
+                "title": "(3) DCF cross-check",
+                "enabled": true,
+                "tools": [
+                  "run_dcf"
+                ],
+                "notes": "FCF DCF as second valuation lens vs multiples",
+                "queries": []
+              },
+              {
+                "id": "peers",
+                "title": "(4) Peer & factor comps",
+                "enabled": true,
+                "tools": [
+                  "get_peer_comps"
+                ],
+                "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+                "queries": []
+              },
+              {
+                "id": "earnings",
+                "title": "(5) Earnings & surprise history",
+                "enabled": true,
+                "tools": [
+                  "get_earnings"
+                ],
+                "notes": "EPS estimate vs actual vs 1-day move when available",
+                "queries": []
+              },
+              {
+                "id": "web_analysts",
+                "title": "(6a) Street / narrative web",
+                "enabled": true,
+                "tools": [
+                  "search_web"
+                ],
+                "notes": "Analyst targets, thesis debates, guidance headlines",
+                "queries": [
+                  "stock analyst price target OR consensus",
+                  "stock rating OR upgrade OR downgrade OR wall street",
+                  "Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp). analyst view",
+                  "guidance OR investor day OR catalyst"
+                ]
+              },
+              {
+                "id": "web_drivers",
+                "title": "(6b) Drivers & proxies",
+                "enabled": true,
+                "tools": [
+                  "search_web"
+                ],
+                "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+                "queries": [
+                  "Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).",
+                  "outlook OR catalyst OR commodity OR demand drivers",
+                  "sector drivers OR market demand OR competitive position",
+                  "backlog OR contract OR refinancing OR leverage"
+                ]
+              },
+              {
+                "id": "sec_fetch",
+                "title": "(7a) SEC 10-K intake",
+                "enabled": true,
+                "tools": [
+                  "fetch_10k"
+                ],
+                "notes": "Latest 10-K for business, risks, and MD&A",
+                "queries": []
+              },
+              {
+                "id": "recent_filings",
+                "title": "(7b) Recent 10-Q / 8-K headlines",
+                "enabled": true,
+                "tools": [
+                  "fetch_recent_filings"
+                ],
+                "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+                "queries": []
+              },
+              {
+                "id": "business",
+                "title": "(7c) Business overview (Item 1)",
+                "enabled": true,
+                "tools": [
+                  "summarize_item_1"
+                ],
+                "notes": "Company setup & business model from 10-K Item 1",
+                "queries": []
+              },
+              {
+                "id": "risks",
+                "title": "(7d) Risk factors (Item 1A)",
+                "enabled": true,
+                "tools": [
+                  "summarize_item_1a"
+                ],
+                "notes": "Falsification inputs from filing risks",
+                "queries": []
+              },
+              {
+                "id": "mda",
+                "title": "(7e) MD&A (Item 7)",
+                "enabled": true,
+                "tools": [
+                  "summarize_item_7"
+                ],
+                "notes": "Guidance cues and operating commentary",
+                "queries": []
+              },
+              {
+                "id": "scenario_ranges",
+                "title": "(7f) Headwind / tailwind price ranges",
+                "enabled": true,
+                "tools": [
+                  "build_scenario_ranges"
+                ],
+                "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+                "queries": []
+              },
+              {
+                "id": "altman",
+                "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+                "enabled": true,
+                "tools": [
+                  "run_altman_z"
+                ],
+                "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+                "queries": []
+              },
+              {
+                "id": "drivers",
+                "title": "(8) Quarterly driver correlations",
+                "enabled": true,
+                "tools": [
+                  "analyze_drivers"
+                ],
+                "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+                "queries": []
+              },
+              {
+                "id": "memo",
+                "title": "(9) Thesis memo sections",
+                "enabled": true,
+                "tools": [
+                  "draft_memo_sections"
+                ],
+                "notes": "Wall Street forensic memo: exec/thesis, quality of earnings, financial health, valuation assumptions, variant perception, catalysts, falsifiers, limitations",
+                "queries": []
+              }
+            ],
+            "constraints": {
+              "max_steps": 12,
+              "max_sources": 40,
+              "mode": "deep"
+            },
+            "planner_mode": "template",
+            "summary_markdown": "# Research plan \u2014 BCML\n\n**Goal:** Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).\n**Mode:** deep\n**Template:** memo\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp). analyst view; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: Institutional deep dive triggered by FilingDesk: President and CEO Baron Christopher F open-market buy $250,718 (BayCom Corp).; outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n14. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n15. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n16. **\u2713 (9) Thesis memo sections** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Wall Street forensic memo: exec/thesis, quality of earnings, financial health, valuation assumptions, variant perception, catalysts, falsifiers, limitations\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 4.4%, FCF margin 25.0%, WACC 10.0%\n- Bull: growth 11.4%, FCF margin 28.0%, WACC 9.0%\n- Bear: growth -2.6%, FCF margin 20.0%, WACC 12.0%\n\n## EV/EBITDA assumptions\n- Base: EBITDA 101363000.0, multiple 2.0x\n- Bull: EBITDA 116567449.99999999, multiple 2.6x\n- Bear: EBITDA 86158550.0, multiple 1.3x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+            "assumptions": {
+              "method": "revenue_fcf_dcf",
+              "explicit_years": 5,
+              "base": {
+                "label": "base",
+                "revenue_growth": 0.04351630703343765,
+                "fcf_margin": 0.25,
+                "wacc": 0.1,
+                "terminal_growth": 0.025,
+                "explicit_years": 5
+              },
+              "bull": {
+                "label": "bull",
+                "revenue_growth": 0.11351630703343765,
+                "fcf_margin": 0.28,
+                "wacc": 0.09,
+                "terminal_growth": 0.03,
+                "explicit_years": 5
+              },
+              "bear": {
+                "label": "bear",
+                "revenue_growth": -0.026483692966562354,
+                "fcf_margin": 0.2,
+                "wacc": 0.12,
+                "terminal_growth": 0.015,
+                "explicit_years": 5
+              },
+              "notes": [
+                "Base revenue growth seeded from historical rate (4.4%)."
+              ],
+              "seed_revenue": 101363000.0,
+              "seed_fcf": 30085000.0,
+              "seed_shares": 10909317.0,
+              "seed_net_debt": -4400000.0,
+              "user_edited": false
+            },
+            "multiples": {
+              "method": "ev_sales",
+              "metric_label": "Revenue (EV/Sales)",
+              "base": {
+                "label": "base",
+                "ebitda": 101363000.0,
+                "multiple": 1.9582335960853565
+              },
+              "bull": {
+                "label": "bull",
+                "ebitda": 116567449.99999999,
+                "multiple": 2.6436153547152315
+              },
+              "bear": {
+                "label": "bear",
+                "ebitda": 86158550.0,
+                "multiple": 1.2728518374554818
+              },
+              "notes": [
+                "EBITDA missing or non-positive \u2014 switched priced-in model to EV/Sales (no placeholder EBITDA).",
+                "Base EV/Sales seeded from current EV \u00f7 revenue (2.0x)."
+              ],
+              "seed_ebitda": 101363000.0,
+              "seed_multiple": 1.9582335960853565,
+              "seed_net_debt": -4400000.0,
+              "seed_shares": 10909317.0,
+              "user_edited": false
+            }
+          },
+          "critique": {
+            "mode": "heuristic",
+            "issues": [
+              "Run recorded 1 tool warning(s); see Run warnings before relying on the draft."
+            ],
+            "issue_count": 1
+          },
+          "valuation": {
+            "scenarios": {
+              "bear": {
+                "share_price": 15.53848292091473
+              },
+              "base": {
+                "share_price": 34.736637621812896
+              },
+              "bull": {
+                "share_price": 63.96868467991694
+              }
+            },
+            "spot_price": 31.27,
+            "ok": true,
+            "method": "revenue_fcf_dcf"
+          },
+          "multiples": {
+            "scenarios": {
+              "bear": {
+                "share_price": 10.455931263157906
+              },
+              "base": {
+                "share_price": 18.598087487970144
+              },
+              "bull": {
+                "share_price": 28.650693776704806
+              }
+            },
+            "ok": true
+          },
+          "price_ranges": {
+            "company_name": "BayCom Corp",
+            "spot_price": 31.27,
+            "dcf": {
+              "scenarios": {
+                "bear": {
+                  "share_price": 15.53848292091473
+                },
+                "base": {
+                  "share_price": 34.736637621812896
+                },
+                "bull": {
+                  "share_price": 63.96868467991694
+                }
+              },
+              "spot_price": 31.27,
+              "ok": true,
+              "method": "revenue_fcf_dcf"
+            },
+            "multiples": {
+              "scenarios": {
+                "bear": {
+                  "share_price": 10.455931263157906
+                },
+                "base": {
+                  "share_price": 18.598087487970144
+                },
+                "bull": {
+                  "share_price": 28.650693776704806
+                }
+              },
+              "ok": true,
+              "method": "ev_ebitda"
+            }
+          },
+          "error": null
+        }
+      ],
+      "pack_progress": {
+        "index": 1,
+        "total": 5,
+        "current": "memo"
+      },
+      "report_markdown": ""
+    },
+    "error": "Interrupted by app restart while running (memo: [valuation] Drafting memo thesis sections for BCML). Re-run the ticker to continue.",
+    "thoughts": [
+      {
+        "ts": "2026-08-11T18:34:48.353463+00:00",
+        "kind": "think",
+        "message": "Full pack started for BCML."
+      },
+      {
+        "ts": "2026-08-11T18:34:48.361481+00:00",
+        "kind": "think",
+        "message": "Starting full template pack for BCML (5 templates)."
+      },
+      {
+        "ts": "2026-08-11T18:34:48.381389+00:00",
+        "kind": "act",
+        "message": "Pack step 1/5: template `memo`"
+      },
+      {
+        "ts": "2026-08-11T18:34:51.217388+00:00",
+        "kind": "think",
+        "message": "Executing approved plan for BCML (memo) via LLM provider `ollama`."
+      },
+      {
+        "ts": "2026-08-11T18:34:51.232349+00:00",
+        "kind": "act",
+        "message": "Running section `fundamentals`: (1) Snapshot, KPIs & capital structure"
+      },
+      {
+        "ts": "2026-08-11T18:34:51.657070+00:00",
+        "kind": "act",
+        "message": "Running section `multiples`: (2) EV/EBITDA priced-in scenarios"
+      },
+      {
+        "ts": "2026-08-11T18:34:51.678014+00:00",
+        "kind": "act",
+        "message": "Running section `valuation`: (3) DCF cross-check"
+      },
+      {
+        "ts": "2026-08-11T18:34:51.695967+00:00",
+        "kind": "act",
+        "message": "Running section `peers`: (4) Peer & factor comps"
+      },
+      {
+        "ts": "2026-08-11T18:34:56.035125+00:00",
+        "kind": "act",
+        "message": "Running section `earnings`: (5) Earnings & surprise history"
+      },
+      {
+        "ts": "2026-08-11T18:34:57.581518+00:00",
+        "kind": "act",
+        "message": "Running section `web_analysts`: (6a) Street / narrative web"
+      },
+      {
+        "ts": "2026-08-11T18:38:35.366279+00:00",
+        "kind": "act",
+        "message": "Running section `web_drivers`: (6b) Drivers & proxies"
+      },
+      {
+        "ts": "2026-08-11T18:42:14.266868+00:00",
+        "kind": "act",
+        "message": "Running section `sec_fetch`: (7a) SEC 10-K intake"
+      },
+      {
+        "ts": "2026-08-11T18:42:27.163906+00:00",
+        "kind": "act",
+        "message": "Running section `recent_filings`: (7b) Recent 10-Q / 8-K headlines"
+      },
+      {
+        "ts": "2026-08-11T18:42:28.817449+00:00",
+        "kind": "act",
+        "message": "Running section `business`: (7c) Business overview (Item 1)"
+      },
+      {
+        "ts": "2026-08-11T18:45:30.545618+00:00",
+        "kind": "act",
+        "message": "Running section `risks`: (7d) Risk factors (Item 1A)"
+      },
+      {
+        "ts": "2026-08-11T18:48:32.653229+00:00",
+        "kind": "act",
+        "message": "Running section `mda`: (7e) MD&A (Item 7)"
+      },
+      {
+        "ts": "2026-08-11T18:51:42.121960+00:00",
+        "kind": "act",
+        "message": "Running section `scenario_ranges`: (7f) Headwind / tailwind price ranges"
+      },
+      {
+        "ts": "2026-08-11T18:51:49.082303+00:00",
+        "kind": "act",
+        "message": "Running section `altman`: (7g) Altman Z \u2014 medium-term bankruptcy risk"
+      },
+      {
+        "ts": "2026-08-11T18:51:49.261934+00:00",
+        "kind": "act",
+        "message": "Running section `drivers`: (8) Quarterly driver correlations"
+      },
+      {
+        "ts": "2026-08-11T18:52:01.212926+00:00",
+        "kind": "act",
+        "message": "Running section `memo`: (9) Thesis memo sections"
+      },
+      {
+        "ts": "2026-08-11T18:55:22.785866+00:00",
+        "kind": "think",
+        "message": "Starting iterative review for template `memo` (max 3 follow-ups)."
+      },
+      {
+        "ts": "2026-08-11T18:57:18.226911+00:00",
+        "kind": "think",
+        "message": "Still need to analyze drivers and write memo sections. Missing analyst targets and drivers."
+      },
+      {
+        "ts": "2026-08-11T18:57:18.247369+00:00",
+        "kind": "act",
+        "message": "Follow-up `search_web` \u2014 Missing analyst targets"
+      },
+      {
+        "ts": "2026-08-11T19:00:45.683265+00:00",
+        "kind": "act",
+        "message": "Follow-up `analyze_drivers` \u2014 Still need to analyze drivers"
+      },
+      {
+        "ts": "2026-08-11T19:01:52.629711+00:00",
+        "kind": "think",
+        "message": "Still need to analyze drivers and write memo sections. Missing analyst targets and drivers."
+      },
+      {
+        "ts": "2026-08-11T19:01:52.751386+00:00",
+        "kind": "act",
+        "message": "Follow-up `search_web` \u2014 Missing analyst targets"
+      },
+      {
+        "ts": "2026-08-11T19:05:20.227813+00:00",
+        "kind": "act",
+        "message": "Follow-up `analyze_drivers` \u2014 Still need to analyze drivers"
+      },
+      {
+        "ts": "2026-08-11T19:06:26.265199+00:00",
+        "kind": "think",
+        "message": "Still need to analyze drivers and write memo sections. Missing analyst targets and drivers."
+      },
+      {
+        "ts": "2026-08-11T19:06:26.290162+00:00",
+        "kind": "act",
+        "message": "Follow-up `search_web` \u2014 Missing analyst targets"
+      },
+      {
+        "ts": "2026-08-11T19:09:34.867860+00:00",
+        "kind": "act",
+        "message": "Follow-up `analyze_drivers` \u2014 Still need to analyze drivers"
+      },
+      {
+        "ts": "2026-08-11T19:09:36.312017+00:00",
+        "kind": "done",
+        "message": "Reached max iterative steps."
+      },
+      {
+        "ts": "2026-08-11T19:09:36.326977+00:00",
+        "kind": "act",
+        "message": "Building revenue/FCF, valuation, and peer charts."
+      },
+      {
+        "ts": "2026-08-11T19:09:41.285102+00:00",
+        "kind": "think",
+        "message": "Generated 6 chart(s)."
+      },
+      {
+        "ts": "2026-08-11T19:09:41.310037+00:00",
+        "kind": "think",
+        "message": "Reviewing draft for unsupported claims and fragile assumptions."
+      },
+      {
+        "ts": "2026-08-11T19:12:56.687875+00:00",
+        "kind": "gap",
+        "message": "Self-critique (heuristic): 1 issue(s) flagged."
+      },
+      {
+        "ts": "2026-08-11T19:12:59.327651+00:00",
+        "kind": "done",
+        "message": "Research run finished."
+      },
+      {
+        "ts": "2026-08-11T19:12:59.419407+00:00",
+        "kind": "act",
+        "message": "Pack step 2/5: template `valuation`"
+      },
+      {
+        "ts": "2026-08-11T19:13:00.082421+00:00",
+        "kind": "think",
+        "message": "Executing approved plan for BCML (valuation) via LLM provider `ollama`."
+      },
+      {
+        "ts": "2026-08-11T19:13:00.108350+00:00",
+        "kind": "act",
+        "message": "Running section `fundamentals`: (1) Financial statements & key metrics"
+      },
+      {
+        "ts": "2026-08-11T19:13:00.572773+00:00",
+        "kind": "act",
+        "message": "Running section `valuation`: (2) DCF assumptions & intrinsic value"
+      },
+      {
+        "ts": "2026-08-11T19:13:00.610671+00:00",
+        "kind": "act",
+        "message": "Running section `multiples`: (2b) EV/EBITDA priced-in scenarios"
+      },
+      {
+        "ts": "2026-08-11T19:13:00.643583+00:00",
+        "kind": "act",
+        "message": "Running section `web_analysts`: (3) Analyst reports & Street targets"
+      },
+      {
+        "ts": "2026-08-11T19:16:32.988599+00:00",
+        "kind": "act",
+        "message": "Running section `web_drivers`: (4) Market & commodity drivers"
+      },
+      {
+        "ts": "2026-08-11T19:20:05.166157+00:00",
+        "kind": "act",
+        "message": "Running section `sec_fetch`: (5a) SEC 10-K intake"
+      },
+      {
+        "ts": "2026-08-11T19:20:06.332112+00:00",
+        "kind": "act",
+        "message": "Running section `business`: (5b) Business overview (Item 1)"
+      },
+      {
+        "ts": "2026-08-11T19:24:59.262338+00:00",
+        "kind": "act",
+        "message": "Running section `risks`: (5c) Risk factors (Item 1A)"
+      },
+      {
+        "ts": "2026-08-11T19:30:12.117587+00:00",
+        "kind": "act",
+        "message": "Running section `mda`: (5d) MD&A (Item 7)"
+      },
+      {
+        "ts": "2026-08-11T19:34:31.839973+00:00",
+        "kind": "act",
+        "message": "Running section `scenario_ranges`: (6) Headwind / tailwind price ranges"
+      },
+      {
+        "ts": "2026-08-11T19:34:32.052916+00:00",
+        "kind": "act",
+        "message": "Running section `altman`: (7) Altman Z \u2014 medium-term bankruptcy risk"
+      },
+      {
+        "ts": "2026-08-11T19:34:32.155935+00:00",
+        "kind": "think",
+        "message": "Starting iterative review for template `valuation` (max 3 follow-ups)."
+      },
+      {
+        "ts": "2026-08-11T19:35:59.962505+00:00",
+        "kind": "think",
+        "message": "Still need to analyze drivers and write memo sections. Missing analyst targets and drivers."
+      },
+      {
+        "ts": "2026-08-11T19:35:59.986440+00:00",
+        "kind": "act",
+        "message": "Follow-up `search_web` \u2014 missing analyst targets and drivers"
+      },
+      {
+        "ts": "2026-08-11T19:40:31.331334+00:00",
+        "kind": "think",
+        "message": "Still need to analyze drivers and write memo sections. Missing analyst targets and drivers."
+      },
+      {
+        "ts": "2026-08-11T19:40:31.357265+00:00",
+        "kind": "act",
+        "message": "Follow-up `search_web` \u2014 missing analyst targets and drivers"
+      },
+      {
+        "ts": "2026-08-11T19:45:03.976449+00:00",
+        "kind": "think",
+        "message": "Still need to analyze drivers and write memo sections. Missing analyst targets and drivers."
+      },
+      {
+        "ts": "2026-08-11T19:45:04.002378+00:00",
+        "kind": "act",
+        "message": "Follow-up `search_web` \u2014 missing analyst targets and drivers"
+      },
+      {
+        "ts": "2026-08-11T19:48:14.032403+00:00",
+        "kind": "act",
+        "message": "Follow-up `draft_memo_sections` \u2014 write memo sections"
+      },
+      {
+        "ts": "2026-08-11T19:56:35.882610+00:00",
+        "kind": "gap",
+        "message": "Interrupted by app restart while running (memo: [valuation] Drafting memo thesis sections for BCML). Re-run the ticker to continue."
+      }
+    ]
+  },
+  "charts": [
+    "BCML_memo_revenue_fcf.png",
+    "BCML_memo_dcf_scenarios.png",
+    "BCML_memo_base_fcf_path.png",
+    "BCML_memo_ev_ebitda_scenarios.png",
+    "BCML_memo_scenario_ranges.png",
+    "BCML_memo_peers_normalized.png"
+  ]
+}

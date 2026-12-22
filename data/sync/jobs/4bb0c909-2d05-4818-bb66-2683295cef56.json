@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-10-04T01:49:21.622473+00:00",
+  "job": {
+    "id": "4bb0c909-2d05-4818-bb66-2683295cef56",
+    "ticker": "GTLB",
+    "mode": "gems",
+    "goal": "",
+    "template": "gems",
+    "collaborative": false,
+    "llm_provider": "gemini_web",
+    "status": "failed",
+    "stage": "error",
+    "message": "Interrupted by app restart while running (generating: Gemini Web is planning deep research for Regulatory, Legal, Antitrust & ESG Risk Auditor\u2026). Re-run the ticker to continue.",
+    "created_at": "2026-10-03T22:49:01.061123+00:00",
+    "finished_at": "2026-10-04T01:49:21.484843+00:00",
+    "plan": null,
+    "result": null,
+    "error": "Interrupted by app restart while running (generating: Gemini Web is planning deep research for Regulatory, Legal, Antitrust & ESG Risk Auditor\u2026). Re-run the ticker to continue.",
+    "thoughts": [
+      {
+        "ts": "2026-10-03T22:49:03.182621+00:00",
+        "kind": "think",
+        "message": "Initializing multi-Gem research for GTLB across 11 specialized Gem(s) using gemini-web-pro."
+      },
+      {
+        "ts": "2026-10-03T22:49:05.277925+00:00",
+        "kind": "act",
+        "message": "[1/11] Running Fundamental Deep Dive & Sell-Side Analyst (Fundamental Sell-Side) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:49:05.433426+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Fundamental Deep Dive & Sell-Side Analyst\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:49:10.041980+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:49:18.021881+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-03T22:49:19.763364+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Fundamental Deep Dive & Sell-Side Analyst. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:50:18.235824+00:00",
+        "kind": "act",
+        "message": "Deep research plan synthesized. Launching autonomous web research\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:50:23.470331+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Fundamental Deep Dive & Sell-Side Analyst\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:51:33.799212+00:00",
+        "kind": "think",
+        "message": "Google Deep Research completed. Extracted document size: ~15434 chars. Finalizing output\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:51:37.009453+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 40892 characters from Google Deep Research on Gemini Web for Fundamental Deep Dive & Sell-Side Analyst."
+      },
+      {
+        "ts": "2026-10-03T22:52:06.273912+00:00",
+        "kind": "act",
+        "message": "[2/11] Running High-Growth & Tech Equity Investor (Growth & Tech Investor) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:52:06.291858+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for High-Growth & Tech Equity Investor\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:52:07.955735+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:52:14.962969+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-03T22:52:16.816794+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to High-Growth & Tech Equity Investor. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:54:17.839379+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for High-Growth & Tech Equity Investor\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:09:20.373341+00:00",
+        "kind": "act",
+        "message": "[3/11] Running Quality & Value Compounder (Quality Compounder) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:09:20.395289+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Quality & Value Compounder\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:09:21.925056+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:09:27.512158+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Quality & Value Compounder. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:10:54.398663+00:00",
+        "kind": "act",
+        "message": "Deep research plan synthesized. Launching autonomous web research\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:10:59.653558+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Quality & Value Compounder\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:26:04.270472+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 36747 characters from Google Deep Research on Gemini Web for Quality & Value Compounder."
+      },
+      {
+        "ts": "2026-10-03T23:26:38.055563+00:00",
+        "kind": "act",
+        "message": "[4/11] Running Forensic Accounting & Red-Team Bear Case (Forensic & Red-Team Bear) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:26:38.075509+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Forensic Accounting & Red-Team Bear Case\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:26:39.773566+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:26:46.888201+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-03T23:26:48.612903+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Forensic Accounting & Red-Team Bear Case. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:28:13.281668+00:00",
+        "kind": "act",
+        "message": "Deep research plan synthesized. Launching autonomous web research\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:28:18.532197+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Forensic Accounting & Red-Team Bear Case\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:43:22.078713+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 5853 characters from Google Deep Research on Gemini Web for Forensic Accounting & Red-Team Bear Case."
+      },
+      {
+        "ts": "2026-10-03T23:43:26.622788+00:00",
+        "kind": "act",
+        "message": "[5/11] Running Management Governance & Catalyst Engine (Governance & Catalysts) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:43:26.641735+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Management Governance & Catalyst Engine\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:43:28.654932+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:43:35.465618+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-03T23:43:37.347647+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Management Governance & Catalyst Engine. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-03T23:45:38.282714+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Management Governance & Catalyst Engine\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:00:41.010418+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 23239 characters from Google Deep Research on Gemini Web for Management Governance & Catalyst Engine."
+      },
+      {
+        "ts": "2026-10-04T00:01:01.933662+00:00",
+        "kind": "act",
+        "message": "[6/11] Running Institutional Flows & Options Execution (Options & Institutional Flows) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:01:01.955608+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Institutional Flows & Options Execution\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:01:03.388795+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:01:10.759842+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-04T00:01:12.774919+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Institutional Flows & Options Execution. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:03:14.341158+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Institutional Flows & Options Execution\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:18:16.927497+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 1998 characters from Google Deep Research on Gemini Web for Institutional Flows & Options Execution."
+      },
+      {
+        "ts": "2026-10-04T00:18:17.289839+00:00",
+        "kind": "act",
+        "message": "[7/11] Running Industry Structure, Porter's 5 Forces & Peer Benchmarking (Competitive & Peers) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:18:17.305796+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Industry Structure, Porter's 5 Forces & Peer Benchmarking\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:18:18.866823+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:18:25.973627+00:00",
+        "kind": "think",
+        "message": "Activated Google Deep Research mode on Gemini Web."
+      },
+      {
+        "ts": "2026-10-04T00:18:27.820040+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Industry Structure, Porter's 5 Forces & Peer Benchmarking. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:19:24.382141+00:00",
+        "kind": "act",
+        "message": "Deep research plan synthesized. Launching autonomous web research\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:19:29.620033+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Industry Structure, Porter's 5 Forces & Peer Benchmarking\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:34:33.774684+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 26525 characters from Google Deep Research on Gemini Web for Industry Structure, Porter's 5 Forces & Peer Benchmarking."
+      },
+      {
+        "ts": "2026-10-04T00:34:54.645018+00:00",
+        "kind": "act",
+        "message": "[8/11] Running Macroeconomic, Interest Rates & Geopolitical Strategist (Macro & Geopolitics) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:34:54.666960+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Macroeconomic, Interest Rates & Geopolitical Strategist\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:34:56.378543+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:35:33.814918+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Macroeconomic, Interest Rates & Geopolitical Strategist. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:37:34.256726+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Macroeconomic, Interest Rates & Geopolitical Strategist\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:52:36.529326+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 28335 characters from Google Deep Research on Gemini Web for Macroeconomic, Interest Rates & Geopolitical Strategist."
+      },
+      {
+        "ts": "2026-10-04T00:52:38.238863+00:00",
+        "kind": "act",
+        "message": "[9/11] Running Dividend Safety & Total Shareholder Yield Specialist (Dividends & Capital Return) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:52:38.257001+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Dividend Safety & Total Shareholder Yield Specialist\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:52:39.913839+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:53:17.199204+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Dividend Safety & Total Shareholder Yield Specialist. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-04T00:55:18.420884+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Dividend Safety & Total Shareholder Yield Specialist\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:10:20.963952+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 38871 characters from Google Deep Research on Gemini Web for Dividend Safety & Total Shareholder Yield Specialist."
+      },
+      {
+        "ts": "2026-10-04T01:10:22.142831+00:00",
+        "kind": "act",
+        "message": "[10/11] Running Technical Analysis & Quantitative Factor Desk (Technicals & Quant Momentum) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:10:22.163777+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Technical Analysis & Quantitative Factor Desk\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:10:23.835588+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:11:01.603022+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Technical Analysis & Quantitative Factor Desk. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:13:02.996886+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Technical Analysis & Quantitative Factor Desk\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:28:05.815317+00:00",
+        "kind": "think",
+        "message": "Successfully extracted 16941 characters from Google Deep Research on Gemini Web for Technical Analysis & Quantitative Factor Desk."
+      },
+      {
+        "ts": "2026-10-04T01:28:07.409394+00:00",
+        "kind": "act",
+        "message": "[11/11] Running Regulatory, Legal, Antitrust & ESG Risk Auditor (Regulatory & Legal Auditor) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:28:07.428344+00:00",
+        "kind": "act",
+        "message": "Launching Gemini Web browser automation for Regulatory, Legal, Antitrust & ESG Risk Auditor\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:28:09.345172+00:00",
+        "kind": "act",
+        "message": "Navigating to https://gemini.google.com/app\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:28:48.415598+00:00",
+        "kind": "think",
+        "message": "Prompt submitted to Regulatory, Legal, Antitrust & ESG Risk Auditor. Synthesizing deep research plan\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:30:49.458607+00:00",
+        "kind": "think",
+        "message": "Deep research actively browsing web and synthesizing report for Regulatory, Legal, Antitrust & ESG Risk Auditor\u2026"
+      },
+      {
+        "ts": "2026-10-04T01:49:21.613497+00:00",
+        "kind": "gap",
+        "message": "Interrupted by app restart while running (generating: Gemini Web is planning deep research for Regulatory, Legal, Antitrust & ESG Risk Auditor\u2026). Re-run the ticker to continue."
+      }
+    ]
+  },
+  "charts": []
+}

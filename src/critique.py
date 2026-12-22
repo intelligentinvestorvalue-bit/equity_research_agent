@@ -6,7 +6,6 @@ import logging
 import re
 from typing import Any
 
-from src.nlp_engine import ollama_available
 from src.plan_schema import ResearchPlan
 from src.tools import ToolContext
 
@@ -40,7 +39,7 @@ def _heuristic_issues(plan: ResearchPlan, ctx: ToolContext, draft_md: str) -> li
     web = ctx.web or {}
     evidence_n = len(ctx.evidence.items())
 
-    if plan.template in {"valuation", "deep", "memo"} and evidence_n < 2:
+    if plan.template in {"valuation", "deep", "memo", "equity"} and evidence_n < 2:
         issues.append("Very few cited sources; conclusions may be under-supported.")
 
     wants_web = any("search_web" in s.tools for s in plan.enabled_sections())
@@ -67,7 +66,7 @@ def _heuristic_issues(plan: ResearchPlan, ctx: ToolContext, draft_md: str) -> li
             issues.append("EV/EBITDA section was planned but multiples valuation did not complete.")
     if any("draft_memo_sections" in s.tools for s in plan.enabled_sections()):
         if not ((getattr(ctx, "memo", None) or {}).get("markdown")):
-            issues.append("Memo section was planned but thesis sections were not drafted.")
+            issues.append("Memo / MD equity note was planned but thesis sections were not drafted.")
     if fund.get("free_cash_flow") is not None and float(fund["free_cash_flow"] or 0) < 0:
         if "normalized" not in draft_l and "negative" not in draft_l:
             issues.append("Company FCF is negative; ensure the report clearly flags normalized-margin DCF assumptions.")
@@ -76,7 +75,7 @@ def _heuristic_issues(plan: ResearchPlan, ctx: ToolContext, draft_md: str) -> li
     if re.search(r"\b(strong buy|strong sell|must buy|guaranteed)\b", draft_l):
         issues.append("Draft uses strong recommendation language; this local agent should stay descriptive, not advisory.")
 
-    if "not investment advice" not in draft_l:
+    if "not investment advice" not in draft_l and "not a solicitation" not in draft_l:
         issues.append("Missing investment-advice disclaimer.")
 
     if ctx.errors:
@@ -116,13 +115,19 @@ def _format_heuristic_critique(issues: list[str]) -> str:
     return "\n".join(lines)
 
 
-def _ollama_critique(draft_md: str) -> str | None:
-    if not ollama_available():
+
+def _llm_critique(draft_md: str, provider: str | None = None) -> str | None:
+    from src.llm_providers import (
+        generate,
+        model_label,
+        normalize_provider,
+        provider_available,
+    )
+
+    prov = normalize_provider(provider)
+    if not provider_available(prov):
         return None
     try:
-        import httpx
-
-        from src.config import settings
         from src.nlp_engine import chunk_text
 
         chunks = chunk_text(draft_md, max_chars=7000, overlap=200)
@@ -130,24 +135,16 @@ def _ollama_critique(draft_md: str) -> str | None:
         if len(chunks) > 1:
             material = material + "\n\n...\n\n" + chunks[-1]
         prompt = CRITIQUE_PROMPT.format(chunk=material[:9000])
-        url = f"{settings.ollama_base_url}/api/generate"
-        with httpx.Client(timeout=45.0) as client:
-            r = client.post(
-                url,
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": prompt,
-                    "stream": False,
-                    "options": {"temperature": 0.2},
-                },
-            )
-            r.raise_for_status()
-            body = ((r.json() or {}).get("response") or "").strip()
+        body = generate(prompt, prov).strip()
         if not body:
             return None
-        return "## Self-critique\n\n_Automated review (Ollama)._\n\n" + body + "\n"
+        return (
+            f"## Self-critique\n\n_Automated review ({prov} / {model_label(prov)})._\n\n"
+            + body
+            + "\n"
+        )
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Ollama critique failed: %s", exc)
+        logger.warning("LLM critique failed: %s", exc)
         return None
 
 
@@ -163,9 +160,11 @@ def critique_report(
     Does not invent new financial figures into the body.
     """
     issues = _heuristic_issues(plan, ctx, draft_md)
-    ollama_md = _ollama_critique(draft_md) if use_llm else None
-    if ollama_md:
-        critique_md = ollama_md
+    llm_md = (
+        _llm_critique(draft_md, getattr(ctx, "llm_provider", None)) if use_llm else None
+    )
+    if llm_md:
+        critique_md = llm_md
         if issues:
             critique_md = (
                 critique_md.rstrip()
@@ -173,12 +172,11 @@ def critique_report(
                 + "\n".join(f"- {i}" for i in issues)
                 + "\n"
             )
-        mode = "ollama"
+        mode = getattr(ctx, "llm_provider", None) or "llm"
     else:
         critique_md = _format_heuristic_critique(issues)
         mode = "heuristic"
 
-    # Ensure single trailing critique; strip a prior Self-critique if re-run
     body = re.sub(r"\n## Self-critique[\s\S]*$", "\n", draft_md).rstrip() + "\n\n" + critique_md
     if not body.endswith("\n"):
         body += "\n"

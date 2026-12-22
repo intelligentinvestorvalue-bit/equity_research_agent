@@ -174,7 +174,7 @@ def chart_revenue_fcf(
     _annotate_bars(ax, bars_rev, rev_raw, divisor, suffix)
     _annotate_bars(ax, bars_fcf, fcf_raw, divisor, suffix)
     fig.tight_layout()
-    fig.savefig(path, dpi=140, bbox_inches="tight")
+    fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return path
 
@@ -226,7 +226,7 @@ def chart_dcf_scenarios(
             color="#e8f0eb",
         )
     fig.tight_layout()
-    fig.savefig(path, dpi=140, bbox_inches="tight")
+    fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return path
 
@@ -270,7 +270,7 @@ def chart_base_fcf_path(
     ax.set_title(f"{ticker.upper()} — Base-case projected FCF ({suffix or 'USD'})")
     ax.grid(True, alpha=0.35)
     fig.tight_layout()
-    fig.savefig(path, dpi=140, bbox_inches="tight")
+    fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return path
 
@@ -318,7 +318,7 @@ def chart_ev_ebitda_scenarios(
             color="#e8f0eb",
         )
     fig.tight_layout()
-    fig.savefig(path, dpi=140, bbox_inches="tight")
+    fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return path
 
@@ -376,7 +376,7 @@ def chart_scenario_ranges(
             color="#e8f0eb",
         )
     fig.tight_layout()
-    fig.savefig(path, dpi=140, bbox_inches="tight")
+    fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return path
 
@@ -417,7 +417,7 @@ def chart_peer_normalized(
     ax.legend(frameon=False, labelcolor="#e8f0eb", fontsize=8, ncol=2)
     ax.grid(True, alpha=0.35)
     fig.tight_layout()
-    fig.savefig(path, dpi=140, bbox_inches="tight")
+    fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return path
 

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{{ ticker }} · Gem Research Results</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260906" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  {% include "partials/nav.html" %}
+  <main class="wrap wide">
+    <header class="row" style="align-items: flex-start;">
+      <div>
+        <p class="brand">{{ ticker }} · {% if company_name %}{{ company_name }}{% else %}Gem Research{% endif %}</p>
+        <p class="sub">
+          Institutional Gem Multi-Desk Output
+          {% if created_at %} · {{ created_at[:16].replace('T', ' ') }} UTC{% endif %}
+          · Provider: {{ llm_provider }}
+          {% if model %} · Engine: <span class="badge status-completed" style="font-size: 0.78rem; padding: 0.15rem 0.5rem; text-transform: none;">{{ model }}</span>{% endif %}
+        </p>
+        {% if goal %}<p class="fine" style="margin-top: 0.25rem;">Focus: {{ goal }}</p>{% endif %}
+      </div>
+      <div class="actions">
+        {% if status == 'completed' %}
+        <form method="post" action="/gems/{{ job_id }}/email" style="margin: 0; display: inline-block;">
+          <button type="submit" class="btn secondary" title="Email all individual PDF reports to intelligentinvestorvalue@gmail.com">📧 Email PDFs</button>
+        </form>
+        {% endif %}
+        <a class="btn" href="/gems/{{ job_id }}/all-reports.zip" title="Download ZIP with all PDFs and Word files">📦 Download All (.ZIP)</a>
+        <a class="btn secondary" href="/gems">← New Gem Run</a>
+        <a class="btn secondary" href="/dashboard">Dashboard</a>
+        <form method="post" action="/gems/{{ job_id }}/delete" style="margin: 0; display: inline-block;" onsubmit="return confirm('Permanently delete all reports and data for this Gem research run?');">
+          <button type="submit" class="btn danger" title="Delete this research run and files">🗑 Delete</button>
+        </form>
+      </div>
+    </header>
+
+    {% if email_status %}
+      {% if email_status.sent %}
+      <div style="background: rgba(43, 107, 79, 0.2); border: 1px solid #28543d; border-radius: 8px; padding: 0.65rem 1rem; margin-bottom: 1.25rem; font-size: 0.88rem; color: #a5d6b8; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <div>
+          <span>✉️ <strong>All {{ email_status.pdf_count }} individual PDF reports emailed to:</strong> <code>{{ email_status.recipient }}</code></span>
+        </div>
+        <form method="post" action="/gems/{{ job_id }}/email" style="margin: 0;">
+          <button type="submit" class="btn secondary compact" style="font-size: 0.8rem;">Resend Email</button>
+        </form>
+      </div>
+      {% elif email_status.reason == 'SMTP_PASSWORD not configured' %}
+      <div style="background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 8px; padding: 0.65rem 1rem; margin-bottom: 1.25rem; font-size: 0.88rem; color: #fde047; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <div>
+          <span>💡 <strong>Email Auto-Dispatch:</strong> To automatically receive all individual PDFs at <code>{{ email_status.recipient }}</code>, set <code>SMTP_PASSWORD</code> (Gmail App Password) in <code>.env</code>.</span>
+        </div>
+        <form method="post" action="/gems/{{ job_id }}/email" style="margin: 0;">
+          <button type="submit" class="btn secondary compact" style="font-size: 0.8rem;">Send Now</button>
+        </form>
+      </div>
+      {% elif email_status.error %}
+      <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 0.65rem 1rem; margin-bottom: 1.25rem; font-size: 0.88rem; color: #fca5a5; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <div>
+          <span>⚠️ <strong>Email delivery failed:</strong> {{ email_status.error }}</span>
+        </div>
+        <form method="post" action="/gems/{{ job_id }}/email" style="margin: 0;">
+          <button type="submit" class="btn secondary compact" style="font-size: 0.8rem;">Retry Send</button>
+        </form>
+      </div>
+      {% endif %}
+    {% endif %}
+
+    {% if status in ['queued', 'starting', 'running'] %}
+    {% set pct = ((gem_reports|length / total_gems) * 100)|int if total_gems else 15 %}
+    <div id="panel" class="panel" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+        <p id="state" class="status" style="margin: 0;">
+          Running: {{ stage }}…{% if total_gems %} ({{ completed_count or 0 }}/{{ total_gems }} Gems ready){% endif %}
+        </p>
+        <form method="post" action="/jobs/{{ job_id }}/cancel" style="margin: 0;">
+          <button type="submit" class="btn danger compact">Stop Run</button>
+        </form>
+      </div>
+      <p id="detail" class="fine">{{ message or 'Processing selected Gems…' }}</p>
+      <div class="bar"><div id="fill" style="width: {{ [pct, 10]|max }}%;"></div></div>
+    </div>
+    {% endif %}
+
+    {% if gem_reports %}
+    <div class="pack-shell" data-pack style="margin-top: 1rem;">
+      <p class="scenario-label">Specialized Gem Reports ({{ gem_reports|length }})</p>
+      <div class="template-menu pack-template-bar" role="tablist" aria-label="Gem reports">
+        {% for r in gem_reports %}
+        <button type="button"
+                class="template-menu-item {% if loop.first %}active{% endif %}"
+                role="tab"
+                data-gem-tab="{{ r.id }}"
+                aria-selected="{{ 'true' if loop.first else 'false' }}">
+          <strong>{{ r.icon }} {{ r.short_title }}</strong>
+          <span class="muted">{{ r.status }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      {% for r in gem_reports %}
+      <div class="pack-panel {% if loop.first %}active{% endif %}"
+           data-gem-panel="{{ r.id }}"
+           {% if not loop.first %}hidden{% endif %}>
+        
+        <div class="template-actions-bar">
+          <div>
+            <strong style="color: var(--text); font-size: 1rem;">{{ r.icon }} {{ r.name }}</strong>
+            <div class="fine" style="margin: 0; color: var(--muted);">{{ r.tagline }}</div>
+          </div>
+          <div class="actions">
+            <a class="btn compact" href="{{ r.pdf_url }}?disposition=inline" target="_blank" title="View PDF in new tab">View PDF</a>
+            <a class="btn secondary compact" href="{{ r.pdf_url }}" title="Download PDF report">Download PDF</a>
+            <a class="btn secondary compact" href="{{ r.docx_url }}" title="Download Word report">Download Word (.docx)</a>
+            <a class="btn secondary compact" href="{{ r.md_url }}" title="Download Markdown source">.md</a>
+          </div>
+        </div>
+
+        <article class="report tab-report" data-gem-md="{{ r.id }}"></article>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="status warn">Waiting for Gem analysis to start…</p>
+    {% endif %}
+  </main>
+
+  <script>
+    const gemMarkdown = {
+      {% for r in gem_reports %}
+      {{ r.id|tojson }}: {{ r.report_markdown|tojson }},
+      {% endfor %}
+    };
+
+    function enhanceTables(root) {
+      if (!root) return;
+      root.querySelectorAll("table").forEach((table) => {
+        table.classList.add("fin-table");
+        const colCount = table.querySelectorAll("thead th, tr:first-child th, tr:first-child td").length;
+        const numericWide = colCount >= 4;
+        table.querySelectorAll("th, td").forEach((cell) => {
+          const col = cell.cellIndex;
+          if (col > 0 && numericWide) cell.classList.add("num");
+        });
+        if (!table.parentElement || !table.parentElement.classList.contains("table-scroll")) {
+          const wrap = document.createElement("div");
+          wrap.className = "table-scroll";
+          table.parentNode.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        }
+      });
+    }
+
+    Object.keys(gemMarkdown).forEach((id) => {
+      const el = document.querySelector(`[data-gem-md="${id}"]`);
+      if (el) {
+        el.innerHTML = marked.parse(gemMarkdown[id] || "");
+        enhanceTables(el);
+      }
+    });
+
+    // Tab switching logic
+    const gemBtns = [...document.querySelectorAll("[data-gem-tab]")];
+    const gemPanels = [...document.querySelectorAll("[data-gem-panel]")];
+
+    function activateGem(id, pushHash) {
+      gemBtns.forEach((btn) => {
+        const on = btn.dataset.gemTab === id;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      gemPanels.forEach((panel) => {
+        const on = panel.dataset.gemPanel === id;
+        panel.classList.toggle("active", on);
+        panel.hidden = !on;
+      });
+      if (pushHash) history.replaceState(null, "", `#gem-${id}`);
+    }
+
+    gemBtns.forEach((btn) => btn.addEventListener("click", () => activateGem(btn.dataset.gemTab, true)));
+
+    const hash = (location.hash || "").replace(/^#/, "");
+    if (hash.startsWith("gem-")) {
+      const targetId = hash.slice(4);
+      if (gemBtns.some((b) => b.dataset.gemTab === targetId)) activateGem(targetId, false);
+    }
+
+    // Auto-refresh while job is running (slower interval once reports are visible so you can read them)
+    {% if status in ['queued', 'starting', 'running'] %}
+    setTimeout(() => {
+      window.location.reload();
+    }, {{ 12000 if gem_reports else 5000 }});
+    {% endif %}
+  </script>
+</body>
+</html>

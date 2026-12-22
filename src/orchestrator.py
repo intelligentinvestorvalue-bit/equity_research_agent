@@ -36,6 +36,7 @@ def run_research(
     use_plan: bool = True,
     template: str = "auto",
     think: Any | None = None,
+    llm_provider: str = "ollama",
 ) -> dict[str, Any]:
     """
     mode:
@@ -53,11 +54,34 @@ def run_research(
     if mode not in {"fast", "deep"}:
         raise ValueError(f"Unknown mode: {mode}")
 
+    from src.llm_providers import normalize_provider, reset_llm_provider, set_llm_provider
+
+    provider = normalize_provider(llm_provider)
     if use_plan:
         progress("plan", "Generating research plan")
-        plan = generate_plan(ticker, mode=mode, goal=goal, template=template)
-        return run_planned_research(plan, progress=progress, think=think)
+        plan = generate_plan(
+            ticker, mode=mode, goal=goal, template=template, llm_provider=provider
+        )
+        return run_planned_research(
+            plan, progress=progress, think=think, llm_provider=provider
+        )
 
+    token = set_llm_provider(provider)
+    try:
+        return _run_legacy_research(
+            ticker, mode=mode, progress=progress, llm_provider=provider
+        )
+    finally:
+        reset_llm_provider(token)
+
+
+def _run_legacy_research(
+    ticker: str,
+    *,
+    mode: str,
+    progress: ProgressCb,
+    llm_provider: str,
+) -> dict[str, Any]:
     started = datetime.now(timezone.utc).isoformat()
     progress("quant", f"Fetching fundamentals/options for {ticker}")
     quant = quant_engine.run_quant(ticker)
@@ -111,10 +135,11 @@ def run_research(
         }
         result["sections"] = {"error": str(exc), "extraction_ok": False}
 
-    progress("nlp", "Running local LLM / fallback summarizer")
-    nlp = nlp_engine.run_nlp(sections)
+    progress("nlp", "Running LLM / fallback summarizer")
+    nlp = nlp_engine.run_nlp(sections, provider=llm_provider)
     result["nlp"] = {
         "ollama_up": nlp.get("ollama_up"),
+        "provider": nlp.get("provider"),
         "business_mode": nlp.get("business", {}).get("mode"),
         "item_1a_mode": nlp.get("item_1a", {}).get("mode"),
         "item_7_mode": nlp.get("item_7", {}).get("mode"),
@@ -133,11 +158,12 @@ def run_with_plan(
     plan: ResearchPlan | dict[str, Any],
     progress: ProgressCb | None = None,
     think: Any | None = None,
+    llm_provider: str = "ollama",
 ) -> dict[str, Any]:
     """Execute an already-approved plan."""
     if isinstance(plan, dict):
         plan = ResearchPlan.model_validate(plan)
-    return run_planned_research(plan, progress=progress, think=think)
+    return run_planned_research(plan, progress=progress, think=think, llm_provider=llm_provider)
 
 
 def _format_fast_report(ticker: str, quant: dict[str, Any]) -> str:

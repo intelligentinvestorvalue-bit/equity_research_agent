@@ -84,30 +84,106 @@ def build_research_queries(
     goal: str = "",
     extra_queries: list[str] | None = None,
 ) -> list[str]:
-    """Default query set for analyst / news / sector drivers."""
-    name = (company_name or ticker).strip()
-    queries = [
-        f"{ticker} stock analyst price target",
-        f"{name} ({ticker}) earnings OR outlook OR guidance",
-        f"{ticker} news",
+    """Default query set — always company-disambiguated: '{name} ({ticker}) {topic}'."""
+    topics = [
+        "stock analyst price target OR consensus",
+        "earnings OR outlook OR guidance",
+        "stock news OR catalyst",
     ]
-    goal = (goal or "").strip()
-    if goal:
-        queries.append(f"{ticker} {goal}")
-    for q in extra_queries or []:
-        q = (q or "").strip()
-        if q and q not in queries:
-            queries.append(q)
-    # de-dupe preserve order
-    seen: set[str] = set()
+    if (goal or "").strip():
+        topics.append(goal.strip())
+    topics.extend(extra_queries or [])
+    return disambiguate_queries(topics, ticker, company_name, limit=6)
+
+
+def disambiguate_queries(
+    topics_or_queries: list[str],
+    ticker: str,
+    company_name: str | None = None,
+    *,
+    limit: int = 8,
+) -> list[str]:
+    """Force query shape: f\"{company_name} ({ticker}) {topic}\" to avoid ticker collisions."""
+    ticker = (ticker or "").upper().strip()
+    name = (company_name or ticker).strip()
     out: list[str] = []
-    for q in queries:
-        key = q.lower()
+    seen: set[str] = set()
+    for raw in topics_or_queries:
+        q = (raw or "").strip()
+        if not q:
+            continue
+        low = q.lower()
+        if name.lower() != ticker.lower() and name.lower() in low and ticker.lower() in low:
+            final = q
+        else:
+            rest = q
+            for prefix in (f"{name} ({ticker})", f"{ticker} ({name})", name, ticker):
+                if rest.lower().startswith(prefix.lower()):
+                    rest = rest[len(prefix) :].strip(" -:|")
+                    break
+            # Strip leading bare ticker when query is "{TICKER} topic"
+            if rest.upper().startswith(ticker + " "):
+                rest = rest[len(ticker) :].strip(" -:|")
+            final = f"{name} ({ticker}) {rest}".strip() if rest else f"{name} ({ticker}) stock"
+        key = final.lower()
         if key in seen:
             continue
         seen.add(key)
-        out.append(q)
-    return out[:6]
+        out.append(final)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def filter_relevant_hits(
+    hits: list[dict[str, Any]],
+    ticker: str,
+    company_name: str | None = None,
+) -> list[dict[str, Any]]:
+    """Drop obvious ticker collisions (Singapore COE quotas, Coe College, etc.)."""
+    ticker_u = (ticker or "").upper().strip()
+    name = (company_name or "").strip()
+    name_tokens = [
+        t.lower()
+        for t in re.findall(r"[A-Za-z]{3,}", name)
+        if t.lower() not in {"inc", "corp", "ltd", "the", "and", "company", "group", "limited", "plc"}
+    ]
+    noise_res = [
+        re.compile(r"\bcoe\s+quota\b", re.I),
+        re.compile(r"\bcertificate\s+of\s+entitlement\b", re.I),
+        re.compile(r"\bsingapore\b.*\bcoe\b", re.I),
+        re.compile(r"\bdavid\s+allan\s+coe\b", re.I),
+        re.compile(r"\bcoe\s+college\b", re.I),
+        re.compile(r"\bvehicle\s+quota\b", re.I),
+        re.compile(r"\bcategory\s+[a-e]\s+coe\b", re.I),
+    ]
+    kept: list[dict[str, Any]] = []
+    for h in hits:
+        blob = f"{h.get('title') or ''} {h.get('snippet') or ''} {h.get('url') or ''}"
+        low = blob.lower()
+        if any(rx.search(blob) for rx in noise_res):
+            if name_tokens and sum(1 for t in name_tokens if t in low) >= min(2, len(name_tokens)):
+                kept.append(dict(h, relevance="high"))
+            continue
+        has_ticker = bool(ticker_u) and (
+            re.search(rf"\b{re.escape(ticker_u)}\b", blob, flags=re.I) is not None
+            or f"({ticker_u.lower()})" in low
+        )
+        has_name = bool(name_tokens) and sum(1 for t in name_tokens[:3] if t in low) >= 1
+        kept.append(dict(h, relevance="high" if (has_ticker or has_name) else "low"))
+
+    high = [h for h in kept if h.get("relevance") == "high"]
+    if len(high) >= 3:
+        return high
+    seen: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for h in high + kept:
+        u = h.get("url") or ""
+        if u in seen:
+            continue
+        seen.add(u)
+        out.append(h)
+    return out
 
 
 def fetch_url_text(url: str, max_chars: int = 12000, timeout: float = 20.0) -> dict[str, Any]:
@@ -160,6 +236,8 @@ def search_and_read(
     *,
     max_results_per_query: int = 5,
     max_pages_to_fetch: int = 4,
+    ticker: str | None = None,
+    company_name: str | None = None,
 ) -> dict[str, Any]:
     """Run text+news search across queries, then fetch a few top pages."""
     import time
@@ -190,6 +268,8 @@ def search_and_read(
         if url not in by_url:
             by_url[url] = h
     unique = list(by_url.values())
+    if ticker:
+        unique = filter_relevant_hits(unique, ticker, company_name)
 
     pages: list[dict[str, Any]] = []
     for h in unique[:max_pages_to_fetch]:

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-10-02T21:32:21.077972+00:00",
+  "job": {
+    "id": "c9922e87-805d-4cec-9e88-6cf0ad7c0d62",
+    "ticker": "AAPL",
+    "mode": "gems",
+    "goal": "Test goal",
+    "template": "gems",
+    "collaborative": false,
+    "llm_provider": "google",
+    "status": "completed",
+    "stage": "done",
+    "message": "Completed 0 Gem reports via deep-research-pro-preview-12-2025",
+    "created_at": "2026-10-02T21:32:21.038520+00:00",
+    "finished_at": "2026-10-02T21:32:21.051993+00:00",
+    "plan": null,
+    "result": {
+      "kind": "gems",
+      "ticker": "AAPL",
+      "company_name": "Apple Inc.",
+      "job_id": "c9922e87-805d-4cec-9e88-6cf0ad7c0d62",
+      "model": "deep-research-pro-preview-12-2025",
+      "gem_reports": [],
+      "report_count": 0
+    },
+    "error": null,
+    "thoughts": []
+  },
+  "charts": []
+}

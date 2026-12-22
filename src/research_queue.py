@@ -52,9 +52,8 @@ class QueueItem:
     created_at: str = field(default_factory=_now)
     started_at: str | None = None
     finished_at: str | None = None
-    # prompt_now: notify laptop, auto-start after hold_until unless deferred
-    # overnight: stay pending until Start overnight / resume deferred
-    start_policy: str = "prompt_now"
+    # overnight: parked until Start overnight / Start now (never auto-start)
+    start_policy: str = "overnight"
     hold_until: str | None = None
     deferred: bool = False
 
@@ -102,7 +101,7 @@ def _row_to_item(row: Any) -> QueueItem:
         created_at=row["created_at"],
         started_at=row["started_at"],
         finished_at=row["finished_at"],
-        start_policy=(_row_val(row, "start_policy") or "prompt_now"),
+        start_policy=(_row_val(row, "start_policy") or "overnight"),
         hold_until=_row_val(row, "hold_until"),
         deferred=bool(_row_val(row, "deferred") or 0),
     )
@@ -155,7 +154,7 @@ class ResearchQueueStore:
                 cols = {r[1] for r in conn.execute("PRAGMA table_info(research_queue)").fetchall()}
                 if "start_policy" not in cols:
                     conn.execute(
-                        "ALTER TABLE research_queue ADD COLUMN start_policy TEXT DEFAULT 'prompt_now'"
+                        "ALTER TABLE research_queue ADD COLUMN start_policy TEXT DEFAULT 'overnight'"
                     )
                 if "hold_until" not in cols:
                     conn.execute("ALTER TABLE research_queue ADD COLUMN hold_until TEXT")
@@ -204,15 +203,13 @@ class ResearchQueueStore:
         goal: str = "",
         from_scratch: bool = False,
         skip_existing: bool = True,
-        start_policy: str = "prompt_now",
-        confirm_seconds: int = 60,
+        start_policy: str = "overnight",
+        confirm_seconds: int = 0,
     ) -> dict[str, Any]:
         """Enqueue tickers. Returns created items and skip reasons.
 
-        start_policy:
-          - prompt_now: hold for confirm_seconds, ntfy laptop, then auto-start
-            unless deferred to overnight
-          - overnight: stay pending/deferred until Start overnight / resume
+        Items are always parked (deferred). Research does not start until
+        Start overnight / Start now on the queue page or API.
 
         When skip_existing is True (default), tickers already pending/running in
         the overnight queue, already running as jobs, or already researched
@@ -228,10 +225,7 @@ class ResearchQueueStore:
 
         template = (template or "memo").strip().lower()
         mode = "fast" if mode == "fast" else "deep"
-        policy = (start_policy or "prompt_now").strip().lower()
-        if policy not in {"prompt_now", "overnight"}:
-            policy = "prompt_now"
-        hold_seconds = max(0, int(confirm_seconds))
+        policy = "overnight"
         created: list[QueueItem] = []
         skipped: list[dict[str, str]] = []
 
@@ -283,15 +277,7 @@ class ResearchQueueStore:
                             continue
                     pos = self._next_position(conn)
                     hold_until = None
-                    deferred = 0
-                    if policy == "prompt_now" and hold_seconds > 0:
-                        from datetime import timedelta
-
-                        hold_until = (
-                            datetime.now(timezone.utc) + timedelta(seconds=hold_seconds)
-                        ).isoformat()
-                    elif policy == "overnight":
-                        deferred = 1
+                    deferred = 1
 
                     item = QueueItem(
                         id=str(uuid.uuid4()),
@@ -615,13 +601,33 @@ class ResearchQueueStore:
                 conn.close()
 
     def reset_interrupted(self) -> int:
-        """After app restart: put running queue items back to pending for retry."""
+        """After app restart: park interrupted items until Start overnight."""
         with self._lock:
             conn = connect()
             try:
                 cur = conn.execute(
                     "UPDATE research_queue SET status='pending', job_id=NULL, started_at=NULL, "
-                    "error='Interrupted by app restart — re-queued' WHERE status='running'"
+                    "deferred=1, hold_until=NULL, start_policy='overnight', "
+                    "error='Interrupted by app restart — parked until Start overnight' "
+                    "WHERE status='running'"
+                )
+                conn.commit()
+                n = cur.rowcount
+            finally:
+                conn.close()
+        return n + self.park_unstarted_pending()
+
+    def park_unstarted_pending(self) -> int:
+        """Park leftover pending rows so they cannot auto-start after a restart."""
+        with self._lock:
+            conn = connect()
+            try:
+                cur = conn.execute(
+                    """
+                    UPDATE research_queue
+                    SET deferred=1, hold_until=NULL, start_policy='overnight'
+                    WHERE status='pending' AND COALESCE(deferred, 0)=0
+                    """
                 )
                 conn.commit()
                 return cur.rowcount
@@ -684,13 +690,7 @@ class QueueWorker:
         return False
 
     def _tick(self) -> None:
-        # Release expired prompt holds so claim_next can pick them up.
-        try:
-            released = self.store.release_holds_due()
-            if released:
-                logger.info("Released %s expired queue hold(s)", released)
-        except Exception:  # noqa: BLE001
-            logger.exception("release_holds_due failed")
+        # Do not auto-release holds — research starts only on Start overnight / Start now.
 
         # Always settle the current running item first — even when paused —
         # so "Pause after current" still marks that job completed/failed.
@@ -707,7 +707,7 @@ class QueueWorker:
                     self.store.finish(item.id, ok=True)
                     self.kick()
                     return
-                if job.status in {"failed"}:
+                if job.status in {"failed", "cancelled"}:
                     self.store.finish(
                         item.id, ok=False, error=job.error or getattr(job, "message", None) or "Job failed"
                     )

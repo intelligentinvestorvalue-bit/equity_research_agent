@@ -26,7 +26,15 @@ def _noop_think(kind: str, message: str) -> None:
 
 
 def _slim_pack_child(result: dict[str, Any], template_id: str) -> dict[str, Any]:
+    from src.price_ranges import build_price_snapshot, slim_scenario_prices
+
     label = (TEMPLATES.get(template_id) or {}).get("label") or template_id
+    company = None
+    fund = ((result.get("quant") or {}).get("fundamentals")) if isinstance(result.get("quant"), dict) else None
+    if isinstance(fund, dict):
+        company = fund.get("company_name")
+    valuation = slim_scenario_prices(result.get("valuation") if isinstance(result.get("valuation"), dict) else None)
+    multiples = slim_scenario_prices(result.get("multiples") if isinstance(result.get("multiples"), dict) else None)
     return {
         "id": template_id,
         "label": label,
@@ -35,6 +43,17 @@ def _slim_pack_child(result: dict[str, Any], template_id: str) -> dict[str, Any]
         "charts": ((result.get("charts") or {}).get("charts") or []),
         "plan": result.get("plan"),
         "critique": result.get("critique"),
+        "valuation": valuation,
+        "multiples": multiples,
+        "price_ranges": build_price_snapshot(
+            {
+                "valuation": result.get("valuation") or valuation,
+                "multiples": result.get("multiples") or multiples,
+                "report_markdown": result.get("report_markdown"),
+                "quant": result.get("quant"),
+            },
+            company_name=company,
+        ),
         "error": None,
     }
 
@@ -48,6 +67,7 @@ def run_research_pack(
     progress: ProgressCb | None = None,
     think: ThinkCb | None = None,
     on_child_done: Callable[[dict[str, Any]], None] | None = None,
+    llm_provider: str = "ollama",
 ) -> dict[str, Any]:
     """
     Sequentially execute each pack template (no interactive plan approval).
@@ -65,19 +85,31 @@ def run_research_pack(
     progress("pack", f"Starting full pack ({total} templates)")
 
     for i, tid in enumerate(ids, start=1):
+        from src.job_control import JobCancelled, check_cancelled
+
+        check_cancelled()
         label = (TEMPLATES.get(tid) or {}).get("label") or tid
         progress("pack", f"Running {label} ({i}/{total})")
         think("act", f"Pack step {i}/{total}: template `{tid}`")
         child_goal = default_goal_for_template(tid, goal)
         try:
-            plan = generate_plan(ticker, mode=mode if tid != "fast" else "fast", goal=child_goal, template=tid)
+            plan = generate_plan(
+                ticker,
+                mode=mode if tid != "fast" else "fast",
+                goal=child_goal,
+                template=tid,
+                llm_provider=llm_provider,
+            )
             # Ensure charts don't overwrite across templates
             result = run_planned_research(
                 plan,
                 progress=lambda s, m, _tid=tid: progress(s, f"[{_tid}] {m}"),
                 think=think,
+                llm_provider=llm_provider,
             )
             child = _slim_pack_child(result, tid)
+        except JobCancelled:
+            raise
         except Exception as exc:  # noqa: BLE001
             logger.exception("Pack template %s failed for %s", tid, ticker)
             think("gap", f"Template `{tid}` failed: {exc}")

@@ -1,0 +1,1755 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-08-14T23:39:32.875998+00:00",
+  "job": {
+    "id": "9585d1de-38a1-43a9-8490-5bd7d08138f7",
+    "ticker": "BSX",
+    "mode": "deep",
+    "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+    "template": "equity",
+    "collaborative": true,
+    "llm_provider": "google",
+    "status": "completed",
+    "stage": "done",
+    "message": "Complete",
+    "created_at": "2026-08-14T23:38:20.345846+00:00",
+    "finished_at": "2026-08-14T23:39:32.848070+00:00",
+    "plan": {
+      "ticker": "BSX",
+      "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+      "mode": "deep",
+      "template": "equity",
+      "sections": [
+        {
+          "id": "fundamentals",
+          "title": "(1) Snapshot, KPIs & capital structure",
+          "enabled": true,
+          "tools": [
+            "get_fundamentals"
+          ],
+          "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+          "queries": []
+        },
+        {
+          "id": "multiples",
+          "title": "(2) EV/EBITDA priced-in scenarios",
+          "enabled": true,
+          "tools": [
+            "run_ev_ebitda"
+          ],
+          "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+          "queries": []
+        },
+        {
+          "id": "valuation",
+          "title": "(3) DCF cross-check",
+          "enabled": true,
+          "tools": [
+            "run_dcf"
+          ],
+          "notes": "FCF DCF as second valuation lens vs multiples",
+          "queries": []
+        },
+        {
+          "id": "peers",
+          "title": "(4) Peer & factor comps",
+          "enabled": true,
+          "tools": [
+            "get_peer_comps"
+          ],
+          "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+          "queries": []
+        },
+        {
+          "id": "earnings",
+          "title": "(5) Earnings & surprise history",
+          "enabled": true,
+          "tools": [
+            "get_earnings"
+          ],
+          "notes": "EPS estimate vs actual vs 1-day move when available",
+          "queries": []
+        },
+        {
+          "id": "web_analysts",
+          "title": "(6a) Street / narrative web",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Analyst targets, thesis debates, guidance headlines",
+          "queries": [
+            "stock analyst price target OR consensus",
+            "stock rating OR upgrade OR downgrade OR wall street",
+            "guidance OR investor day OR catalyst"
+          ]
+        },
+        {
+          "id": "web_drivers",
+          "title": "(6b) Drivers & proxies",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+          "queries": [
+            "outlook OR catalyst OR commodity OR demand drivers",
+            "sector drivers OR market demand OR competitive position",
+            "backlog OR contract OR refinancing OR leverage"
+          ]
+        },
+        {
+          "id": "sec_fetch",
+          "title": "(7a) SEC 10-K intake",
+          "enabled": true,
+          "tools": [
+            "fetch_10k"
+          ],
+          "notes": "Latest 10-K for business, risks, and MD&A",
+          "queries": []
+        },
+        {
+          "id": "recent_filings",
+          "title": "(7b) Recent 10-Q / 8-K headlines",
+          "enabled": true,
+          "tools": [
+            "fetch_recent_filings"
+          ],
+          "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+          "queries": []
+        },
+        {
+          "id": "business",
+          "title": "(7c) Business overview (Item 1)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1"
+          ],
+          "notes": "Company setup & business model from 10-K Item 1",
+          "queries": []
+        },
+        {
+          "id": "risks",
+          "title": "(7d) Risk factors (Item 1A)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1a"
+          ],
+          "notes": "Falsification inputs from filing risks",
+          "queries": []
+        },
+        {
+          "id": "mda",
+          "title": "(7e) MD&A (Item 7)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_7"
+          ],
+          "notes": "Guidance cues and operating commentary",
+          "queries": []
+        },
+        {
+          "id": "associate",
+          "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+          "enabled": true,
+          "tools": [
+            "analyze_associate"
+          ],
+          "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+          "queries": []
+        },
+        {
+          "id": "scenario_ranges",
+          "title": "(7f) Headwind / tailwind price ranges",
+          "enabled": true,
+          "tools": [
+            "build_scenario_ranges"
+          ],
+          "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+          "queries": []
+        },
+        {
+          "id": "altman",
+          "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+          "enabled": true,
+          "tools": [
+            "run_altman_z"
+          ],
+          "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+          "queries": []
+        },
+        {
+          "id": "drivers",
+          "title": "(8) Quarterly driver correlations",
+          "enabled": true,
+          "tools": [
+            "analyze_drivers"
+          ],
+          "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+          "queries": []
+        },
+        {
+          "id": "memo",
+          "title": "(9) MD equity-analyst note",
+          "enabled": true,
+          "tools": [
+            "draft_memo_sections"
+          ],
+          "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+          "queries": []
+        }
+      ],
+      "constraints": {
+        "max_steps": 12,
+        "max_sources": 40,
+        "mode": "deep"
+      },
+      "planner_mode": "template",
+      "summary_markdown": "# Research plan \u2014 BSX\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 19.9%, FCF margin 15.9%, WACC 6.5%\n- Bull: growth 26.9%, FCF margin 18.9%, WACC 5.5%\n- Bear: growth 12.9%, FCF margin 13.9%, WACC 8.5%\n\n## EV/EBITDA assumptions\n- Base: EBITDA 5100000000.0, multiple 17.1x\n- Bull: EBITDA 6120000000.0, multiple 21.4x\n- Bear: EBITDA 3570000000.0, multiple 12.8x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+      "assumptions": {
+        "method": "revenue_fcf_dcf",
+        "explicit_years": 5,
+        "base": {
+          "label": "base",
+          "revenue_growth": 0.19899999999999998,
+          "fcf_margin": 0.159,
+          "wacc": 0.065,
+          "terminal_growth": 0.025,
+          "explicit_years": 5
+        },
+        "bull": {
+          "label": "bull",
+          "revenue_growth": 0.26899999999999996,
+          "fcf_margin": 0.18899999999999997,
+          "wacc": 0.055,
+          "terminal_growth": 0.03,
+          "explicit_years": 5
+        },
+        "bear": {
+          "label": "bear",
+          "revenue_growth": 0.129,
+          "fcf_margin": 0.139,
+          "wacc": 0.085,
+          "terminal_growth": 0.015,
+          "explicit_years": 5
+        },
+        "notes": [
+          "Base revenue growth seeded from historical rate (19.9%).",
+          "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $2.95B, D&A $1.37B, implied UFCF $3.19B.",
+          "Reported FCF (OCF \u2212 |capex|) is $3.40B; DCF projects unlevered FCF, not levered FCF.",
+          "Rf 4.25% (10y heuristic) + beta 0.57 \u00d7 ERP 5.0% \u2192 r_e 7.08%.",
+          "r_d 3.09% pretax, tax 14.6% \u2192 after-tax 2.64%.",
+          "Weights E/V 86.9% / D/V 13.1% \u2192 WACC 6.50%."
+        ],
+        "seed_revenue": 20074000000.0,
+        "seed_fcf": 3404000000.0,
+        "seed_shares": 1449229526.0,
+        "seed_net_debt": 9471000000.0,
+        "user_edited": true
+      },
+      "multiples": {
+        "method": "ev_ebitda",
+        "metric_label": "EBITDA",
+        "base": {
+          "label": "base",
+          "ebitda": 5100000000.0,
+          "multiple": 17.098720689925518
+        },
+        "bull": {
+          "label": "bull",
+          "ebitda": 6120000000.0,
+          "multiple": 21.373400862406896
+        },
+        "bear": {
+          "label": "bear",
+          "ebitda": 3570000000.0,
+          "multiple": 12.82404051744414
+        },
+        "notes": [
+          "Base EBITDA seeded from latest reported/TTM figure (5,102,000,000).",
+          "Base multiple seeded from current EV/EBITDA (17.1x)."
+        ],
+        "seed_ebitda": 5102000000.0,
+        "seed_multiple": 17.098720689925518,
+        "seed_net_debt": 9471000000.0,
+        "seed_shares": 1449229526.0,
+        "user_edited": true
+      }
+    },
+    "result": {
+      "ticker": "BSX",
+      "mode": "deep",
+      "generated_at": "2026-08-14T23:38:28.063103+00:00",
+      "financials_path": "C:\\DevWork\\equity_research_agent\\output\\BSX_financials.json",
+      "report_path": "C:\\DevWork\\equity_research_agent\\output\\BSX_analysis_report.md",
+      "report_markdown": "# BSX \u2014 Planned Research Report\n\n> Not investment advice. Local research draft only.\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Plan executed\n\n- **(1) Snapshot, KPIs & capital structure** (`fundamentals`): get_fundamentals\n  - Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n- **(2) EV/EBITDA priced-in scenarios** (`multiples`): run_ev_ebitda\n  - Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n- **(3) DCF cross-check** (`valuation`): run_dcf\n  - FCF DCF as second valuation lens vs multiples\n- **(4) Peer & factor comps** (`peers`): get_peer_comps\n  - Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n- **(5) Earnings & surprise history** (`earnings`): get_earnings\n  - EPS estimate vs actual vs 1-day move when available\n- **(6a) Street / narrative web** (`web_analysts`): search_web\n  - Analyst targets, thesis debates, guidance headlines\n- **(6b) Drivers & proxies** (`web_drivers`): search_web\n  - Operating KPIs, contracts, refinancing, sector drivers\n- **(7a) SEC 10-K intake** (`sec_fetch`): fetch_10k\n  - Latest 10-K for business, risks, and MD&A\n- **(7b) Recent 10-Q / 8-K headlines** (`recent_filings`): fetch_recent_filings\n  - Catalyst calendar inputs \u2014 meta only, not full parse\n- **(7c) Business overview (Item 1)** (`business`): summarize_item_1\n  - Company setup & business model from 10-K Item 1\n- **(7d) Risk factors (Item 1A)** (`risks`): summarize_item_1a\n  - Falsification inputs from filing risks\n- **(7e) MD&A (Item 7)** (`mda`): summarize_item_7\n  - Guidance cues and operating commentary\n- **(7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`): analyze_associate\n  - Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n- **(7f) Headwind / tailwind price ranges** (`scenario_ranges`): build_scenario_ranges\n  - Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n- **(7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`): run_altman_z\n  - Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n- **(8) Quarterly driver correlations** (`drivers`): analyze_drivers\n  - Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n- **(9) MD equity-analyst note** (`memo`): draft_memo_sections\n  - Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Fundamentals [S1]\n- Company: Boston Scientific Corporation\n- Sector / industry: Healthcare / Medical Devices\n- Price: 51.83\n- 52-week range: $42.20 \u2013 $109.50\n- Market cap: $75.11B\n- Enterprise value: $87.24B\n- Shares outstanding: 1.45B\n- Beta: 0.566\n- Book equity: $24.23B\n- Revenue (latest): $20.07B\n- EBITDA (latest): $5.10B\n- Free cash flow (latest): $3.40B\n- Operating income: $3.97B\n- Operating margin: 19.8%\n- EV / EBITDA: 17.1x\n- ROIC: 11.1%\n- FCF yield: 4.5%\n- Debt / Equity: 0.4719379333113239\n- FCF / share: $2.35\n- Revenue / share: $13.85\n\n### Capital structure\n- Cash: $1.97B\n- Short-term debt: $299.00M\n- Long-term debt: $11.01B\n- Total debt (reported, may include leases): $11.44B\n- Funded financial debt (bonds/bank): $11.31B\n- Lease liabilities (ASC 842 / capital leases): $125.00M\n- Net debt (total \u2212 cash): $9.47B\n- Funded net debt (funded \u2212 cash): $9.35B\n- Net debt / EBITDA (reported): 1.9x\n- Funded net debt / EBITDA: 1.8x\n- Working capital: $3.35B\n- Total assets: $43.67B\n- Total liabilities: $19.20B\n- Retained earnings: $5.57B\n- Current ratio: 1.6x\n\n### Growth\n- Revenue CAGR: 16.5%\n- FCF CAGR: 55.0%\n- Latest revenue YoY: 19.9%\n- Latest FCF YoY: 43.9%\n\n### Market expectations (yfinance, sparse)\n- Mean target: $62.69\n- Target range: $44.00 \u2013 $94.00\n- Recommendation: buy\n\n_Consensus revenue/EBITDA forecasts are often unavailable via free feeds; treat targets as point-in-time only._\n\n### Historical KPIs (multi-year)\n\n| Year | Revenue | OCF | Capex | FCF | EBITDA | LT debt | Cash | Net debt | Net income |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| 2025 | $20.07B | $4.53B | $1.13B | $3.40B | $5.10B | $11.01B | $1.97B | $9.05B | $2.90B |\n| 2024 | $16.75B | $3.44B | $1.07B | $2.37B | $3.86B | $8.84B | $414.00M | $8.43B | $1.85B |\n| 2023 | $14.24B | $2.50B | $800.00M | $1.70B | $3.45B | $8.57B | $865.00M | $7.70B | $1.59B |\n| 2022 | $12.68B | $1.53B | $612.00M | $914.00M | $2.75B | $8.91B | $928.00M | $7.98B | $698.00M |\n\n## Charts\n\n### Revenue & FCF history\n![Revenue & FCF history](/charts/BSX_equity_revenue_fcf.png)\n\n### DCF scenario prices\n![DCF scenario prices](/charts/BSX_equity_dcf_scenarios.png)\n\n### Base-case FCF path\n![Base-case FCF path](/charts/BSX_equity_base_fcf_path.png)\n\n### EV/EBITDA scenario prices\n![EV/EBITDA scenario prices](/charts/BSX_equity_ev_ebitda_scenarios.png)\n\n### Headwind/tailwind price ranges\n![Headwind/tailwind price ranges](/charts/BSX_equity_scenario_ranges.png)\n\n### Normalized price vs peers\n![Normalized price vs peers](/charts/BSX_equity_peers_normalized.png)\n\n## DCF valuation (base / bull / bear) [S3]\n\n> UFCF DCF: NOPAT + D&A \u2212 Capex \u2212 \u0394NWC (\u0394NWC = 0 if unobserved). EV \u2192 equity bridge is explicit. Impaired equity uses a $0 option floor. Not investment advice; assumptions are editable heuristics.\n\n- Spot price: $51.83\n- Base revenue: $20.07B\n- Shares: 1.45B\n- Net debt (Debt\u2212Cash): $9.47B\n\n- Lease liabilities (not in funded DCF bridge): $125.00M\n- Reported net debt (incl. leases): $9.47B\n\n\n### EV \u2192 equity bridge (base)\n\n- PV of explicit UFCF: $23.09B\n- PV of terminal value: $147.93B\n- **Enterprise value:** $171.02B\n- Less net debt (Net debt (Debt\u2212Cash)): $9.47B\n- Equity value (raw): $161.55B\n- Equity value (published): $161.55B\n- Diluted shares: 1.45B\n\n- **Share price:** $111.47\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">Growth</th><th class=\"num\">UFCF margin</th><th class=\"num\">WACC</th><th class=\"num\">Term. g</th><th class=\"num\">EV</th><th class=\"num\">Equity (pub.)</th><th class=\"num\">Share price</th><th class=\"num\">Upside</th></tr></thead><tbody><tr><td>bear</td><td class=\"num\">12.9%</td><td class=\"num\">13.9%</td><td class=\"num\">8.5%</td><td class=\"num\">1.5%</td><td class=\"num\">$65.10B</td><td class=\"num\">$55.63B</td><td class=\"num\">$38.38</td><td class=\"num\">-25.9%</td></tr><tr><td>base</td><td class=\"num\">19.9%</td><td class=\"num\">15.9%</td><td class=\"num\">6.5%</td><td class=\"num\">2.5%</td><td class=\"num\">$171.02B</td><td class=\"num\">$161.55B</td><td class=\"num\">$111.47</td><td class=\"num\">115.1%</td></tr><tr><td>bull</td><td class=\"num\">26.9%</td><td class=\"num\">18.9%</td><td class=\"num\">5.5%</td><td class=\"num\">3.0%</td><td class=\"num\">$427.74B</td><td class=\"num\">$418.26B</td><td class=\"num\">$288.61</td><td class=\"num\">456.8%</td></tr></tbody></table></div>\n\n**Valuation Model Anomaly Warning (bull):** implied upside 457% exceeds 300%. Often driven by normalized UFCF margins on currently depressed cash flow or aggressive growth \u2014 see sensitivity matrix.\n\n### Assumption notes\n- Base revenue growth seeded from historical rate (19.9%).\n- UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $2.95B, D&A $1.37B, implied UFCF $3.19B.\n- Reported FCF (OCF \u2212 |capex|) is $3.40B; DCF projects unlevered FCF, not levered FCF.\n- Rf 4.25% (10y heuristic) + beta 0.57 \u00d7 ERP 5.0% \u2192 r_e 7.08%.\n- r_d 3.09% pretax, tax 14.6% \u2192 after-tax 2.64%.\n- Weights E/V 86.9% / D/V 13.1% \u2192 WACC 6.50%.\n- Cash flows labeled UFCF: projected as revenue \u00d7 UFCF margin (NOPAT+D&A\u2212Capex\u2212\u0394NWC identity).\n\n\n### Normalized DCF sensitivity matrix\n\n> Growth \u00b120% crossed with UFCF / operating margin \u00b1150 bps around the base path.\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Growth case</th><th>Margin case</th><th class=\"num\">Share price</th><th class=\"num\">Upside vs spot</th></tr></thead><tbody>\n<tr><td>growth-20%</td><td>margin-150bps</td><td class=\"num\">$84.50</td><td class=\"num\">63%</td></tr>\n<tr><td>growth-20%</td><td>base margin</td><td class=\"num\">$93.99</td><td class=\"num\">81%</td></tr>\n<tr><td>growth-20%</td><td>margin+150bps</td><td class=\"num\">$103.47</td><td class=\"num\">100%</td></tr>\n<tr><td>base growth</td><td>margin-150bps</td><td class=\"num\">$100.34</td><td class=\"num\">94%</td></tr>\n<tr><td>base growth</td><td>base margin</td><td class=\"num\">$111.47</td><td class=\"num\">115%</td></tr>\n<tr><td>base growth</td><td>margin+150bps</td><td class=\"num\">$122.60</td><td class=\"num\">137%</td></tr>\n<tr><td>growth+20%</td><td>margin-150bps</td><td class=\"num\">$118.36</td><td class=\"num\">128%</td></tr>\n<tr><td>growth+20%</td><td>base margin</td><td class=\"num\">$131.37</td><td class=\"num\">153%</td></tr>\n<tr><td>growth+20%</td><td>margin+150bps</td><td class=\"num\">$144.38</td><td class=\"num\">179%</td></tr>\n</tbody></table></div>\n\n### Base-case projected FCF\n\n- Year 1: revenue $24.07B, FCF $3.83B (PV $3.59B)\n- Year 2: revenue $28.86B, FCF $4.59B (PV $4.05B)\n- Year 3: revenue $34.60B, FCF $5.50B (PV $4.55B)\n- Year 4: revenue $41.49B, FCF $6.60B (PV $5.13B)\n- Year 5: revenue $49.74B, FCF $7.91B (PV $5.77B)\n- Terminal value $202.67B (PV $147.93B)\n\n## Valuation \u2014 EV/EBITDA scenarios [S2]\n\n> Priced-in model: implied price = (EBITDA \u00d7 EV/EBITDA \u2212 net debt) \u00f7 shares. Not a forecast.\n\n- Spot: $51.83\n- Net debt used: $9.47B\n- Operating metric: EBITDA\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">EBITDA</th><th class=\"num\">EV/EBITDA</th><th class=\"num\">Implied EV</th><th class=\"num\">Equity value</th><th class=\"num\">Implied price</th></tr></thead><tbody>\n<tr><td>bear</td><td class=\"num\">$3.57B</td><td class=\"num\">12.8x</td><td class=\"num\">$45.78B</td><td class=\"num\">$36.31B</td><td class=\"num\">$25.06</td></tr>\n<tr><td>base</td><td class=\"num\">$5.10B</td><td class=\"num\">17.1x</td><td class=\"num\">$87.20B</td><td class=\"num\">$77.73B</td><td class=\"num\">$53.64</td></tr>\n<tr><td>bull</td><td class=\"num\">$6.12B</td><td class=\"num\">21.4x</td><td class=\"num\">$130.81B</td><td class=\"num\">$121.33B</td><td class=\"num\">$83.72</td></tr>\n</tbody></table></div>\n\n### Assumption notes\n- Base EBITDA seeded from latest reported/TTM figure (5,102,000,000).\n- Base multiple seeded from current EV/EBITDA (17.1x).\n\n## Scenario price ranges (headwinds & tailwinds) [S41]\n\n> Medium-term (18\u201336 months (medium / medium-long term)) driver \u2192 EV/EBITDA bridge. Distinct from the FCF DCF path. Not investment advice.\n\n- Spot: $51.83\n- Sparse Street mean target: $62.69\n- Anchor multiple: 17.1x (driver_ev_ebitda_bridge)\n- Anchor EBITDA: $5.10B\n- Probability-weighted midpoint: **$65.81** (heuristic weights, not a rating)\n- Driver extraction: `rules`\n\n### Headwinds (bear-case fuel)\n\n- **Balance-sheet / refinancing pressure** \u2014 sector=Healthcare industry=Medical Devices revenue=20074000000.0 ebitda=5102000000.0 fcf=3404000000.0 net_debt=9471000000.0 nd_ebitda=1.8563308506468053 target=62.68966 rec=buy _(source: fundamentals)_\n- **Regulatory / legal risk** \u2014 ### Item 1 \u2014 Business - Our Company Boston Scientific Corporation is a global developer, manufacturer and marketer of medical devices that are used in a broad range of intervention _(source: item_1)_\n- **Competitive / pricing pressure** \u2014 Boston Scientific Market share relative to its competitors... - CSIMarket Boston Scientific Corporation (NYSE: BSX).Sector \u2022 Healthcare. BSX's Market share relative to its competit _(source: web)_\n\n### Tailwinds (bull-case fuel)\n\n- **Manageable leverage** \u2014 Net debt / EBITDA \u2248 1.9x \u2014 room for reinvestment or returns _(source: fundamentals)_\n- **Positive free cash flow** \u2014 FCF $3.40B (yield 4.5%) _(source: fundamentals)_\n- **Revenue growth momentum** \u2014 Latest revenue YoY \u2248 19.9% _(source: fundamentals)_\n- **Contract / backlog wins** \u2014 ### Item 1A \u2014 Risk Factors - In addition to the other information contained in this Annual Report on Form 10-K (this Annual Report) and the exhibits hereto, the following risk fact _(source: item_1a)_\n- **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - In addition to the other information contained in this Annual Report on Form 10-K (this Annual Report) and the exhibits hereto, the following risk fact _(source: item_1a)_\n- **Growth / execution upside** \u2014 ### Item 1 \u2014 Business - Our Company Boston Scientific Corporation is a global developer, manufacturer and marketer of medical devices that are used in a broad range of intervention _(source: item_1)_\n\n### Price ranges by case\n\n| Case | Prob. | Metric vs TTM | Multiple | Price low | Mid | High | Upside vs spot |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| bear | 0.18 | 0.78x | 7.7x | $12.41 | $14.52 | $16.62 | -72% |\n| base | 0.44 | 1.06x | 17.1x | $52.81 | $57.27 | $61.74 | +11% |\n| bull | 0.38 | 1.21x | 25.0x | $89.34 | $99.99 | $110.65 | +93% |\n\n#### Bear \u2014 headwinds dominate\n\nHeadwinds bite: weaker operating trajectory and multiple compression. Equity duration shrinks if cash generation fails to offset leverage / competitive pressure.\n\n- **Range:** $12.41 \u2013 $16.62 (mid $14.52) \u00b7 EBITDA $3.98B \u00b7 multiple 7.7x\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Healthcare industry=Medical Devices revenue=20074000000.0 ebitda=5102000000.0 fcf=3404000000.0 net_debt=9471000000.0 nd_ebitda=1.8563308506468053 target=\n- Driver: **Regulatory / legal risk** \u2014 ### Item 1 \u2014 Business - Our Company Boston Scientific Corporation is a global developer, manufacturer and marketer of medical devices that are used in a broad r\n- Driver: **Competitive / pricing pressure** \u2014 Boston Scientific Market share relative to its competitors... - CSIMarket Boston Scientific Corporation (NYSE: BSX).Sector \u2022 Healthcare. BSX's Market share rela\n\n#### Base \u2014 mixed execution\n\nBalanced path: some tailwinds offset headwinds. Operating scale roughly holds with modest repair/normalization; valuation stays near the current EV/EBITDA anchor.\n\n- **Range:** $52.81 \u2013 $61.74 (mid $57.27) \u00b7 EBITDA $5.41B \u00b7 multiple 17.1x\n- Driver: **Manageable leverage** \u2014 Net debt / EBITDA \u2248 1.9x \u2014 room for reinvestment or returns\n- Driver: **Positive free cash flow** \u2014 FCF $3.40B (yield 4.5%)\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Healthcare industry=Medical Devices revenue=20074000000.0 ebitda=5102000000.0 fcf=3404000000.0 net_debt=9471000000.0 nd_ebitda=1.8563308506468053 target=\n- Driver: **Regulatory / legal risk** \u2014 ### Item 1 \u2014 Business - Our Company Boston Scientific Corporation is a global developer, manufacturer and marketer of medical devices that are used in a broad r\n\n#### Bull \u2014 tailwinds dominate\n\nTailwinds compound: operating improvement plus a re-rating toward peer or recovery multiples as balance-sheet and growth narratives improve.\n\n- **Range:** $89.34 \u2013 $110.65 (mid $99.99) \u00b7 EBITDA $6.17B \u00b7 multiple 25.0x\n- Driver: **Manageable leverage** \u2014 Net debt / EBITDA \u2248 1.9x \u2014 room for reinvestment or returns\n- Driver: **Positive free cash flow** \u2014 FCF $3.40B (yield 4.5%)\n- Driver: **Revenue growth momentum** \u2014 Latest revenue YoY \u2248 19.9%\n- Driver: **Contract / backlog wins** \u2014 ### Item 1A \u2014 Risk Factors - In addition to the other information contained in this Annual Report on Form 10-K (this Annual Report) and the exhibits hereto, the\n- Driver: **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - In addition to the other information contained in this Annual Report on Form 10-K (this Annual Report) and the exhibits hereto, the\n\n### Method notes\n\n- Item 1A risks weighted toward headwinds.\n- Peer EV/EBITDA band 8.1x\u201326.3x (median 16.5x) informs multiple ranges.\n- Mapping follows Gemini/Perplexity-style scenario memos: qualitative drivers \u2192 operating metric & multiple paths \u2192 share-price ranges over a medium-term horizon.\n\n## Altman Z-score (medium-term bankruptcy risk) [S42]\n\n**Ticker:** BSX\n**Primary model:** `z_double_prime`\n**Z-score:** **2.82** \u2014 Safe zone (Z'')\n\n### Medium-term read (18\u201336 months)\n\nNon-manufacturer model implies low medium-term insolvency risk; verify liquidity and covenants separately.\n\n### Model scores\n\n| Model | Score | Zone guide |\n| --- | ---: | --- |\n| Classic public Z | 3.36 | >2.99 safe \u00b7 1.81\u20132.99 grey \u00b7 <1.81 distress |\n| Non-manufacturer Z'' | 2.82 | >2.60 safe \u00b7 1.10\u20132.60 grey \u00b7 <1.10 distress |\n\n### Inputs (latest statements / market)\n\n| Item | Value |\n| --- | ---: |\n| Total assets | $43.67B |\n| Total liabilities | $19.20B |\n| Working capital | $3.35B |\n| Current assets | $8.79B |\n| Current liabilities | $5.44B |\n| Retained earnings | $5.57B |\n| EBIT / operating income | $3.73B |\n| Sales / revenue | $20.07B |\n| Market value of equity | $75.11B |\n| Book equity | $24.23B |\n\n### Ratio components\n\n| Component | Definition | Value |\n| --- | --- | ---: |\n| X1 | Working capital / Total assets | 0.077 |\n| X2 | Retained earnings / Total assets | 0.128 |\n| X3 | EBIT / Total assets | 0.085 |\n| X4 | Market equity / Total liabilities | 3.912 |\n| X4b | Book equity / Total liabilities (Z'') | 1.262 |\n| X5 | Sales / Total assets | 0.460 |\n\n### Formulas\n\n- Classic Z = `1.2\u00b7X1 + 1.4\u00b7X2 + 3.3\u00b7X3 + 0.6\u00b7X4 + 1.0\u00b7X5`\n- Z'' = `6.56\u00b7X1 + 3.26\u00b7X2 + 6.72\u00b7X3 + 1.05\u00b7X4b`\n\n- _Altman Z is a statistical screen from historical samples \u2014 not a forecast or credit rating._\n- _Use alongside liquidity, covenants, and refinancing calendar over an 18\u201336 month horizon._\n- _Sector/industry (Healthcare / Medical Devices) leans non-manufacturing; primary screen uses Z'' when available._\n\n_Not investment advice. Altman thresholds are historical; banks/REITs/financials are poorly suited to these models._\n\n## Peer & factor comps\n\n- Sector / industry: Healthcare / Medical Devices\n- Peers: PFE, JNJ, MRK, LLY, ABBV\n\n| Ticker | Company | EV/EBITDA | P/E | FCF yield | ND/EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| BSX | Boston Scientific Corporatio | 15.3x | 15.1x | 3.3% | 2.1x | 15.3% |\n| PFE | Pfizer, Inc. | 8.1x | 9.3x | 8.2% | 2.0x | 5.0% |\n| JNJ | Johnson & Johnson | 18.8x | 21.2x | 2.7% | 0.8x | 25.7% |\n| MRK | Merck & Company, Inc. | 13.2x | 14.2x | 4.5% | 1.6x | 7.0% |\n| LLY | Eli Lilly and Company | 26.3x | 24.9x | 1.1% | 1.1x | 102.3% |\n| ABBV | AbbVie Inc. | 16.5x | 15.3x | 3.8% | 2.1x | \u2014 |\n| **Peer median** | | 16.5x | 15.3x | 3.8% | 1.6x | 16.4% |\n\n- Peer set (heuristic by sector/industry): PFE, JNJ, MRK, LLY, ABBV\n- Beta vs PFE (daily, ~5y overlap): 0.09\n\n_Price returns are price-only (dividends ignored). Peer set is heuristic, not a formal comps universe._\n\n## Earnings, guidance & revision catalysts\n\n- Next earnings (calendar): 2026-10-28\n\n| Date | EPS est | EPS actual | Surprise | 1-day move |\n|---|---:|---:|---:|---:|\n| 2026-10-28 | 0.81 | \u2014 | \u2014 | \u2014 |\n| 2026-07-29 | 0.83 | 0.86 | 0.03 | -0.1% |\n| 2026-04-22 | 0.79 | 0.80 | 0.01 | 1.3% |\n| 2026-02-04 | 0.78 | 0.80 | 0.02 | 2.8% |\n| 2025-10-22 | 0.71 | 0.75 | 0.04 | -1.4% |\n| 2025-07-23 | 0.73 | 0.75 | 0.02 | -1.4% |\n| 2025-04-23 | 0.67 | 0.75 | 0.08 | 2.2% |\n| 2025-02-05 | 0.66 | 0.70 | 0.04 | 0.0% |\n| 2024-10-23 | 0.59 | 0.63 | 0.04 | -2.7% |\n| 2024-07-24 | 0.58 | 0.62 | 0.04 | -4.5% |\n| 2024-04-24 | 0.51 | 0.56 | 0.05 | 0.5% |\n| 2024-01-31 | 0.51 | 0.55 | 0.04 | 2.5% |\n\n_EPS surprise vs 1-day move Pearson r=0.065 (n=11, p\u22480.845); treat as suggestive only._\n\n_Guidance vs Street and adjusted EBITDA are often missing from free feeds; use web/SEC sections for narrative guidance._\n\n## Recent SEC filings (10-Q / 8-K)\n\n| Date | Form | Description |\n|---|---|---|\n| 2026-08-03 | 10-Q | [10-Q](https://www.sec.gov/Archives/edgar/data/885725/000088572526000053/bsx-20260630.htm) |\n| 2026-07-29 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000051/bsx-20260729.htm) |\n| 2026-07-27 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000049/bsx-20260721.htm) |\n| 2026-05-18 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000042/bsx-20260518.htm) |\n| 2026-05-18 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000041/bsx-20260518.htm) |\n| 2026-05-05 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000036/bsx-20260430.htm) |\n| 2026-05-01 | 10-Q | [10-Q](https://www.sec.gov/Archives/edgar/data/885725/000088572526000033/bsx-20260331.htm) |\n| 2026-04-22 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000031/bsx-20260422.htm) |\n| 2026-03-30 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000029/bsx-20260328.htm) |\n| 2026-02-26 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000017/bsx-20260226.htm) |\n| 2026-02-23 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000013/bsx-20260218.htm) |\n| 2026-02-17 | 10-K | [10-K](https://www.sec.gov/Archives/edgar/data/885725/000088572526000010/bsx-20251231.htm) |\n\n_Headlines/meta only \u2014 documents not fully parsed in this pass._\n\n## Key driver analysis (quarterly)\n\nPearson / Spearman correlations of quarterly stock returns with fundamentals.\n\n| Driver | Pearson r | p | n | Spearman \u03c1 | p |\n|---|---:|---:|---:|---:|---:|\n| Revenue growth (YoY) | \u2014 | \u2014 | 1 | \u2014 | \u2014 |\n| Free cash flow | 0.867 | 0.003 | 5 | 0.600 | 0.194 |\n| FCF margin | 0.869 | 0.002 | 5 | 0.600 | 0.194 |\n| Operating cash flow | 0.498 | 0.320 | 5 | 0.100 | 0.862 |\n| Long-term debt level | 0.882 | 0.001 | 5 | 0.600 | 0.194 |\n| EBITDA | -0.795 | 0.023 | 5 | -0.900 | 0.000 |\n| Capex (abs) | -0.489 | 0.331 | 5 | 0.300 | 0.586 |\n\n### Regime check (FCF)\n\n- later: r=0.867 (n=5, p\u22480.003)\n\n- Correlations describe association, not causation.\n- Small samples (especially regime splits) are directional only.\n- Regime split at 2023-12-31 (sample midpoint); directional only.\n\n## 1. Executive Summary & Investment Recommendation\n\n**Recommendation**: OVERWEIGHT\n**12-Month Price Target**: $76.17 (Triangulation: 40% UFCF DCF, 30% EV/EBITDA Scenarios, 30% Peer Multiples)\n**Target Price Upside / Downside**: Base 115.1%, Bull 456.8%, Bear -25.9%\n\n- **Pillar 1 \u2014 cash generation:** revenue $20.07B, FCF $3.40B, FCF yield 4.5%, ROIC 11.1%.\n- **Pillar 2 \u2014 leverage mix:** funded ND $9.35B (1.83x EBITDA) vs reported ND $9.47B (1.86x) with leases $125.00M.\n- **Pillar 3 \u2014 operating trajectory:** Rev YoY 19.9%, op. margin 19.8%.\n\n## 2. Variant Perception & Street Consensus Debate\n\n- **Street Consensus View:** rec=buy, mean target=$62.69. Sparse targets are not a full Street model.\n- **Variant Thesis:** (1) funded-vs-lease split can re-rate equity if the market capitalizes ASC 842 as funded debt; (2) UFCF DCF vs levered FCF; (3) peer-median EV/EBITDA vs the name's print.\n- **The Inflection Trigger:** funded ND/EBITDA path and whether FCF covers capex plus funded-debt service.\n\n## 3. Segment Operating Teardown & Revenue Forensics\n\n| Segment Name | Flagship Brands | Revenue Mix (%) | Adj. Operating Margin (%) | End-Market Exposure |\n| :--- | :--- | :--- | :--- | :--- |\n| Company-level | Not disclosed | 100.0% | 19.8% | Not disclosed |\n| **Total / Consolidated** | \u2014 | **100.0%** | **19.8%** | \u2014 |\n\n## Segment breakdown & revenue mix\n\n- Our core businesses are organized into two reportable segments: MedSurg and Cardiovascular.\n- The change had no impact on our reportable segments.\n- The following describes our key product offerings and new product innovations by reportable segment and business unit.\n- The change had no impact on our reportable segments.\n\n## Recent operational dynamics\n\n- The following describes our key product offerings and new product innovations by reportable segment and business unit.\n- Markets  Competition  We encounter significant competition across our business segments, product lines and markets, from global and local competitors.\n- Our primary competitors include large manufacturers with multiple lines of business and competing products, as well as a wide range of medical device companies that sell a single or limited number of competitive products or participate in only a specific market segment.\n- We also face competition from non-medical device companies, which may offercompeting products, as well as a wide range of medical device companies that sell a single or limited number of competitive products or participate in only a specific market segment.\n\n## Balance sheet forensics & refinancing\n\n- The United States has not enacted the Pillar Two global minimum tax and on January 5, 2026, the OECD released new Administrative Guidance that introduced two new safe harbors which would effectively exempt US-based multinational companies and their subsidiaries from certain elements of the OECD global minimum tax framework beginning in 2026.\n- However, Pillar Two remains enacted law and significant uncertainty exists regarding the implementation of the January 5th guidance as well as the interpretation of the existinficial to our tax rate from continuing operations.\n- However, Pillar Two remains enacted law and significant uncertainty exists regarding the implementation of the January 5th guidance as well as the interpretation of the existing Pillar Two rules, whether such rules will be implemented consistently across taxing jurisdictions, how such rules interact with existing national tax laws and whether such rules are consistent with existing tax treaty obligations.\n- The purchase price is valued at $374 per share, or approximately $14.500 billion.\n\n## Guidance evolution & sentiment\n\n- Not disclosed in extracts at a period-by-period level; use earnings calendar and MD&A.\n\n- **Margin mechanics / channel mix:** Not disclosed in structured feed unless MD&A extract below states it. Company-level ROIC 11.1%.\n\n## 4. Balance Sheet, Credit Durability & Capital Allocation\n\n| Capital Structure Element | Amount ($M / $B) | % of Total EV | Notes & Interest Profile |\n| :--- | :--- | :--- | :--- |\n| Cash & Cash Equivalents | $1.97B | 2.3% | Unrestricted liquidity |\n| Funded Financial Debt | $11.31B | 13.0% | Senior notes & credit facilities |\n| ASC 842 Lease Liabilities | $125.00M | 0.1% | Capitalized operating leases |\n| **Total Debt Stack** | **$11.44B** | **13.1%** | \u2014 |\n| **Funded Net Debt / Reported Net Debt** | **$9.35B / $9.47B** | \u2014 | **1.8x / 1.9x EBITDA** |\n\n- Cash & Equivalents: $1.97B\n- Funded Financial Debt (senior notes / credit facilities): $11.31B\n- ASC 842 Lease Liabilities: $125.00M\n- Net Debt / EBITDA (Reported vs Funded): 1.86x vs 1.83x\n- Interest coverage (EBIT / interest): 10.7x\n- Debt maturity wall (1\u20135 years): Not disclosed in structured feed.\n- Dividend yield: \u2014; buybacks: Not disclosed.\n- Altman Z: 2.8194683105366325 (safe; z_double_prime). Non-manufacturer model implies low medium-term insolvency risk; verify liquidity and covenants separately.\n\n## 5. Integrated Valuation & Scenario Blueprint\n\n- **Cost of capital:** Rf 4.2%, beta 0.57x, ERP 5.0% \u2192 r_e 7.1%; r_d 3.1%, tax 14.6% \u2192 after-tax 2.6%; E/V 86.9% vs D/V 13.1% \u2192 WACC 6.5%\n- **EV \u2192 equity (base):** PV UFCF $23.09B + PV TV $147.93B = EV $171.02B; less reported ND $9.47B \u2192 raw equity $161.55B \u2192 published $161.55B / $111.47.\n\n| Metric | Bear Case | Base Case | Bull Case |\n| :--- | :--- | :--- | :--- |\n| Top-Line 5-Year CAGR | 12.9% | 19.9% | 26.9% |\n| Normalized UFCF Margin | 13.9% | 15.9% | 18.9% |\n| WACC | 8.5% | 6.5% | 5.5% |\n| Perpetuity Growth Rate (g) | 1.5% | 2.5% | 3.0% |\n| Implied Enterprise Value | $65.10B | $171.02B | $427.74B |\n| Less: Net Debt & Leases | $9.47B | $9.47B | $9.47B |\n| **Implied Equity Value** | **$55.63B** | **$161.55B** | **$418.26B** |\n| **Target Share Price** | **$38.38** | **$111.47** | **$288.61** |\n| **Implied Upside / Downside** | **-25.9%** | **115.1%** | **456.8%** |\n\n\n**Institutional Peer Comps Matrix**\n\n| Ticker | Company Name | EV / NTM EBITDA | P / NTM EPS | FCF Yield | ND / EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| BSX | Boston Scientific Corporatio | 15.3x | 15.1x | 3.3% | 2.1x | 15.3% |\n| PFE | Pfizer, Inc. | 8.1x | 9.3x | 8.2% | 2.0x | 5.0% |\n| JNJ | Johnson & Johnson | 18.8x | 21.2x | 2.7% | 0.8x | 25.7% |\n| MRK | Merck & Company, Inc. | 13.2x | 14.2x | 4.5% | 1.6x | 7.0% |\n| LLY | Eli Lilly and Company | 26.3x | 24.9x | 1.1% | 1.1x | N/M (Capital Base Distortion) |\n| ABBV | AbbVie Inc. | 16.5x | 15.3x | 3.8% | 2.1x | N/A |\n| Peer Median | \u2014 | 16.5x | 15.3x | 3.8% | 1.6x | 16.4% |\n\n| Revenue Growth \\ Margin | Margin -150 bps | Base Margin | Margin +150 bps |\n| :--- | :--- | :--- | :--- |\n| **Growth -20%** | $84.50 (63.0%) | $93.99 (81.3%) | $103.47 (99.6%) |\n| **Base Growth** | $100.34 (93.6%) | **$111.47 (115.1%)** | $122.60 (136.6%) |\n| **Growth +20%** | $118.36 (128.4%) | $131.37 (153.5%) | $144.38 (178.6%) |\n\n## 6. Catalyst Roadmap & Thesis Falsification Criteria\n\n| Date / Window | Event / Filing | Expected Focus & Key Metric to Monitor |\n| :--- | :--- | :--- |\n| 2026-10-28 | Earnings | Next print from calendar |\n| 2026-08-03 | 10-Q | 10-Q |\n| 2026-07-29 | 8-K | 8-K |\n| 2026-07-27 | 8-K | 8-K |\n| 2026-05-18 | 8-K | 8-K |\n| 2026-05-18 | 8-K | 8-K |\n\n- Peer tape: PFE, JNJ, MRK, LLY, ABBV.\n\n**Thesis Falsifiers (Kill Switches)**\n\n- *Falsifier 1 (Leverage Breakdown)*: Funded ND/EBITDA sustained above 1.83x without EBITDA growth (or >4.0x if funded print was lower).\n- *Falsifier 2 (Margin Erosion)*: Company-level operating margin break vs last reported print without a disclosed mix/price offset.\n- *Falsifier 3 (Cash Flow Divergence)*: FCF negative for two consecutive reported years without a disclosed one-time explanation.\n- Material covenant / refinancing stress disclosed in 8-K that is not in this extract.\n\n_Source limits: yfinance + SEC extracts + public web. Heuristic peers. Local draft \u2014 not investment advice._\n\n## Early proxy tracker\n\n| Proxy | Why it matters | Current signal | Source |\n| --- | --- | --- | --- |\n| Guidance / outlook | Forward cash/earnings path | Boston Scientific (BSX) Stock Forecast and Price Target 2026 Based on 30 Wall Street analysts who have issued ratings for Boston Scientific in the last 12 months , the stock has a | Boston Scientific (BSX) Stock Forecast and Price Target 2026 |\n| Leverage / leases / refinancing | Balance-sheet repair | Should Investors Buy Boston Scientific Stock Despite Near-Term Risks? Boston Scientific's cheaper valuation offers upside, but weaker guidance, share losses, higher debt... | Should Investors Buy Boston Scientific Stock Despite Near-Term Risks? |\n| Margin / EBITDA | Mix and operating leverage | Is Boston Scientific Corp. (BSX) Positioned for Solid, Durable... Boston Scientific Corporation (NYSE:BSX) manufactures and markets medical devices that operate in the MedSurg and | Is Boston Scientific Corp. (BSX) Positioned for Solid, Durable... |\n\n_Proxies are heuristic extractions from public web/SEC context; verify against primary filings._\n\n## Catalyst calendar\n\n| Window | Catalyst | Notes |\n|---|---|---|\n| 2026-10-28 | Earnings | Next report date from yfinance calendar |\n| 2026-08-03 | 10-Q | 10-Q |\n| 2026-07-29 | 8-K | 8-K |\n| 2026-07-27 | 8-K | 8-K |\n| 2026-05-18 | 8-K | 8-K |\n| 2026-05-18 | 8-K | 8-K |\n| 2026-05-05 | 8-K | 8-K |\n| 2026-05-01 | 10-Q | 10-Q |\n| 2026-04-22 | 8-K | 8-K |\n| 2026-03-30 | 8-K | 8-K |\n| 2026-02-26 | 8-K | 8-K |\n| 2026-02-23 | 8-K | 8-K |\n| 2026-02-17 | 10-K | 10-K |\n| April 22, 2026 | Web event | Boston Scientific Stock Guidance | NYSE:BSX | Benzinga |\n| August 5, 2026 | Web event | Boston Scientific Director Habiger Buys $100k of... | The Motley Fool |\n\n## Web research \u2014 web_analysts\n\n- Queries: Boston Scientific Corporation (BSX) stock analyst price target OR consensus, Boston Scientific Corporation (BSX) stock rating OR upgrade OR downgrade OR wall street, Boston Scientific Corporation (BSX) guidance OR investor day OR catalyst\n- Unique hits: 19\n- Pages fetched: 3/3\n\n### Web synthesis \u2014 web_analysts\n- | Barchart \u00b7 via Yahoo Finance | https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-target-price-105120549.html Boston Scientific underperformed the broader market, though analysts remain optimistic, citing...\n- View the BSX premarket stock price ahead of the market session or assess the after hours quote.\n- [HIT] Boston Scientific (BSX) Stock Forecast and Price Target 2026 | www.marketbeat.com | https://www.marketbeat.com/stocks/NYSE/BSX/forecast/ Based on 30 Wall Street analysts who have issued ratings for Boston Scientific in the last 12 months , the stock has a consensus rating of \"Moderate Buy.\" Out of the 30 analysts, 2 have given a sell rating, 4 have given a hold rating, 23 have given a buy rating...\n\n### Sources found\n- [Boston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target...](https://finance.yahoo.com/news/boston-scientific-corporation-bsx-maintains-115253002.html)\n  - Boston Scientific Corporation (NYSE:BSX) is one of the best medical technology stocks to invest in....\n- [What Are Wall Street Analysts' Target Price for Boston Scientific Stock?](https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-target-price-105120549.html)\n  - Boston Scientific underperformed the broader market, though analysts remain optimistic, citing...\n- [Here is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds](https://finance.yahoo.com/news/why-boston-scientific-corporation-bsx-203522267.html)\n  - Boston Scientific Corporation (NYSE:BSX) is one of the 10 best healthcare equipment stocks to buy...\n- [Are Boston Scientific Corporation (NYSE:BSX) Investors Paying Above The...](https://finance.yahoo.com/news/boston-scientific-corporation-nyse-bsx-130014799.html)\n  - Key Insights Using the 2 Stage Free Cash Flow to Equity, Boston Scientific fair value estimate is...\n- [Boston Scientific Corporation (BSX) Stock Price... - Yahoo Finance](https://finance.yahoo.com/quote/BSX/)\n  - Find the latest Boston Scientific Corporation (BSX) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- [Boston Scientific Stock Price Today | NYSE: BSX Live - Investing.com](https://www.investing.com/equities/boston-scien-cp)\n  - Boston Scientific Corp stock price live, this page displays NYSE BSX stock exchange data. View the BSX premarket stock price ahead of the market session or a\u2026\n- [Boston Scientific (BSX) Stock Forecast and Price Target 2026](https://www.marketbeat.com/stocks/NYSE/BSX/forecast/)\n  - Based on 30 Wall Street analysts who have issued ratings for Boston Scientific in the last 12 months , the stock has a consensus rating of \"Moderate Buy.\" Ou\u2026\n- [BSX Stock Price Target | Boston Scientific Analyst Ratings](https://www.pricetargets.com/NYSE/BSX/)\n  - Where is Boston Scientific stock heading? Wall Street analysts weigh in with their latest ratings and BSX price targets at PriceTargets.com.\n- [Brokers suggest investing in Boston Scientific (BSX): Read this before placing a bet](https://www.msn.com/en-us/money/top-stocks/brokers-suggest-investing-in-boston-scientific-bsx-read-this-before-placing-a-bet/ar-AA2a1Vtk)\n  - When deciding whether to buy, sell, or hold a stock, investors often rely on analyst recommendations. Media reports about rating changes by these brokerage-f\u2026\n- [Why did SPCX, IBM, BSX drop to 52-week lows today?](https://www.msn.com/en-us/money/topstocks/why-did-spcx-ibm-bsx-drop-to-52-week-lows-today/ar-AA280sMi)\n  - SpaceX, IBM and Boston Scientific fell to 52-week lows on Wednesday as Wall Street concerns and profit-taking sent the stocks lower.\n- [Boston Scientific: The Time Has Come To Catch This Falling Knife](https://seekingalpha.com/article/4920074-boston-scientific-time-has-come-to-catch-this-falling-knife)\n  - Relative to its all-time high of $109.50 reached in September 2025, Boston Scientific Corporation's share price has declined by almost 60% to trade at around\u2026\n- [TD Cowen Maintains a Buy Rating on Boston Scientific (BSX)](https://www.insidermonkey.com/blog/td-cowen-maintains-a-buy-rating-on-boston-scientific-bsx-1789027/)\n  - Boston Scientific Corporation (NYSE:BSX) is one of the Stocks Expected to Bounce Back According to Analysts. The stock has fallen more than 52% year-to-date,\u2026\n\n### Search warnings\n- text:Boston Scientific Corporation (BSX) stock analyst price target OR consensus: No results found.\n\n## Web research \u2014 web_drivers\n\n- Queries: Boston Scientific Corporation (BSX) outlook OR catalyst OR commodity OR demand drivers, Boston Scientific Corporation (BSX) sector drivers OR market demand OR competitive position, Boston Scientific Corporation (BSX) backlog OR contract OR refinancing OR leverage\n- Unique hits: 10\n- Pages fetched: 3/3\n\n### Web synthesis \u2014 web_drivers\n- Find market predictions, BSX financials and market news.\n- [HIT] Boston Scientific Corporation ($BSX) Stock Forecast | www.morpher.com | https://www.morpher.com/insights/market/stock/BSX Boston Scientific Corp.\n- (BSX) saw a bearish market movement today.\n\n### Sources found\n- [Boston Scientific Corporation (BSX) Stock Price... - Yahoo Finance](https://finance.yahoo.com/quote/BSX/)\n  - Find the latest Boston Scientific Corporation (BSX) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- [BSX Stock Price and Chart \u2014 NYSE:BSX \u2014 TradingView](https://www.tradingview.com/symbols/NYSE-BSX/)\n  - View live Boston Scientific Corporation chart to track its stock's price action. Find market predictions, BSX financials and market news.\n- [Boston Scientific Corporation ($BSX) Stock Forecast](https://www.morpher.com/insights/market/stock/BSX)\n  - Boston Scientific Corp. (BSX) saw a bearish market movement today. A decision to lower the price target for BSX, based on electrophysiology hospital-purchasi\u2026\n- [Boston Scientific Corporation (BSX) Stock Price... | Seeking Alpha](https://seekingalpha.com/symbol/BSX)\n  - A high-level overview of Boston Scientific Corporation (BSX) stock. View (BSX) real-time stock price, chart, news, analysis, analyst reviews and more.\n- [Is Boston Scientific Corp. (BSX) a Buy for 2026? Evaluating Durable...](https://www.ainvest.com/news/boston-scientific-corp-bsx-buy-2026-evaluating-durable-growth-premium-valuation-macroeconomic-headwinds-2512/)\n  - Boston Scientific Corp. (BSX) has emerged as a standout performer in the medical device sector, driven by robust revenue growth, strategic innovation, and a \u2026\n- [Is Boston Scientific Corp. (BSX) Positioned for Solid, Durable...](https://finviz.com/news/260798/is-boston-scientific-corp-bsx-positioned-for-solid-durable-growth)\n  - Boston Scientific Corporation (NYSE:BSX) manufactures and markets medical devices that operate in the MedSurg and Cardiovascular segments.With consistent exe\u2026\n- [Boston Scientific Market share relative to its competitors... - CSIMarket](https://csimarket.com/stocks/competitionSEG2.php?code=BSX)\n  - Boston Scientific Corporation (NYSE: BSX).Sector \u2022 Healthcare. BSX's Market share relative to its competitors, as of Q1 2026.\n- [Top Stock Reports for Goldman Sachs, Progressive & Boston Scientific](https://finance.yahoo.com/news/top-stock-reports-goldman-sachs-212500233.html)\n  - Today's Research Daily features new research reports on 16 major stocks, including The Goldman Sachs...\n- [Boston Scientific Corporation (BSX) Stock Price... - Yahoo Finance](https://finance.yahoo.com/quote/BSX/?p=BSX)\n  - Boston Scientific Corporation (BSX). Time to act on BSX?Boston Scientific (BSX) faces significant challenges, including a 52% year-to-date decline and a rece\u2026\n- [Boston Scientific Director Habiger Buys $100k of... | The Motley Fool](https://www.fool.com/coverage/filings/2026/08/10/boston-scientific-director-habiger-buys-usd100k-of-shares-amid-54-decline-what-does-this-mean-for-bsx-in-2026/)\n  - David C. Habiger, a Director at Boston Scientific Corporation (BSX +1.45%), purchased 2,100 shares of Common Stock on August 5, 2026, according to an SEC For\u2026\n\n### Search warnings\n- news:Boston Scientific Corporation (BSX) outlook OR catalyst OR commodity OR demand drivers: No results found.\n- news:Boston Scientific Corporation (BSX) backlog OR contract OR refinancing OR leverage: No results found.\n\n## SEC filing [S28]\n- Filing: 10-K dated \u2014 for \u2014\n- Accession: \u2014\n- Local extraction: succeeded (Item 1: 42,071 chars; Item 1A: 49,941 chars; Item 7: 40,719 chars)\n\n## Research loop (think \u2192 act)\n\n1. _heuristic_ \u2014 Coverage looks adequate for this pass; stopping iterative loop.\n\n## Sources\n\n- **[S1]** BSX fundamentals (yfinance)\n  - Boston Scientific Corporation: price=51.83, rev=20074000000.0, fcf=3404000000.0, shares=1449229526.0, rev_cagr=0.16541890019606442, ROIC=0.11079132421446163, FCF yield=0.0453180\u2026\n- **[S2]** BSX EV/EBITDA valuation (multiples)\n  - Base implied price=53.63710449176989, multiple=17.098720689925518\n- **[S3]** BSX DCF valuation (dcf)\n  - Base share price=111.47163691529623, bull=288.611866081, bear=38.384607888218945\n- **[S4]** BSX peer comps (peers)\n  - Peers: PFE, JNJ, MRK, LLY, ABBV; rows=6\n- **[S5]** BSX earnings history (earnings)\n  - rows=12; next=2026-10-28\n- **[S6]** Boston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target... (web) \u2014 https://finance.yahoo.com/news/boston-scientific-corporation-bsx-maintains-115253002.html\n  - Boston Scientific Corporation (NYSE:BSX) is one of the best medical technology stocks to invest in....\n- **[S7]** What Are Wall Street Analysts' Target Price for Boston Scientific Stock? (web) \u2014 https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-target-price-105120549.html\n  - Boston Scientific underperformed the broader market, though analysts remain optimistic, citing...\n- **[S8]** Here is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds (web) \u2014 https://finance.yahoo.com/news/why-boston-scientific-corporation-bsx-203522267.html\n  - Boston Scientific Corporation (NYSE:BSX) is one of the 10 best healthcare equipment stocks to buy...\n- **[S9]** Are Boston Scientific Corporation (NYSE:BSX) Investors Paying Above The... (web) \u2014 https://finance.yahoo.com/news/boston-scientific-corporation-nyse-bsx-130014799.html\n  - Key Insights Using the 2 Stage Free Cash Flow to Equity, Boston Scientific fair value estimate is...\n- **[S10]** Boston Scientific Corporation (BSX) Stock Price... - Yahoo Finance (web) \u2014 https://finance.yahoo.com/quote/BSX/\n  - Find the latest Boston Scientific Corporation (BSX) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- **[S11]** Boston Scientific Stock Price Today | NYSE: BSX Live - Investing.com (web) \u2014 https://www.investing.com/equities/boston-scien-cp\n  - Boston Scientific Corp stock price live, this page displays NYSE BSX stock exchange data. View the BSX premarket stock price ahead of the market session or assess the after hour\u2026\n- **[S12]** Boston Scientific (BSX) Stock Forecast and Price Target 2026 (web) \u2014 https://www.marketbeat.com/stocks/NYSE/BSX/forecast/\n  - Based on 30 Wall Street analysts who have issued ratings for Boston Scientific in the last 12 months , the stock has a consensus rating of \"Moderate Buy.\" Out of the 30 analysts\u2026\n- **[S13]** BSX Stock Price Target | Boston Scientific Analyst Ratings (web) \u2014 https://www.pricetargets.com/NYSE/BSX/\n  - Where is Boston Scientific stock heading? Wall Street analysts weigh in with their latest ratings and BSX price targets at PriceTargets.com.\n- **[S14]** Boston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target Adjustments (web_page) \u2014 https://finance.yahoo.com/news/boston-scientific-corporation-bsx-maintains-115253002.html\n  - Boston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target Adjustments Oops, something went wrong Skip to navigation Skip to main content Skip to right column Bos\u2026\n- **[S15]** What Are Wall Street Analysts' Target Price for Boston Scientific Stock? (web_page) \u2014 https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-target-price-105120549.html\n  - What Are Wall Street Analysts' Target Price for Boston Scientific Stock? Oops, something went wrong Skip to navigation Skip to main content Skip to right column What Are Wall St\u2026\n- **[S16]** Here is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds (web_page) \u2014 https://finance.yahoo.com/news/why-boston-scientific-corporation-bsx-203522267.html\n  - Here is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds Oops, something went wrong Skip to navigation Skip to main content Skip to right column Here is \u2026\n- **[S17]** Boston Scientific Corporation (BSX) Stock Price... - Yahoo Finance (web) \u2014 https://finance.yahoo.com/quote/BSX/\n  - Find the latest Boston Scientific Corporation (BSX) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- **[S18]** BSX Stock Price and Chart \u2014 NYSE:BSX \u2014 TradingView (web) \u2014 https://www.tradingview.com/symbols/NYSE-BSX/\n  - View live Boston Scientific Corporation chart to track its stock's price action. Find market predictions, BSX financials and market news.\n- **[S19]** Boston Scientific Corporation ($BSX) Stock Forecast (web) \u2014 https://www.morpher.com/insights/market/stock/BSX\n  - Boston Scientific Corp. (BSX) saw a bearish market movement today. A decision to lower the price target for BSX, based on electrophysiology hospital-purchasing data and mixed re\u2026\n- **[S20]** Boston Scientific Corporation (BSX) Stock Price... | Seeking Alpha (web) \u2014 https://seekingalpha.com/symbol/BSX\n  - A high-level overview of Boston Scientific Corporation (BSX) stock. View (BSX) real-time stock price, chart, news, analysis, analyst reviews and more.\n- **[S21]** Is Boston Scientific Corp. (BSX) a Buy for 2026? Evaluating Durable... (web) \u2014 https://www.ainvest.com/news/boston-scientific-corp-bsx-buy-2026-evaluating-durable-growth-premium-valuation-macroeconomic-headwinds-2512/\n  - Boston Scientific Corp. (BSX) has emerged as a standout performer in the medical device sector, driven by robust revenue growth, strategic innovation, and a strong competitive p\u2026\n- **[S22]** Is Boston Scientific Corp. (BSX) Positioned for Solid, Durable... (web) \u2014 https://finviz.com/news/260798/is-boston-scientific-corp-bsx-positioned-for-solid-durable-growth\n  - Boston Scientific Corporation (NYSE:BSX) manufactures and markets medical devices that operate in the MedSurg and Cardiovascular segments.With consistent execution, expanding ma\u2026\n- **[S23]** Boston Scientific Market share relative to its competitors... - CSIMarket (web) \u2014 https://csimarket.com/stocks/competitionSEG2.php?code=BSX\n  - Boston Scientific Corporation (NYSE: BSX).Sector \u2022 Healthcare. BSX's Market share relative to its competitors, as of Q1 2026.\n- **[S24]** Top Stock Reports for Goldman Sachs, Progressive & Boston Scientific (web) \u2014 https://finance.yahoo.com/news/top-stock-reports-goldman-sachs-212500233.html\n  - Today's Research Daily features new research reports on 16 major stocks, including The Goldman Sachs...\n- **[S25]** Boston Scientific Corporation (BSX) Stock Price, News, Quote & History - Yahoo Finance (web_page) \u2014 https://finance.yahoo.com/quote/BSX/\n  - Boston Scientific Corporation (BSX) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right column NY\u2026\n- **[S26]** BSX Stock Price and Chart \u2014 NYSE:BSX \u2014 TradingView (web_page) \u2014 https://www.tradingview.com/symbols/NYSE-BSX/\n  - BSX Stock Price and Chart \u2014 NYSE:BSX \u2014 TradingView Search EN Get started Boston Scientific Corporation BSX New York Stock Exchange BSX New York Stock Exchange BSX New York Stock\u2026\n- **[S27]** Morpher \u2014 Close your positions (web_page) \u2014 https://www.morpher.com/insights/market/stock/BSX\n  - Morpher \u2014 Close your positions Close your Morpher positions Wind down your positions on Base, then move your MPH wherever you want. Morpher markets are being wound down. Close y\u2026\n- **[S28]** BSX 10-K (sec)\n  - Item 1 chars=42071, Item 1A chars=49941, Item 7 chars=40719, ok=True, source=cache\n- **[S29]** BSX 10-Q 2026-08-03 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000053/bsx-20260630.htm\n  - 10-Q\n- **[S30]** BSX 8-K 2026-07-29 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000051/bsx-20260729.htm\n  - 8-K\n- **[S31]** BSX 8-K 2026-07-27 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000049/bsx-20260721.htm\n  - 8-K\n- **[S32]** BSX 8-K 2026-05-18 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000042/bsx-20260518.htm\n  - 8-K\n- **[S33]** BSX 8-K 2026-05-18 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000041/bsx-20260518.htm\n  - 8-K\n- **[S34]** BSX 8-K 2026-05-05 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000036/bsx-20260430.htm\n  - 8-K\n- **[S35]** BSX 10-Q 2026-05-01 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000033/bsx-20260331.htm\n  - 10-Q\n- **[S36]** BSX 8-K 2026-04-22 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/885725/000088572526000031/bsx-20260422.htm\n  - 8-K\n- **[S37]** Item 1 Business summary (nlp)\n  - ### Item 1 \u2014 Business - Our Company  Boston Scientific Corporation is a global developer, manufacturer and marketer of medical devices that are used in a broad range of interven\u2026\n- **[S38]** Item 1A summary (nlp)\n  - ### Item 1A \u2014 Risk Factors - In addition to the other information contained in this Annual Report on Form 10-K (this Annual Report) and the exhibits hereto, the following risk f\u2026\n- **[S39]** Item 7 summary (nlp)\n  - ### Item 7 \u2014 MD&A - AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS  The following discussion and analysis provides information management believes to be relevant \u2026\n- **[S40]** BSX associate forensics (associate)\n  - mode=rules\n- **[S41]** BSX scenario price ranges (scenarios)\n  - ok=True; base mid=57.272455362326085; headwinds=3; tailwinds=6\n- **[S42]** BSX Altman Z-score (altman)\n  - ok=True; model=z_double_prime; Z=2.8194683105366325; zone=safe\n- **[S43]** BSX driver analysis (drivers)\n  - ok=True; drivers=7\n- **[S44]** BSX equity-analyst note (memo)\n  - mode=rules; proxies=3\n\n## Self-critique\n\n_Automated review (heuristic)._\n\n### Strengths\n- Combines local fundamentals, optional DCF scenarios, and cited sources where available.\n- Keeps a non-advisory framing for local research drafts.\n\n### Issues & gaps\n- No major structural issues flagged by heuristics.\n\n### Caution for readers\n- Treat scenario prices as sensitivity output, not a forecast.\n- Re-check primary filings and fresh market data before any decision.\n",
+      "sections": {
+        "meta": {
+          "source": "cache",
+          "path": "C:\\DevWork\\equity_research_agent\\data\\filings\\BSX_10k.txt"
+        },
+        "item_1_chars": 42071,
+        "item_1a_chars": 49941,
+        "item_7_chars": 40719,
+        "extraction_ok": true,
+        "error": null
+      },
+      "nlp": {
+        "business_mode": "rule_based",
+        "item_1a_mode": "rule_based",
+        "item_7_mode": "rule_based",
+        "ollama_up": true,
+        "provider": "google"
+      },
+      "plan": {
+        "ticker": "BSX",
+        "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+        "mode": "deep",
+        "template": "equity",
+        "sections": [
+          {
+            "id": "fundamentals",
+            "title": "(1) Snapshot, KPIs & capital structure",
+            "enabled": true,
+            "tools": [
+              "get_fundamentals"
+            ],
+            "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+            "queries": []
+          },
+          {
+            "id": "multiples",
+            "title": "(2) EV/EBITDA priced-in scenarios",
+            "enabled": true,
+            "tools": [
+              "run_ev_ebitda"
+            ],
+            "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+            "queries": []
+          },
+          {
+            "id": "valuation",
+            "title": "(3) DCF cross-check",
+            "enabled": true,
+            "tools": [
+              "run_dcf"
+            ],
+            "notes": "FCF DCF as second valuation lens vs multiples",
+            "queries": []
+          },
+          {
+            "id": "peers",
+            "title": "(4) Peer & factor comps",
+            "enabled": true,
+            "tools": [
+              "get_peer_comps"
+            ],
+            "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+            "queries": []
+          },
+          {
+            "id": "earnings",
+            "title": "(5) Earnings & surprise history",
+            "enabled": true,
+            "tools": [
+              "get_earnings"
+            ],
+            "notes": "EPS estimate vs actual vs 1-day move when available",
+            "queries": []
+          },
+          {
+            "id": "web_analysts",
+            "title": "(6a) Street / narrative web",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Analyst targets, thesis debates, guidance headlines",
+            "queries": [
+              "stock analyst price target OR consensus",
+              "stock rating OR upgrade OR downgrade OR wall street",
+              "guidance OR investor day OR catalyst"
+            ]
+          },
+          {
+            "id": "web_drivers",
+            "title": "(6b) Drivers & proxies",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+            "queries": [
+              "outlook OR catalyst OR commodity OR demand drivers",
+              "sector drivers OR market demand OR competitive position",
+              "backlog OR contract OR refinancing OR leverage"
+            ]
+          },
+          {
+            "id": "sec_fetch",
+            "title": "(7a) SEC 10-K intake",
+            "enabled": true,
+            "tools": [
+              "fetch_10k"
+            ],
+            "notes": "Latest 10-K for business, risks, and MD&A",
+            "queries": []
+          },
+          {
+            "id": "recent_filings",
+            "title": "(7b) Recent 10-Q / 8-K headlines",
+            "enabled": true,
+            "tools": [
+              "fetch_recent_filings"
+            ],
+            "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+            "queries": []
+          },
+          {
+            "id": "business",
+            "title": "(7c) Business overview (Item 1)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1"
+            ],
+            "notes": "Company setup & business model from 10-K Item 1",
+            "queries": []
+          },
+          {
+            "id": "risks",
+            "title": "(7d) Risk factors (Item 1A)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1a"
+            ],
+            "notes": "Falsification inputs from filing risks",
+            "queries": []
+          },
+          {
+            "id": "mda",
+            "title": "(7e) MD&A (Item 7)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_7"
+            ],
+            "notes": "Guidance cues and operating commentary",
+            "queries": []
+          },
+          {
+            "id": "associate",
+            "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+            "enabled": true,
+            "tools": [
+              "analyze_associate"
+            ],
+            "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+            "queries": []
+          },
+          {
+            "id": "scenario_ranges",
+            "title": "(7f) Headwind / tailwind price ranges",
+            "enabled": true,
+            "tools": [
+              "build_scenario_ranges"
+            ],
+            "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+            "queries": []
+          },
+          {
+            "id": "altman",
+            "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+            "enabled": true,
+            "tools": [
+              "run_altman_z"
+            ],
+            "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+            "queries": []
+          },
+          {
+            "id": "drivers",
+            "title": "(8) Quarterly driver correlations",
+            "enabled": true,
+            "tools": [
+              "analyze_drivers"
+            ],
+            "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+            "queries": []
+          },
+          {
+            "id": "memo",
+            "title": "(9) MD equity-analyst note",
+            "enabled": true,
+            "tools": [
+              "draft_memo_sections"
+            ],
+            "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+            "queries": []
+          }
+        ],
+        "constraints": {
+          "max_steps": 12,
+          "max_sources": 40,
+          "mode": "deep"
+        },
+        "planner_mode": "template",
+        "summary_markdown": "# Research plan \u2014 BSX\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 19.9%, FCF margin 15.9%, WACC 6.5%\n- Bull: growth 26.9%, FCF margin 18.9%, WACC 5.5%\n- Bear: growth 12.9%, FCF margin 13.9%, WACC 8.5%\n\n## EV/EBITDA assumptions\n- Base: EBITDA 5100000000.0, multiple 17.1x\n- Bull: EBITDA 6120000000.0, multiple 21.4x\n- Bear: EBITDA 3570000000.0, multiple 12.8x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.19899999999999998,
+            "fcf_margin": 0.159,
+            "wacc": 0.065,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.26899999999999996,
+            "fcf_margin": 0.18899999999999997,
+            "wacc": 0.055,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": 0.129,
+            "fcf_margin": 0.139,
+            "wacc": 0.085,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "Base revenue growth seeded from historical rate (19.9%).",
+            "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $2.95B, D&A $1.37B, implied UFCF $3.19B.",
+            "Reported FCF (OCF \u2212 |capex|) is $3.40B; DCF projects unlevered FCF, not levered FCF.",
+            "Rf 4.25% (10y heuristic) + beta 0.57 \u00d7 ERP 5.0% \u2192 r_e 7.08%.",
+            "r_d 3.09% pretax, tax 14.6% \u2192 after-tax 2.64%.",
+            "Weights E/V 86.9% / D/V 13.1% \u2192 WACC 6.50%."
+          ],
+          "seed_revenue": 20074000000.0,
+          "seed_fcf": 3404000000.0,
+          "seed_shares": 1449229526.0,
+          "seed_net_debt": 9471000000.0,
+          "user_edited": true
+        },
+        "multiples": {
+          "method": "ev_ebitda",
+          "metric_label": "EBITDA",
+          "base": {
+            "label": "base",
+            "ebitda": 5100000000.0,
+            "multiple": 17.098720689925518
+          },
+          "bull": {
+            "label": "bull",
+            "ebitda": 6120000000.0,
+            "multiple": 21.373400862406896
+          },
+          "bear": {
+            "label": "bear",
+            "ebitda": 3570000000.0,
+            "multiple": 12.82404051744414
+          },
+          "notes": [
+            "Base EBITDA seeded from latest reported/TTM figure (5,102,000,000).",
+            "Base multiple seeded from current EV/EBITDA (17.1x)."
+          ],
+          "seed_ebitda": 5102000000.0,
+          "seed_multiple": 17.098720689925518,
+          "seed_net_debt": 9471000000.0,
+          "seed_shares": 1449229526.0,
+          "user_edited": true
+        }
+      },
+      "evidence": [
+        {
+          "id": "S1",
+          "source": "yfinance",
+          "title": "BSX fundamentals",
+          "summary": "Boston Scientific Corporation: price=51.83, rev=20074000000.0, fcf=3404000000.0, shares=1449229526.0, rev_cagr=0.16541890019606442, ROIC=0.11079132421446163, FCF yield=0.04531804288124389",
+          "url": null,
+          "meta": {
+            "ratios": {
+              "roic": 0.11079132421446163,
+              "fcf_yield": 0.04531804288124389,
+              "debt_to_equity": 0.4719379333113239,
+              "operating_margin": 0.19781807312942115,
+              "fcf_per_share": 2.348834286722916,
+              "revenue_per_share": 13.851498082160935,
+              "ev_to_ebitda": 17.098720689925518,
+              "net_debt_to_ebitda": 1.8563308506468053,
+              "funded_net_debt_to_ebitda": 1.8318306546452372,
+              "interest_coverage": 10.699140401146131,
+              "effective_tax_rate": 0.14564254062038404,
+              "dividend_yield": null
+            },
+            "growth": {
+              "revenue_cagr": 0.16541890019606442,
+              "fcf_cagr": 0.5500574158769729,
+              "revenue_yoy": [
+                {
+                  "from_period": "2024-12-31",
+                  "to_period": "2025-12-31",
+                  "rate": 0.1986624470054338
+                },
+                {
+                  "from_period": "2023-12-31",
+                  "to_period": "2024-12-31",
+                  "rate": 0.17605337078651687
+                },
+                {
+                  "from_period": "2022-12-31",
+                  "to_period": "2023-12-31",
+                  "rate": 0.12285128528623246
+                }
+              ],
+              "fcf_yoy": [
+                {
+                  "from_period": "2024-12-31",
+                  "to_period": "2025-12-31",
+                  "rate": 0.43932346723044396
+                },
+                {
+                  "from_period": "2023-12-31",
+                  "to_period": "2024-12-31",
+                  "rate": 0.38872577803875513
+                },
+                {
+                  "from_period": "2022-12-31",
+                  "to_period": "2023-12-31",
+                  "rate": 0.8632385120350109
+                }
+              ],
+              "latest_revenue_yoy": 0.1986624470054338,
+              "latest_fcf_yoy": 0.43932346723044396
+            },
+            "revenue": 20074000000.0,
+            "free_cash_flow": 3404000000.0,
+            "shares_outstanding": 1449229526.0
+          }
+        },
+        {
+          "id": "S2",
+          "source": "multiples",
+          "title": "BSX EV/EBITDA valuation",
+          "summary": "Base implied price=53.63710449176989, multiple=17.098720689925518",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "base_share_price": 53.63710449176989
+          }
+        },
+        {
+          "id": "S3",
+          "source": "dcf",
+          "title": "BSX DCF valuation",
+          "summary": "Base share price=111.47163691529623, bull=288.611866081, bear=38.384607888218945",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "base_share_price": 111.47163691529623
+          }
+        },
+        {
+          "id": "S4",
+          "source": "peers",
+          "title": "BSX peer comps",
+          "summary": "Peers: PFE, JNJ, MRK, LLY, ABBV; rows=6",
+          "url": null,
+          "meta": {
+            "peers": [
+              "PFE",
+              "JNJ",
+              "MRK",
+              "LLY",
+              "ABBV"
+            ]
+          }
+        },
+        {
+          "id": "S5",
+          "source": "earnings",
+          "title": "BSX earnings history",
+          "summary": "rows=12; next=2026-10-28",
+          "url": null,
+          "meta": {
+            "ok": true
+          }
+        },
+        {
+          "id": "S6",
+          "source": "web",
+          "title": "Boston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target...",
+          "summary": "Boston Scientific Corporation (NYSE:BSX) is one of the best medical technology stocks to invest in....",
+          "url": "https://finance.yahoo.com/news/boston-scientific-corporation-bsx-maintains-115253002.html",
+          "meta": {
+            "kind": "news",
+            "query": "Boston Scientific Corporation (BSX) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S7",
+          "source": "web",
+          "title": "What Are Wall Street Analysts' Target Price for Boston Scientific Stock?",
+          "summary": "Boston Scientific underperformed the broader market, though analysts remain optimistic, citing...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-target-price-105120549.html",
+          "meta": {
+            "kind": "news",
+            "query": "Boston Scientific Corporation (BSX) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S8",
+          "source": "web",
+          "title": "Here is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds",
+          "summary": "Boston Scientific Corporation (NYSE:BSX) is one of the 10 best healthcare equipment stocks to buy...",
+          "url": "https://finance.yahoo.com/news/why-boston-scientific-corporation-bsx-203522267.html",
+          "meta": {
+            "kind": "news",
+            "query": "Boston Scientific Corporation (BSX) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S9",
+          "source": "web",
+          "title": "Are Boston Scientific Corporation (NYSE:BSX) Investors Paying Above The...",
+          "summary": "Key Insights Using the 2 Stage Free Cash Flow to Equity, Boston Scientific fair value estimate is...",
+          "url": "https://finance.yahoo.com/news/boston-scientific-corporation-nyse-bsx-130014799.html",
+          "meta": {
+            "kind": "news",
+            "query": "Boston Scientific Corporation (BSX) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S10",
+          "source": "web",
+          "title": "Boston Scientific Corporation (BSX) Stock Price... - Yahoo Finance",
+          "summary": "Find the latest Boston Scientific Corporation (BSX) stock quote, history, news and other vital information to help you with your stock trading and investing.",
+          "url": "https://finance.yahoo.com/quote/BSX/",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) stock rating OR upgrade OR downgrade OR wall street",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S11",
+          "source": "web",
+          "title": "Boston Scientific Stock Price Today | NYSE: BSX Live - Investing.com",
+          "summary": "Boston Scientific Corp stock price live, this page displays NYSE BSX stock exchange data. View the BSX premarket stock price ahead of the market session or assess the after hours quote. Monitor the latest movements within the Boston Scientific Corp real time stock price chart below.",
+          "url": "https://www.investing.com/equities/boston-scien-cp",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) stock rating OR upgrade OR downgrade OR wall street",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S12",
+          "source": "web",
+          "title": "Boston Scientific (BSX) Stock Forecast and Price Target 2026",
+          "summary": "Based on 30 Wall Street analysts who have issued ratings for Boston Scientific in the last 12 months , the stock has a consensus rating of \"Moderate Buy.\" Out of the 30 analysts, 2 have given a sell rating, 4 have given a hold rating, 23 have given a buy rating...",
+          "url": "https://www.marketbeat.com/stocks/NYSE/BSX/forecast/",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) stock rating OR upgrade OR downgrade OR wall street",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S13",
+          "source": "web",
+          "title": "BSX Stock Price Target | Boston Scientific Analyst Ratings",
+          "summary": "Where is Boston Scientific stock heading? Wall Street analysts weigh in with their latest ratings and BSX price targets at PriceTargets.com.",
+          "url": "https://www.pricetargets.com/NYSE/BSX/",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) stock rating OR upgrade OR downgrade OR wall street",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S14",
+          "source": "web_page",
+          "title": "Boston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target Adjustments",
+          "summary": "Boston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target Adjustments\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nBoston Scientific Corporation (BSX) Maintains Analyst Ratings Amid Target Adjustments\nAbdul Rahman\nFebruary 15, 2026\n2 min read\nBSX\nBoston Scientific Corporation (NYSE:\nBSX\n) is\none of the best medical technology stocks to inv",
+          "url": "https://finance.yahoo.com/news/boston-scientific-corporation-bsx-maintains-115253002.html",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S15",
+          "source": "web_page",
+          "title": "What Are Wall Street Analysts' Target Price for Boston Scientific Stock?",
+          "summary": "What Are Wall Street Analysts' Target Price for Boston Scientific Stock?\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nWhat Are Wall Street Analysts' Target Price for Boston Scientific Stock?\nKritika Sarmah\nJuly 30, 2026\n2 min read\nBSX\n^GSPC\nBoston Scientific sign at manufacturer of medical devices Silicon Valley office By MichaelVi\nMarlborough, Massachuse",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-target-price-105120549.html",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S16",
+          "source": "web_page",
+          "title": "Here is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds",
+          "summary": "Here is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nHere is Why Boston Scientific Corporation (BSX) is Highly Favored by Hedge Funds\nMuhammad Ali Khalid\nFebruary 23, 2026\n2 min read\nBSX\nBoston Scientific Corporation (NYSE:\nBSX\n) is one of the\n10 best healthcare equipment stocks to b",
+          "url": "https://finance.yahoo.com/news/why-boston-scientific-corporation-bsx-203522267.html",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S17",
+          "source": "web",
+          "title": "Boston Scientific Corporation (BSX) Stock Price... - Yahoo Finance",
+          "summary": "Find the latest Boston Scientific Corporation (BSX) stock quote, history, news and other vital information to help you with your stock trading and investing.",
+          "url": "https://finance.yahoo.com/quote/BSX/",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S18",
+          "source": "web",
+          "title": "BSX Stock Price and Chart \u2014 NYSE:BSX \u2014 TradingView",
+          "summary": "View live Boston Scientific Corporation chart to track its stock's price action. Find market predictions, BSX financials and market news.",
+          "url": "https://www.tradingview.com/symbols/NYSE-BSX/",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S19",
+          "source": "web",
+          "title": "Boston Scientific Corporation ($BSX) Stock Forecast",
+          "summary": "Boston Scientific Corp. (BSX) saw a bearish market movement today. A decision to lower the price target for BSX, based on electrophysiology hospital-purchasing data and mixed reactions to recent trial results, may have influenced the negative market sentiment.",
+          "url": "https://www.morpher.com/insights/market/stock/BSX",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S20",
+          "source": "web",
+          "title": "Boston Scientific Corporation (BSX) Stock Price... | Seeking Alpha",
+          "summary": "A high-level overview of Boston Scientific Corporation (BSX) stock. View (BSX) real-time stock price, chart, news, analysis, analyst reviews and more.",
+          "url": "https://seekingalpha.com/symbol/BSX",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S21",
+          "source": "web",
+          "title": "Is Boston Scientific Corp. (BSX) a Buy for 2026? Evaluating Durable...",
+          "summary": "Boston Scientific Corp. (BSX) has emerged as a standout performer in the medical device sector, driven by robust revenue growth, strategic innovation, and a strong competitive position.The company's competitive positioning is equally compelling.",
+          "url": "https://www.ainvest.com/news/boston-scientific-corp-bsx-buy-2026-evaluating-durable-growth-premium-valuation-macroeconomic-headwinds-2512/",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S22",
+          "source": "web",
+          "title": "Is Boston Scientific Corp. (BSX) Positioned for Solid, Durable...",
+          "summary": "Boston Scientific Corporation (NYSE:BSX) manufactures and markets medical devices that operate in the MedSurg and Cardiovascular segments.With consistent execution, expanding margins and global demand tailwinds, Boston Scientific is well positioned for durable growth.\"",
+          "url": "https://finviz.com/news/260798/is-boston-scientific-corp-bsx-positioned-for-solid-durable-growth",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S23",
+          "source": "web",
+          "title": "Boston Scientific Market share relative to its competitors... - CSIMarket",
+          "summary": "Boston Scientific Corporation (NYSE: BSX).Sector \u2022 Healthcare. BSX's Market share relative to its competitors, as of Q1 2026.",
+          "url": "https://csimarket.com/stocks/competitionSEG2.php?code=BSX",
+          "meta": {
+            "kind": "text",
+            "query": "Boston Scientific Corporation (BSX) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S24",
+          "source": "web",
+          "title": "Top Stock Reports for Goldman Sachs, Progressive & Boston Scientific",
+          "summary": "Today's Research Daily features new research reports on 16 major stocks, including The Goldman Sachs...",
+          "url": "https://finance.yahoo.com/news/top-stock-reports-goldman-sachs-212500233.html",
+          "meta": {
+            "kind": "news",
+            "query": "Boston Scientific Corporation (BSX) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S25",
+          "source": "web_page",
+          "title": "Boston Scientific Corporation (BSX) Stock Price, News, Quote & History - Yahoo Finance",
+          "summary": "Boston Scientific Corporation (BSX) Stock Price, News, Quote & History - Yahoo Finance\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nNYSE - Nasdaq Real Time Price\n\u2022\nUSD\nBoston Scientific Corporation (BSX)\n51.83\n+0.14\n(+0.27%)\nAt close: 4:00:02 PM EDT\n52.48\n+0.65\n(+1.25%)\nAfter hours: 7:38:51 PM EDT\nTrade BSX on Coinbase\nTrading disclosure\nTrading disclosur",
+          "url": "https://finance.yahoo.com/quote/BSX/",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S26",
+          "source": "web_page",
+          "title": "BSX Stock Price and Chart \u2014 NYSE:BSX \u2014 TradingView",
+          "summary": "BSX Stock Price and Chart \u2014 NYSE:BSX \u2014 TradingView\nSearch\nEN\nGet started\nBoston Scientific Corporation\nBSX\nNew York Stock Exchange\nBSX\nNew York Stock Exchange\nBSX\nNew York Stock Exchange\nBSX\nNew York Stock Exchange\nMarket closed\nNo trades\nNo trades\nOverview\nFinancials\nDocuments\nNews\nCommunity\nTechnicals\nForecasts\nSeasonals\nOptions\nETFs\nBonds\nMore\nFull chart\nFull chart\nFull chart\nFull chart\n1 day\n1",
+          "url": "https://www.tradingview.com/symbols/NYSE-BSX/",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S27",
+          "source": "web_page",
+          "title": "Morpher \u2014 Close your positions",
+          "summary": "Morpher \u2014 Close your positions\nClose your Morpher positions\nWind down your positions on Base, then move your MPH wherever you want.\nMorpher markets are being wound down.\nClose your open positions at a locked final price.\nYou pay your own Base ETH gas for each transaction.\nAfter closing, your MPH becomes freely transferable \u2014 you can move it anywhere.\nConnect your wallet to begin\nConnect with your ",
+          "url": "https://www.morpher.com/insights/market/stock/BSX",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S28",
+          "source": "sec",
+          "title": "BSX 10-K",
+          "summary": "Item 1 chars=42071, Item 1A chars=49941, Item 7 chars=40719, ok=True, source=cache",
+          "url": null,
+          "meta": {
+            "filing_date": null,
+            "accession": null
+          }
+        },
+        {
+          "id": "S29",
+          "source": "sec",
+          "title": "BSX 10-Q 2026-08-03",
+          "summary": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000053/bsx-20260630.htm",
+          "meta": {
+            "form": "10-Q",
+            "accession": "0000885725-26-000053"
+          }
+        },
+        {
+          "id": "S30",
+          "source": "sec",
+          "title": "BSX 8-K 2026-07-29",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000051/bsx-20260729.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000885725-26-000051"
+          }
+        },
+        {
+          "id": "S31",
+          "source": "sec",
+          "title": "BSX 8-K 2026-07-27",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000049/bsx-20260721.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000885725-26-000049"
+          }
+        },
+        {
+          "id": "S32",
+          "source": "sec",
+          "title": "BSX 8-K 2026-05-18",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000042/bsx-20260518.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000885725-26-000042"
+          }
+        },
+        {
+          "id": "S33",
+          "source": "sec",
+          "title": "BSX 8-K 2026-05-18",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000041/bsx-20260518.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000885725-26-000041"
+          }
+        },
+        {
+          "id": "S34",
+          "source": "sec",
+          "title": "BSX 8-K 2026-05-05",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000036/bsx-20260430.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000885725-26-000036"
+          }
+        },
+        {
+          "id": "S35",
+          "source": "sec",
+          "title": "BSX 10-Q 2026-05-01",
+          "summary": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000033/bsx-20260331.htm",
+          "meta": {
+            "form": "10-Q",
+            "accession": "0000885725-26-000033"
+          }
+        },
+        {
+          "id": "S36",
+          "source": "sec",
+          "title": "BSX 8-K 2026-04-22",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000031/bsx-20260422.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000885725-26-000031"
+          }
+        },
+        {
+          "id": "S37",
+          "source": "nlp",
+          "title": "Item 1 Business summary",
+          "summary": "### Item 1 \u2014 Business\n- Our Company  Boston Scientific Corporation is a global developer, manufacturer and marketer of medical devices that are used in a broad range of interventional medical specialties.\n- We believe that our  execution of these strategic imperatives will help us deliver on our mission, drive innovation and increase value for our customers and employees, while strengthening our leadership position in the medical device industry and delivering profitable revenue growth.\n- We exp",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S38",
+          "source": "nlp",
+          "title": "Item 1A summary",
+          "summary": "### Item 1A \u2014 Risk Factors\n- In addition to the other information contained in this Annual Report on Form 10-K (this Annual Report) and the exhibits hereto, the following risk factors should be considered carefully in evaluating our business.\n- Our business, financial condition, cash flows or results of operations could be materially adversely affected by any of these risks.\n- The considerations and risks that follow are organized within relevant headings but may be relevant to other headings as",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S39",
+          "source": "nlp",
+          "title": "Item 7 summary",
+          "summary": "### Item 7 \u2014 MD&A\n- AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS  The following discussion and analysis provides information management believes to be relevant to understanding the financial condition and results of operations of Boston Scientific Corporation and its subsidiaries for the years ended December 31, 2025 and 2024.\n- For a full understanding of our financial condition and results of operations, this discussion should be read in conjunction with our consolidated finan",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S40",
+          "source": "associate",
+          "title": "BSX associate forensics",
+          "summary": "mode=rules",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        },
+        {
+          "id": "S41",
+          "source": "scenarios",
+          "title": "BSX scenario price ranges",
+          "summary": "ok=True; base mid=57.272455362326085; headwinds=3; tailwinds=6",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "expected_mid": 65.81025807817656,
+            "driver_mode": "rules"
+          }
+        },
+        {
+          "id": "S42",
+          "source": "altman",
+          "title": "BSX Altman Z-score",
+          "summary": "ok=True; model=z_double_prime; Z=2.8194683105366325; zone=safe",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "z": 2.8194683105366325,
+            "zone": "safe",
+            "primary_model": "z_double_prime"
+          }
+        },
+        {
+          "id": "S43",
+          "source": "drivers",
+          "title": "BSX driver analysis",
+          "summary": "ok=True; drivers=7",
+          "url": null,
+          "meta": {
+            "ok": true
+          }
+        },
+        {
+          "id": "S44",
+          "source": "memo",
+          "title": "BSX equity-analyst note",
+          "summary": "mode=rules; proxies=3",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        }
+      ],
+      "valuation": {
+        "ok": true,
+        "method": "ufcf_dcf",
+        "spot_price": 51.83,
+        "base_revenue": 20074000000.0,
+        "shares": 1449229526.0,
+        "net_debt": 9471000000.0,
+        "net_debt_basis": "reported",
+        "reported_net_debt": 9471000000.0,
+        "lease_liabilities": 125000000.0,
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.19899999999999998,
+            "fcf_margin": 0.159,
+            "wacc": 0.065,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.26899999999999996,
+            "fcf_margin": 0.18899999999999997,
+            "wacc": 0.055,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": 0.129,
+            "fcf_margin": 0.139,
+            "wacc": 0.085,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "Base revenue growth seeded from historical rate (19.9%).",
+            "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $2.95B, D&A $1.37B, implied UFCF $3.19B.",
+            "Reported FCF (OCF \u2212 |capex|) is $3.40B; DCF projects unlevered FCF, not levered FCF.",
+            "Rf 4.25% (10y heuristic) + beta 0.57 \u00d7 ERP 5.0% \u2192 r_e 7.08%.",
+            "r_d 3.09% pretax, tax 14.6% \u2192 after-tax 2.64%.",
+            "Weights E/V 86.9% / D/V 13.1% \u2192 WACC 6.50%."
+          ],
+          "seed_revenue": 20074000000.0,
+          "seed_fcf": 3404000000.0,
+          "seed_shares": 1449229526.0,
+          "seed_net_debt": 9471000000.0,
+          "user_edited": true
+        },
+        "scenarios": {
+          "base": {
+            "label": "base",
+            "params": {
+              "label": "base",
+              "revenue_growth": 0.19899999999999998,
+              "fcf_margin": 0.159,
+              "wacc": 0.065,
+              "terminal_growth": 0.025,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 24068726000.0,
+                "fcf": 3826927434.0,
+                "pv_fcf": 3593359092.9577465
+              },
+              {
+                "year": 2,
+                "revenue": 28858402474.0,
+                "fcf": 4588485993.366,
+                "pv_fcf": 4045481269.9120555
+              },
+              {
+                "year": 3,
+                "revenue": 34601224566.326004,
+                "fcf": 5501594706.045835,
+                "pv_fcf": 4554490180.868126
+              },
+              {
+                "year": 4,
+                "revenue": 41486868255.02488,
+                "fcf": 6596412052.548956,
+                "pv_fcf": 5127543405.503178
+              },
+              {
+                "year": 5,
+                "revenue": 49742755037.77483,
+                "fcf": 7909098051.006199,
+                "pv_fcf": 5772699101.594658
+              }
+            ],
+            "terminal_value": 202670637557.0338,
+            "pv_terminal_value": 147925414478.3631,
+            "enterprise_value": 171018987529.19885,
+            "equity_value": 161547987529.19885,
+            "equity_value_raw": 161547987529.19885,
+            "share_price": 111.47163691529623,
+            "upside_vs_price": 1.150716513897284,
+            "bridge": {
+              "pv_explicit_ufcf": 23093573050.835762,
+              "pv_terminal_value": 147925414478.3631,
+              "enterprise_value": 171018987529.19885,
+              "less_net_debt": 9471000000.0,
+              "equity_value_raw": 161547987529.19885,
+              "equity_value_published": 161547987529.19885,
+              "option_floor_applied": false,
+              "implied_debt_recovery": 18.05712042331315,
+              "diluted_shares": 1449229526.0,
+              "share_price": 111.47163691529623
+            },
+            "implied_exit_multiple": 25.624999999999996,
+            "warnings": [],
+            "anomaly_flags": []
+          },
+          "bull": {
+            "label": "bull",
+            "params": {
+              "label": "bull",
+              "revenue_growth": 0.26899999999999996,
+              "fcf_margin": 0.18899999999999997,
+              "wacc": 0.055,
+              "terminal_growth": 0.03,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 25473906000.0,
+                "fcf": 4814568233.999999,
+                "pv_fcf": 4563571785.78199
+              },
+              {
+                "year": 2,
+                "revenue": 32326386713.999996,
+                "fcf": 6109687088.945998,
+                "pv_fcf": 5489263124.319757
+              },
+              {
+                "year": 3,
+                "revenue": 41022184740.065994,
+                "fcf": 7753192915.872472,
+                "pv_fcf": 6602725028.210212
+              },
+              {
+                "year": 4,
+                "revenue": 52057152435.143745,
+                "fcf": 9838801810.242167,
+                "pv_fcf": 7942045555.259487
+              },
+              {
+                "year": 5,
+                "revenue": 66060526440.19741,
+                "fcf": 12485439497.19731,
+                "pv_fcf": 9553038682.108332
+              }
+            ],
+            "terminal_value": 514400107284.5292,
+            "pv_terminal_value": 393585193702.8633,
+            "enterprise_value": 427735837878.5431,
+            "equity_value": 418264837878.5431,
+            "equity_value_raw": 418264837878.5431,
+            "share_price": 288.611866081,
+            "upside_vs_price": 4.568432685336678,
+            "bridge": {
+              "pv_explicit_ufcf": 34150644175.67978,
+              "pv_terminal_value": 393585193702.8633,
+              "enterprise_value": 427735837878.5431,
+              "less_net_debt": 9471000000.0,
+              "equity_value_raw": 418264837878.5431,
+              "equity_value_published": 418264837878.5431,
+              "option_floor_applied": false,
+              "implied_debt_recovery": 45.16269009381724,
+              "diluted_shares": 1449229526.0,
+              "share_price": 288.611866081
+            },
+            "implied_exit_multiple": 41.199999999999996,
+            "warnings": [
+              "**Valuation Model Anomaly Warning (bull):** implied upside 457% exceeds 300%. Often driven by normalized UFCF margins on currently depressed cash flow or aggressive growth \u2014 see sensitivity matrix."
+            ],
+            "anomaly_flags": [
+              "extreme_upside"
+            ]
+          },
+          "bear": {
+            "label": "bear",
+            "params": {
+              "label": "bear",
+              "revenue_growth": 0.129,
+              "fcf_margin": 0.139,
+              "wacc": 0.085,
+              "terminal_growth": 0.015,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 22663546000.0,
+                "fcf": 3150232894.0000005,
+                "pv_fcf": 2903440455.2995396
+              },
+              {
+                "year": 2,
+                "revenue": 25587143434.0,
+                "fcf": 3556612937.326,
+                "pv_fcf": 3021183662.7033916
+              },
+              {
+                "year": 3,
+                "revenue": 28887884936.986,
+                "fcf": 4015416006.2410545,
+                "pv_fcf": 3143701709.8544974
+              },
+              {
+                "year": 4,
+                "revenue": 32614422093.857193,
+                "fcf": 4533404671.04615,
+                "pv_fcf": 3271188230.807122
+              },
+              {
+                "year": 5,
+                "revenue": 36821682543.96477,
+                "fcf": 5118213873.611103,
+                "pv_fcf": 3403844712.0564427
+              }
+            ],
+            "terminal_value": 74214101167.36098,
+            "pv_terminal_value": 49355748324.81841,
+            "enterprise_value": 65099107095.539406,
+            "equity_value": 55628107095.539406,
+            "equity_value_raw": 55628107095.539406,
+            "share_price": 38.384607888218945,
+            "upside_vs_price": -0.25941331490991804,
+            "bridge": {
+              "pv_explicit_ufcf": 15743358770.720993,
+              "pv_terminal_value": 49355748324.81841,
+              "enterprise_value": 65099107095.539406,
+              "less_net_debt": 9471000000.0,
+              "equity_value_raw": 55628107095.539406,
+              "equity_value_published": 55628107095.539406,
+              "option_floor_applied": false,
+              "implied_debt_recovery": 6.8735199129489395,
+              "diluted_shares": 1449229526.0,
+              "share_price": 38.384607888218945
+            },
+            "implied_exit_multiple": 14.499999999999996,
+            "warnings": [],
+            "anomaly_flags": []
+          }
+        },
+        "notes": [
+          "Base revenue growth seeded from historical rate (19.9%).",
+          "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $2.95B, D&A $1.37B, implied UFCF $3.19B.",
+          "Reported FCF (OCF \u2212 |capex|) is $3.40B; DCF projects unlevered FCF, not levered FCF.",
+          "Rf 4.25% (10y heuristic) + beta 0.57 \u00d7 ERP 5.0% \u2192 r_e 7.08%.",
+          "r_d 3.09% pretax, tax 14.6% \u2192 after-tax 2.64%.",
+          "Weights E/V 86.9% / D/V 13.1% \u2192 WACC 6.50%.",
+          "Cash flows labeled UFCF: projected as revenue \u00d7 UFCF margin (NOPAT+D&A\u2212Capex\u2212\u0394NWC identity)."
+        ],
+        "lease_notes": [],
+        "anomaly_warnings": [
+          "**Valuation Model Anomaly Warning (bull):** implied upside 457% exceeds 300%. Often driven by normalized UFCF margins on currently depressed cash flow or aggressive growth \u2014 see sensitivity matrix."
+        ],
+        "sensitivity": [
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "margin-150bps",
+            "share_price": 84.50268328441341,
+            "upside_vs_spot": 0.6303816956282735
+          },
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "base margin",
+            "share_price": 93.98579578164998,
+            "upside_vs_spot": 0.8133474007650008
+          },
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "margin+150bps",
+            "share_price": 103.46890827888654,
+            "upside_vs_spot": 0.9963131059017278
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "margin-150bps",
+            "share_price": 100.3389167639421,
+            "upside_vs_spot": 0.9359235339367566
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "base margin",
+            "share_price": 111.47163691529623,
+            "upside_vs_spot": 1.150716513897284
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "margin+150bps",
+            "share_price": 122.60435706665038,
+            "upside_vs_spot": 1.3655094938578118
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "margin-150bps",
+            "share_price": 118.35975773776262,
+            "upside_vs_spot": 1.2836148512012855
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "base margin",
+            "share_price": 131.36964882388972,
+            "upside_vs_spot": 1.534625676710201
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "margin+150bps",
+            "share_price": 144.3795399100168,
+            "upside_vs_spot": 1.7856365022191163
+          }
+        ],
+        "wacc_build": {
+          "rf": 0.0425,
+          "erp": 0.05,
+          "beta": 0.566,
+          "cost_of_equity": 0.0708,
+          "pre_tax_cost_of_debt": 0.03085491998939086,
+          "effective_tax_rate": 0.14564254062038404,
+          "after_tax_cost_of_debt": 0.0263611310514973,
+          "equity_weight": 0.8691228667933973,
+          "debt_weight": 0.1308771332066026,
+          "wacc": 0.06498396822907605,
+          "wacc_raw": 0.06498396822907605,
+          "notes": [
+            "Rf 4.25% (10y heuristic) + beta 0.57 \u00d7 ERP 5.0% \u2192 r_e 7.08%.",
+            "r_d 3.09% pretax, tax 14.6% \u2192 after-tax 2.64%.",
+            "Weights E/V 86.9% / D/V 13.1% \u2192 WACC 6.50%."
+          ]
+        }
+      },
+      "multiples": {
+        "scenarios": {
+          "bear": {
+            "share_price": 25.055261430876737
+          },
+          "base": {
+            "share_price": 53.63710449176989
+          },
+          "bull": {
+            "share_price": 83.72325508218373
+          }
+        },
+        "ok": true
+      },
+      "price_ranges": {
+        "company_name": "Boston Scientific Corporation",
+        "spot_price": 51.83,
+        "dcf": {
+          "scenarios": {
+            "bear": {
+              "share_price": 38.384607888218945
+            },
+            "base": {
+              "share_price": 111.47163691529623
+            },
+            "bull": {
+              "share_price": 288.611866081
+            }
+          },
+          "spot_price": 51.83,
+          "ok": true,
+          "method": "ufcf_dcf"
+        },
+        "multiples": {
+          "scenarios": {
+            "bear": {
+              "share_price": 25.055261430876737
+            },
+            "base": {
+              "share_price": 53.63710449176989
+            },
+            "bull": {
+              "share_price": 83.72325508218373
+            }
+          },
+          "ok": true,
+          "method": "ev_ebitda"
+        }
+      },
+      "web": {
+        "queries": [
+          "Boston Scientific Corporation (BSX) stock analyst price target OR consensus",
+          "Boston Scientific Corporation (BSX) stock rating OR upgrade OR downgrade OR wall street",
+          "Boston Scientific Corporation (BSX) guidance OR investor day OR catalyst",
+          "Boston Scientific Corporation (BSX) outlook OR catalyst OR commodity OR demand drivers",
+          "Boston Scientific Corporation (BSX) sector drivers OR market demand OR competitive position",
+          "Boston Scientific Corporation (BSX) backlog OR contract OR refinancing OR leverage"
+        ],
+        "hit_count": 27,
+        "fetched_ok": 6,
+        "summary_mode": "rule_based"
+      },
+      "loop": {
+        "steps": [
+          {
+            "thought": "Coverage looks adequate for this pass; stopping iterative loop.",
+            "done": true,
+            "actions": [],
+            "mode": "heuristic"
+          }
+        ],
+        "max_steps": 3
+      },
+      "critique": {
+        "mode": "heuristic",
+        "issues": [],
+        "issue_count": 0
+      },
+      "charts": {
+        "ticker": "BSX",
+        "charts": [
+          {
+            "id": "revenue_fcf",
+            "title": "Revenue & FCF history",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BSX_equity_revenue_fcf.png",
+            "filename": "BSX_equity_revenue_fcf.png",
+            "url": "/charts/BSX_equity_revenue_fcf.png"
+          },
+          {
+            "id": "dcf_scenarios",
+            "title": "DCF scenario prices",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BSX_equity_dcf_scenarios.png",
+            "filename": "BSX_equity_dcf_scenarios.png",
+            "url": "/charts/BSX_equity_dcf_scenarios.png"
+          },
+          {
+            "id": "base_fcf_path",
+            "title": "Base-case FCF path",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BSX_equity_base_fcf_path.png",
+            "filename": "BSX_equity_base_fcf_path.png",
+            "url": "/charts/BSX_equity_base_fcf_path.png"
+          },
+          {
+            "id": "ev_ebitda_scenarios",
+            "title": "EV/EBITDA scenario prices",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BSX_equity_ev_ebitda_scenarios.png",
+            "filename": "BSX_equity_ev_ebitda_scenarios.png",
+            "url": "/charts/BSX_equity_ev_ebitda_scenarios.png"
+          },
+          {
+            "id": "scenario_ranges",
+            "title": "Headwind/tailwind price ranges",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BSX_equity_scenario_ranges.png",
+            "filename": "BSX_equity_scenario_ranges.png",
+            "url": "/charts/BSX_equity_scenario_ranges.png"
+          },
+          {
+            "id": "peers_normalized",
+            "title": "Normalized price vs peers",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\BSX_equity_peers_normalized.png",
+            "filename": "BSX_equity_peers_normalized.png",
+            "url": "/charts/BSX_equity_peers_normalized.png"
+          }
+        ],
+        "name_tag": "equity"
+      },
+      "quant_summary": {
+        "company_name": "Boston Scientific Corporation",
+        "price": 51.83,
+        "ratios": {
+          "roic": 0.11079132421446163,
+          "fcf_yield": 0.04531804288124389,
+          "debt_to_equity": 0.4719379333113239,
+          "operating_margin": 0.19781807312942115,
+          "fcf_per_share": 2.348834286722916,
+          "revenue_per_share": 13.851498082160935,
+          "ev_to_ebitda": 17.098720689925518,
+          "net_debt_to_ebitda": 1.8563308506468053,
+          "funded_net_debt_to_ebitda": 1.8318306546452372,
+          "interest_coverage": 10.699140401146131,
+          "effective_tax_rate": 0.14564254062038404,
+          "dividend_yield": null
+        },
+        "options_candidates": 0
+      }
+    },
+    "error": null,
+    "thoughts": [
+      {
+        "ts": "2026-08-14T23:38:28.053129+00:00",
+        "kind": "think",
+        "message": "Job started for BSX (equity)."
+      },
+      {
+        "ts": "2026-08-14T23:38:28.069088+00:00",
+        "kind": "think",
+        "message": "Executing approved plan for BSX (equity) via LLM provider `google`."
+      },
+      {
+        "ts": "2026-08-14T23:38:28.128932+00:00",
+        "kind": "act",
+        "message": "Running section `fundamentals`: (1) Snapshot, KPIs & capital structure"
+      },
+      {
+        "ts": "2026-08-14T23:38:29.283437+00:00",
+        "kind": "act",
+        "message": "Running section `multiples`: (2) EV/EBITDA priced-in scenarios"
+      },
+      {
+        "ts": "2026-08-14T23:38:29.318344+00:00",
+        "kind": "act",
+        "message": "Running section `valuation`: (3) DCF cross-check"
+      },
+      {
+        "ts": "2026-08-14T23:38:29.352256+00:00",
+        "kind": "act",
+        "message": "Running section `peers`: (4) Peer & factor comps"
+      },
+      {
+        "ts": "2026-08-14T23:38:32.527634+00:00",
+        "kind": "act",
+        "message": "Running section `earnings`: (5) Earnings & surprise history"
+      },
+      {
+        "ts": "2026-08-14T23:38:34.464282+00:00",
+        "kind": "act",
+        "message": "Running section `web_analysts`: (6a) Street / narrative web"
+      },
+      {
+        "ts": "2026-08-14T23:38:54.218857+00:00",
+        "kind": "act",
+        "message": "Running section `web_drivers`: (6b) Drivers & proxies"
+      },
+      {
+        "ts": "2026-08-14T23:39:13.423375+00:00",
+        "kind": "act",
+        "message": "Running section `sec_fetch`: (7a) SEC 10-K intake"
+      },
+      {
+        "ts": "2026-08-14T23:39:13.938036+00:00",
+        "kind": "act",
+        "message": "Running section `recent_filings`: (7b) Recent 10-Q / 8-K headlines"
+      },
+      {
+        "ts": "2026-08-14T23:39:17.135260+00:00",
+        "kind": "act",
+        "message": "Running section `business`: (7c) Business overview (Item 1)"
+      },
+      {
+        "ts": "2026-08-14T23:39:17.236984+00:00",
+        "kind": "act",
+        "message": "Running section `risks`: (7d) Risk factors (Item 1A)"
+      },
+      {
+        "ts": "2026-08-14T23:39:17.362658+00:00",
+        "kind": "act",
+        "message": "Running section `mda`: (7e) MD&A (Item 7)"
+      },
+      {
+        "ts": "2026-08-14T23:39:17.487250+00:00",
+        "kind": "act",
+        "message": "Running section `associate`: (7e2) Associate forensics \u2014 segments, ops, credit, guidance"
+      },
+      {
+        "ts": "2026-08-14T23:39:17.974929+00:00",
+        "kind": "act",
+        "message": "Running section `scenario_ranges`: (7f) Headwind / tailwind price ranges"
+      },
+      {
+        "ts": "2026-08-14T23:39:18.056706+00:00",
+        "kind": "act",
+        "message": "Running section `altman`: (7g) Altman Z \u2014 medium-term bankruptcy risk"
+      },
+      {
+        "ts": "2026-08-14T23:39:18.101589+00:00",
+        "kind": "act",
+        "message": "Running section `drivers`: (8) Quarterly driver correlations"
+      },
+      {
+        "ts": "2026-08-14T23:39:19.503246+00:00",
+        "kind": "act",
+        "message": "Running section `memo`: (9) MD equity-analyst note"
+      },
+      {
+        "ts": "2026-08-14T23:39:21.979964+00:00",
+        "kind": "think",
+        "message": "Starting iterative review for template `equity` (max 3 follow-ups)."
+      },
+      {
+        "ts": "2026-08-14T23:39:23.456729+00:00",
+        "kind": "think",
+        "message": "Coverage looks adequate for this pass; stopping iterative loop."
+      },
+      {
+        "ts": "2026-08-14T23:39:23.483658+00:00",
+        "kind": "done",
+        "message": "No further follow-ups required."
+      },
+      {
+        "ts": "2026-08-14T23:39:23.525549+00:00",
+        "kind": "act",
+        "message": "Building revenue/FCF, valuation, and peer charts."
+      },
+      {
+        "ts": "2026-08-14T23:39:31.197665+00:00",
+        "kind": "think",
+        "message": "Generated 6 chart(s)."
+      },
+      {
+        "ts": "2026-08-14T23:39:31.243544+00:00",
+        "kind": "think",
+        "message": "Reviewing draft for unsupported claims and fragile assumptions."
+      },
+      {
+        "ts": "2026-08-14T23:39:32.735816+00:00",
+        "kind": "done",
+        "message": "Self-critique (heuristic): 0 issue(s) flagged."
+      },
+      {
+        "ts": "2026-08-14T23:39:32.821140+00:00",
+        "kind": "done",
+        "message": "Research run finished."
+      }
+    ]
+  },
+  "charts": [
+    "BSX_equity_revenue_fcf.png",
+    "BSX_equity_dcf_scenarios.png",
+    "BSX_equity_base_fcf_path.png",
+    "BSX_equity_ev_ebitda_scenarios.png",
+    "BSX_equity_scenario_ranges.png",
+    "BSX_equity_peers_normalized.png"
+  ],
+  "report_file": "BSX_9585d1de_equity.md"
+}

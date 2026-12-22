@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{{ ticker }} report</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20260730b" />
+  <link rel="stylesheet" href="/static/styles.css?v=20260822" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
@@ -14,12 +14,16 @@
       <div>
         <p class="brand">{{ ticker }} report</p>
         <p class="sub">
-          {% if is_pack %}Full pack · all templates{% else %}{{ mode }}{% if template %} · {{ template }}{% endif %}{% endif %}
+          {% if is_pack %}Full pack · all templates{% else %}{{ mode }}{% if template_label %} · {{ template_label }}{% elif template %} · {{ template }}{% endif %}{% endif %}
           {% if created_at %} · {{ created_at[:16].replace('T', ' ') }} UTC{% endif %}
         </p>
         {% if goal %}<p class="fine">Goal: {{ goal }}</p>{% endif %}
       </div>
       <div class="actions">
+        <a class="btn" href="/jobs/{{ job_id }}/report.pdf?disposition=inline" target="_blank">View PDF</a>
+        <a class="btn secondary" href="/jobs/{{ job_id }}/report.pdf">Download PDF</a>
+        <button type="button" class="btn secondary" id="preview-pdf-btn">Preview PDF</button>
+        <a class="btn secondary" href="/jobs/{{ job_id }}/report.docx">Download Word</a>
         <a class="btn secondary" href="/jobs/{{ job_id }}/report.md">Download .md</a>
         <a class="btn secondary" href="/equities/{{ ticker }}">Equity menu</a>
         <a class="btn secondary" href="/?ticker={{ ticker }}&amp;from_scratch=1">Re-run from scratch</a>
@@ -51,6 +55,14 @@
         {% if p.status == 'failed' %}
         <p class="banner error">{{ p.error or 'Template failed' }}</p>
         {% endif %}
+
+        <div class="template-actions-bar">
+          <span class="sub">Template result: <strong>{{ p.label }}</strong></span>
+          <div class="actions">
+            <a class="btn compact" href="/jobs/{{ job_id }}/templates/{{ p.id }}/report.pdf?disposition=inline" target="_blank" title="Open {{ p.label }} PDF report in browser">View {{ p.label }} PDF</a>
+            <a class="btn secondary compact" href="/jobs/{{ job_id }}/templates/{{ p.id }}/report.pdf" title="Download {{ p.label }} PDF report">Download PDF</a>
+          </div>
+        </div>
 
         {% if p.tabs %}
         <div class="report-tabs" data-tabs="{{ p.id }}">
@@ -128,6 +140,23 @@
     {% else %}
     <article id="report" class="report"></article>
     {% endif %}
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdf-modal" class="pdf-modal-backdrop" hidden>
+      <div class="pdf-modal-container">
+        <div class="pdf-modal-header">
+          <h3>{{ ticker }} — Full Report PDF Preview</h3>
+          <div class="actions">
+            <a class="btn compact" href="/jobs/{{ job_id }}/report.pdf?disposition=inline" target="_blank">Open in New Tab</a>
+            <a class="btn secondary compact" href="/jobs/{{ job_id }}/report.pdf">Download</a>
+            <button type="button" class="btn secondary compact" id="close-pdf-modal-btn">✕ Close</button>
+          </div>
+        </div>
+        <div class="pdf-modal-body">
+          <iframe id="pdf-iframe" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
   </main>
   <script>
     const tabMarkdown = {
@@ -158,19 +187,16 @@
       root.querySelectorAll("table").forEach((table) => {
         table.classList.add("fin-table");
         const colCount = table.querySelectorAll("thead th, tr:first-child th, tr:first-child td").length;
-        // Wide numeric tables (DCF / EV-EBITDA / peers): force single-line cells
         const numericWide = colCount >= 5;
         table.querySelectorAll("th, td").forEach((cell, idx) => {
           const col = cell.cellIndex;
           cell.style.whiteSpace = "nowrap";
           cell.style.wordBreak = "keep-all";
           cell.style.overflowWrap = "normal";
-          // Right-align numeric-looking columns (skip first label col)
           if (col > 0 && numericWide) {
             cell.classList.add("num");
           }
         });
-        // Proxy-style 3–4 col: allow the long middle/signal column to wrap
         if (colCount > 0 && colCount <= 4) {
           table.classList.add("prose-table");
           table.querySelectorAll("tbody td:nth-child(3)").forEach((cell) => {
@@ -206,7 +232,6 @@
       if (!root) return;
       const buttons = [...root.querySelectorAll(":scope > .tab-bar > .tab-btn, :scope > .tab-bar .tab-btn")];
       const panels = [...root.querySelectorAll(":scope > .tab-panel, [data-tab-panel]")].filter((p) => root.contains(p));
-      // Prefer data-tab-panel children of this root
       const localPanels = [...root.querySelectorAll(".tab-panel")];
       const localBtns = [...root.querySelectorAll(".tab-btn")];
 
@@ -274,6 +299,29 @@
       wired.activate(hash, false);
     }
     {% endif %}
+
+    // PDF Preview Modal Handler
+    const pdfModal = document.getElementById("pdf-modal");
+    const pdfIframe = document.getElementById("pdf-iframe");
+    const previewBtn = document.getElementById("preview-pdf-btn");
+    const closeBtn = document.getElementById("close-pdf-modal-btn");
+
+    if (previewBtn && pdfModal && pdfIframe) {
+      previewBtn.addEventListener("click", () => {
+        pdfIframe.src = "/jobs/{{ job_id }}/report.pdf?disposition=inline";
+        pdfModal.hidden = false;
+      });
+      closeBtn.addEventListener("click", () => {
+        pdfModal.hidden = true;
+        pdfIframe.src = "about:blank";
+      });
+      pdfModal.addEventListener("click", (e) => {
+        if (e.target === pdfModal) {
+          pdfModal.hidden = true;
+          pdfIframe.src = "about:blank";
+        }
+      });
+    }
   </script>
 </body>
 </html>

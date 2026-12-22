@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-08-07T19:20:05.422489+00:00",
+  "job": {
+    "id": "1817531f-65f7-4054-ace4-6795db798fce",
+    "ticker": "ZZTEST",
+    "mode": "fast",
+    "goal": "",
+    "template": "auto",
+    "collaborative": false,
+    "llm_provider": "google",
+    "status": "failed",
+    "stage": "error",
+    "message": "Interrupted by app restart while queued (queued: ). Re-run the ticker to continue.",
+    "created_at": "2026-08-07T19:12:13.535825+00:00",
+    "finished_at": "2026-08-07T19:20:05.364643+00:00",
+    "plan": null,
+    "result": null,
+    "error": "Interrupted by app restart while queued (queued: ). Re-run the ticker to continue.",
+    "thoughts": [
+      {
+        "ts": "2026-08-07T19:20:05.408526+00:00",
+        "kind": "gap",
+        "message": "Interrupted by app restart while queued (queued: ). Re-run the ticker to continue."
+      }
+    ]
+  },
+  "charts": []
+}

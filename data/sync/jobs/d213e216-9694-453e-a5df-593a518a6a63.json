@@ -1,0 +1,1690 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-08-15T00:20:55.186769+00:00",
+  "job": {
+    "id": "d213e216-9694-453e-a5df-593a518a6a63",
+    "ticker": "KEEL",
+    "mode": "deep",
+    "goal": "",
+    "template": "equity",
+    "collaborative": false,
+    "llm_provider": "google",
+    "status": "completed",
+    "stage": "done",
+    "message": "Complete",
+    "created_at": "2026-08-15T00:19:55.327192+00:00",
+    "finished_at": "2026-08-15T00:20:55.166820+00:00",
+    "plan": {
+      "ticker": "KEEL",
+      "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+      "mode": "deep",
+      "template": "equity",
+      "sections": [
+        {
+          "id": "fundamentals",
+          "title": "(1) Snapshot, KPIs & capital structure",
+          "enabled": true,
+          "tools": [
+            "get_fundamentals"
+          ],
+          "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+          "queries": []
+        },
+        {
+          "id": "multiples",
+          "title": "(2) EV/EBITDA priced-in scenarios",
+          "enabled": true,
+          "tools": [
+            "run_ev_ebitda"
+          ],
+          "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+          "queries": []
+        },
+        {
+          "id": "valuation",
+          "title": "(3) DCF cross-check",
+          "enabled": true,
+          "tools": [
+            "run_dcf"
+          ],
+          "notes": "FCF DCF as second valuation lens vs multiples",
+          "queries": []
+        },
+        {
+          "id": "peers",
+          "title": "(4) Peer & factor comps",
+          "enabled": true,
+          "tools": [
+            "get_peer_comps"
+          ],
+          "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+          "queries": []
+        },
+        {
+          "id": "earnings",
+          "title": "(5) Earnings & surprise history",
+          "enabled": true,
+          "tools": [
+            "get_earnings"
+          ],
+          "notes": "EPS estimate vs actual vs 1-day move when available",
+          "queries": []
+        },
+        {
+          "id": "web_analysts",
+          "title": "(6a) Street / narrative web",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Analyst targets, thesis debates, guidance headlines",
+          "queries": [
+            "stock analyst price target OR consensus",
+            "stock rating OR upgrade OR downgrade OR wall street",
+            "guidance OR investor day OR catalyst"
+          ]
+        },
+        {
+          "id": "web_drivers",
+          "title": "(6b) Drivers & proxies",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+          "queries": [
+            "outlook OR catalyst OR commodity OR demand drivers",
+            "sector drivers OR market demand OR competitive position",
+            "backlog OR contract OR refinancing OR leverage"
+          ]
+        },
+        {
+          "id": "sec_fetch",
+          "title": "(7a) SEC 10-K intake",
+          "enabled": true,
+          "tools": [
+            "fetch_10k"
+          ],
+          "notes": "Latest 10-K for business, risks, and MD&A",
+          "queries": []
+        },
+        {
+          "id": "recent_filings",
+          "title": "(7b) Recent 10-Q / 8-K headlines",
+          "enabled": true,
+          "tools": [
+            "fetch_recent_filings"
+          ],
+          "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+          "queries": []
+        },
+        {
+          "id": "business",
+          "title": "(7c) Business overview (Item 1)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1"
+          ],
+          "notes": "Company setup & business model from 10-K Item 1",
+          "queries": []
+        },
+        {
+          "id": "risks",
+          "title": "(7d) Risk factors (Item 1A)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1a"
+          ],
+          "notes": "Falsification inputs from filing risks",
+          "queries": []
+        },
+        {
+          "id": "mda",
+          "title": "(7e) MD&A (Item 7)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_7"
+          ],
+          "notes": "Guidance cues and operating commentary",
+          "queries": []
+        },
+        {
+          "id": "associate",
+          "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+          "enabled": true,
+          "tools": [
+            "analyze_associate"
+          ],
+          "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+          "queries": []
+        },
+        {
+          "id": "scenario_ranges",
+          "title": "(7f) Headwind / tailwind price ranges",
+          "enabled": true,
+          "tools": [
+            "build_scenario_ranges"
+          ],
+          "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+          "queries": []
+        },
+        {
+          "id": "altman",
+          "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+          "enabled": true,
+          "tools": [
+            "run_altman_z"
+          ],
+          "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+          "queries": []
+        },
+        {
+          "id": "drivers",
+          "title": "(8) Quarterly driver correlations",
+          "enabled": true,
+          "tools": [
+            "analyze_drivers"
+          ],
+          "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+          "queries": []
+        },
+        {
+          "id": "memo",
+          "title": "(9) MD equity-analyst note",
+          "enabled": true,
+          "tools": [
+            "draft_memo_sections"
+          ],
+          "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+          "queries": []
+        }
+      ],
+      "constraints": {
+        "max_steps": 12,
+        "max_sources": 40,
+        "mode": "deep"
+      },
+      "planner_mode": "template",
+      "summary_markdown": "# Research plan \u2014 KEEL\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 35.0%, FCF margin 3.0%, WACC 16.0%\n- Bull: growth 42.0%, FCF margin 8.0%, WACC 14.0%\n- Bear: growth 25.0%, FCF margin 1.0%, WACC 18.0%\n\n## EV/EBITDA assumptions\n- Base: EBITDA 229276000.0, multiple 10.3x\n- Bull: EBITDA 263667399.99999997, multiple 13.9x\n- Bear: EBITDA 194884600.0, multiple 6.7x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+      "assumptions": {
+        "method": "revenue_fcf_dcf",
+        "explicit_years": 5,
+        "base": {
+          "label": "base",
+          "revenue_growth": 0.35,
+          "fcf_margin": 0.03,
+          "wacc": 0.16,
+          "terminal_growth": 0.025,
+          "explicit_years": 5
+        },
+        "bull": {
+          "label": "bull",
+          "revenue_growth": 0.42,
+          "fcf_margin": 0.08,
+          "wacc": 0.14,
+          "terminal_growth": 0.03,
+          "explicit_years": 5
+        },
+        "bear": {
+          "label": "bear",
+          "revenue_growth": 0.25,
+          "fcf_margin": 0.01,
+          "wacc": 0.18,
+          "terminal_growth": 0.015,
+          "explicit_years": 5
+        },
+        "notes": [
+          "Base revenue growth seeded from historical rate (72.0%).",
+          "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+          "UFCF margin approximated from reported FCF / revenue (OCF \u2212 |capex|); interest in OCF means this is a levered-FCF proxy.",
+          "Latest FCF margin was -151.4%; scenarios use normalized positive margins for a going-concern DCF.",
+          "Rf 4.25% (10y heuristic) + beta 4.11 \u00d7 ERP 5.0% \u2192 r_e 24.82%.",
+          "r_d 1.76% pretax, tax 0.0% \u2192 after-tax 1.76%.",
+          "Weights E/V 76.4% / D/V 23.6% \u2192 WACC 19.37%.",
+          "DCF uses clamped WACC 16.00% (raw 19.37%) for terminal-value stability."
+        ],
+        "seed_revenue": 229276000.0,
+        "seed_fcf": -347055000.0,
+        "seed_shares": 617573212.0,
+        "seed_net_debt": 110316000.0,
+        "user_edited": false
+      },
+      "multiples": {
+        "method": "ev_sales",
+        "metric_label": "Revenue (EV/Sales)",
+        "base": {
+          "label": "base",
+          "ebitda": 229276000.0,
+          "multiple": 10.32382895723931
+        },
+        "bull": {
+          "label": "bull",
+          "ebitda": 263667399.99999997,
+          "multiple": 13.93716909227307
+        },
+        "bear": {
+          "label": "bear",
+          "ebitda": 194884600.0,
+          "multiple": 6.710488822205552
+        },
+        "notes": [
+          "EBITDA missing or non-positive \u2014 switched priced-in model to EV/Sales (no placeholder EBITDA).",
+          "Base EV/Sales seeded from current EV \u00f7 revenue (10.3x)."
+        ],
+        "seed_ebitda": 229276000.0,
+        "seed_multiple": 10.32382895723931,
+        "seed_net_debt": 110316000.0,
+        "seed_shares": 617573212.0,
+        "user_edited": false
+      }
+    },
+    "result": {
+      "ticker": "KEEL",
+      "mode": "deep",
+      "generated_at": "2026-08-15T00:19:56.999778+00:00",
+      "financials_path": "C:\\DevWork\\equity_research_agent\\output\\KEEL_financials.json",
+      "report_path": "C:\\DevWork\\equity_research_agent\\output\\KEEL_analysis_report.md",
+      "report_markdown": "# KEEL \u2014 Planned Research Report\n\n> Not investment advice. Local research draft only.\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Plan executed\n\n- **(1) Snapshot, KPIs & capital structure** (`fundamentals`): get_fundamentals\n  - Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n- **(2) EV/EBITDA priced-in scenarios** (`multiples`): run_ev_ebitda\n  - Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n- **(3) DCF cross-check** (`valuation`): run_dcf\n  - FCF DCF as second valuation lens vs multiples\n- **(4) Peer & factor comps** (`peers`): get_peer_comps\n  - Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n- **(5) Earnings & surprise history** (`earnings`): get_earnings\n  - EPS estimate vs actual vs 1-day move when available\n- **(6a) Street / narrative web** (`web_analysts`): search_web\n  - Analyst targets, thesis debates, guidance headlines\n- **(6b) Drivers & proxies** (`web_drivers`): search_web\n  - Operating KPIs, contracts, refinancing, sector drivers\n- **(7a) SEC 10-K intake** (`sec_fetch`): fetch_10k\n  - Latest 10-K for business, risks, and MD&A\n- **(7b) Recent 10-Q / 8-K headlines** (`recent_filings`): fetch_recent_filings\n  - Catalyst calendar inputs \u2014 meta only, not full parse\n- **(7c) Business overview (Item 1)** (`business`): summarize_item_1\n  - Company setup & business model from 10-K Item 1\n- **(7d) Risk factors (Item 1A)** (`risks`): summarize_item_1a\n  - Falsification inputs from filing risks\n- **(7e) MD&A (Item 7)** (`mda`): summarize_item_7\n  - Guidance cues and operating commentary\n- **(7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`): analyze_associate\n  - Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n- **(7f) Headwind / tailwind price ranges** (`scenario_ranges`): build_scenario_ranges\n  - Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n- **(7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`): run_altman_z\n  - Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n- **(8) Quarterly driver correlations** (`drivers`): analyze_drivers\n  - Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n- **(9) MD equity-analyst note** (`memo`): draft_memo_sections\n  - Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Fundamentals [S1]\n- Company: Keel Infrastructure Corp.\n- Sector / industry: Technology / Information Technology Services\n- Price: 3.51\n- 52-week range: $1.18 \u2013 $7.37\n- Market cap: $2.17B\n- Enterprise value: $2.37B\n- Shares outstanding: 617.57M\n- Beta: 4.113\n- Book equity: $560.38M\n- Revenue (latest): $229.28M\n- EBITDA (latest): -$74.01M\n- Free cash flow (latest): -$347.06M\n- Operating income: -$97.24M\n- Operating margin: -42.4%\n- EV / EBITDA: -32.0x\n- ROIC: -29.3%\n- FCF yield: -16.0%\n- Debt / Equity: 1.2202150345750613\n- FCF / share: -$0.56\n- Revenue / share: $0.37\n\n### Capital structure\n- Cash: $573.46M\n- Short-term debt: $97.02M\n- Long-term debt: $572.45M\n- Total debt (reported, may include leases): $683.78M\n- Funded financial debt (bonds/bank): $669.47M\n- Lease liabilities (ASC 842 / capital leases): $14.31M\n- Net debt (total \u2212 cash): $110.32M\n- Funded net debt (funded \u2212 cash): $96.01M\n- Net debt / EBITDA (reported): -1.5x\n- Funded net debt / EBITDA: -1.3x\n- Working capital: $678.35M\n- Total assets: $1.30B\n- Total liabilities: $735.97M\n- Retained earnings: -$612.48M\n- Current ratio: 5.6x\n\n### Growth\n- Revenue CAGR: 17.2%\n- FCF CAGR: \u2014\n- Latest revenue YoY: 72.0%\n- Latest FCF YoY: 27.9%\n\n### Market expectations (yfinance, sparse)\n- Mean target: $6.45\n- Target range: $4.50 \u2013 $10.00\n- Recommendation: strong_buy\n\n_Consensus revenue/EBITDA forecasts are often unavailable via free feeds; treat targets as point-in-time only._\n\n### Historical KPIs (multi-year)\n\n| Year | Revenue | OCF | Capex | FCF | EBITDA | LT debt | Cash | Net debt | Net income |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| 2025 | $229.28M | -$226.59M | $120.46M | -$347.06M | -$74.01M | $572.45M | $573.46M | -$1.01M | -$208.51M |\n| 2024 | $133.27M | -$141.71M | $339.85M | -$481.56M | $129.16M | $1.43M | $59.54M | -$58.11M | -$7.36M |\n| 2023 | $120.40M | -$106.89M | $71.31M | -$178.19M | $47.10M | \u2014 | $84.04M | -$84.04M | -$39.93M |\n| 2022 | $142.43M | -$122.42M | $194.98M | -$317.40M | -$106.42M | $4.09M | $30.81M | -$26.72M | -$175.64M |\n| 2021 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | $910.00K | \u2014 | $910.00K | \u2014 |\n\n## Charts\n\n### Revenue & FCF history\n![Revenue & FCF history](/charts/KEEL_equity_revenue_fcf.png)\n\n### DCF scenario prices\n![DCF scenario prices](/charts/KEEL_equity_dcf_scenarios.png)\n\n### Base-case FCF path\n![Base-case FCF path](/charts/KEEL_equity_base_fcf_path.png)\n\n### EV/EBITDA scenario prices\n![EV/EBITDA scenario prices](/charts/KEEL_equity_ev_ebitda_scenarios.png)\n\n### Headwind/tailwind price ranges\n![Headwind/tailwind price ranges](/charts/KEEL_equity_scenario_ranges.png)\n\n### Normalized price vs peers\n![Normalized price vs peers](/charts/KEEL_equity_peers_normalized.png)\n\n## DCF valuation (base / bull / bear) [S3]\n\n> UFCF DCF: NOPAT + D&A \u2212 Capex \u2212 \u0394NWC (\u0394NWC = 0 if unobserved). EV \u2192 equity bridge is explicit. Impaired equity uses a $0 option floor. Not investment advice; assumptions are editable heuristics.\n\n- Spot price: $3.51\n- Base revenue: $229.28M\n- Shares: 617.57M\n- Net debt (Debt\u2212Cash): $110.32M\n\n- Lease liabilities (not in funded DCF bridge): $14.31M\n- Reported net debt (incl. leases): $110.32M\n\n\n### EV \u2192 equity bridge (base)\n\n- PV of explicit UFCF: $30.14M\n- PV of terminal value: $37.66M\n- **Enterprise value:** $67.80M\n- Less net debt (Net debt (Debt\u2212Cash)): $110.32M\n- Equity value (raw): -$42.52M\n- Equity value (published): $0 \u2014 **option floor $0.00/sh applied**\n- Diluted shares: 617.57M\n- Implied debt recovery (EV / net debt): 61.5%\n- **Share price:** $0.00\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">Yr1 g \u2192 term. g</th><th class=\"num\">UFCF margin</th><th class=\"num\">WACC</th><th class=\"num\">Term. g</th><th class=\"num\">EV</th><th class=\"num\">Equity (pub.)</th><th class=\"num\">Share price</th><th class=\"num\">Upside</th></tr></thead><tbody><tr><td>bear</td><td class=\"num\">15.0% \u2192 1.5%</td><td class=\"num\">1.0%</td><td class=\"num\">18.0%</td><td class=\"num\">1.5%</td><td class=\"num\">$18.61M</td><td class=\"num\">$0</td><td class=\"num\">$0.00</td><td class=\"num\">-100.0%</td></tr><tr><td>base</td><td class=\"num\">15.0% \u2192 2.5%</td><td class=\"num\">3.0%</td><td class=\"num\">16.0%</td><td class=\"num\">2.5%</td><td class=\"num\">$67.80M</td><td class=\"num\">$0</td><td class=\"num\">$0.00</td><td class=\"num\">-100.0%</td></tr><tr><td>bull</td><td class=\"num\">15.0% \u2192 3.0%</td><td class=\"num\">8.0%</td><td class=\"num\">14.0%</td><td class=\"num\">3.0%</td><td class=\"num\">$221.55M</td><td class=\"num\">$111.24M</td><td class=\"num\">$0.18</td><td class=\"num\">-94.9%</td></tr></tbody></table></div>\n\n**Equity option floor (base):** unlevered DCF enterprise value ($67.80M) does not cover net debt ($110.32M); implied debt recovery \u2248 61% of par. Residual equity is impaired \u2014 published share price is **$0.00** (call-option floor), not a negative print.\n\n**Valuation Model Anomaly Warning (bull):** implied downside -95% is extreme versus spot.\n\n**Equity option floor (bear):** unlevered DCF enterprise value ($18.61M) does not cover net debt ($110.32M); implied debt recovery \u2248 17% of par. Residual equity is impaired \u2014 published share price is **$0.00** (call-option floor), not a negative print.\n\n### Assumption notes\n- Base revenue growth seeded from historical rate (72.0%).\n- Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).\n- UFCF margin approximated from reported FCF / revenue (OCF \u2212 |capex|); interest in OCF means this is a levered-FCF proxy.\n- Latest FCF margin was -151.4%; scenarios use normalized positive margins for a going-concern DCF.\n- Rf 4.25% (10y heuristic) + beta 4.11 \u00d7 ERP 5.0% \u2192 r_e 24.82%.\n- r_d 1.76% pretax, tax 0.0% \u2192 after-tax 1.76%.\n- Weights E/V 76.4% / D/V 23.6% \u2192 WACC 19.37%.\n- DCF uses clamped WACC 16.00% (raw 19.37%) for terminal-value stability.\n- Cash flows labeled UFCF: projected as revenue \u00d7 UFCF margin (NOPAT+D&A\u2212Capex\u2212\u0394NWC identity).\n\n\n### Normalized DCF sensitivity matrix\n\n> Growth \u00b120% crossed with UFCF / operating margin \u00b1150 bps around the base path.\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Growth case</th><th>Margin case</th><th class=\"num\">Share price</th><th class=\"num\">Upside vs spot</th></tr></thead><tbody>\n<tr><td>growth-20%</td><td>margin-150bps</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>growth-20%</td><td>base margin</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>growth-20%</td><td>margin+150bps</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>base growth</td><td>margin-150bps</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>base growth</td><td>base margin</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>base growth</td><td>margin+150bps</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>growth+20%</td><td>margin-150bps</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>growth+20%</td><td>base margin</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n<tr><td>growth+20%</td><td>margin+150bps</td><td class=\"num\">$0.00</td><td class=\"num\">-100%</td></tr>\n</tbody></table></div>\n\n### Base-case projected FCF\n\n- Year 1: revenue $263.67M, FCF $7.91M (PV $6.82M), growth 15.0%\n- Year 2: revenue $294.98M, FCF $8.85M (PV $6.58M), growth 11.9%\n- Year 3: revenue $320.79M, FCF $9.62M (PV $6.17M), growth 8.8%\n- Year 4: revenue $338.83M, FCF $10.16M (PV $5.61M), growth 5.6%\n- Year 5: revenue $347.30M, FCF $10.42M (PV $4.96M), growth 2.5%\n- Terminal value $79.11M (PV $37.66M)\n\n## Valuation \u2014 EV/Sales scenarios\n\n> Priced-in model: implied price = (Revenue \u00d7 EV/Sales \u2212 net debt) \u00f7 shares. Not a forecast.\n\n- Spot: $3.51\n- Net debt used: $110.32M\n- Operating metric: Revenue (EV/Sales)\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">Revenue (EV/Sales)</th><th class=\"num\">EV/Sales</th><th class=\"num\">Implied EV</th><th class=\"num\">Equity value</th><th class=\"num\">Implied price</th></tr></thead><tbody>\n<tr><td>bear</td><td class=\"num\">$194.88M</td><td class=\"num\">6.7x</td><td class=\"num\">$1.31B</td><td class=\"num\">$1.20B</td><td class=\"num\">$1.94</td></tr>\n<tr><td>base</td><td class=\"num\">$229.28M</td><td class=\"num\">10.3x</td><td class=\"num\">$2.37B</td><td class=\"num\">$2.26B</td><td class=\"num\">$3.65</td></tr>\n<tr><td>bull</td><td class=\"num\">$263.67M</td><td class=\"num\">13.9x</td><td class=\"num\">$3.67B</td><td class=\"num\">$3.56B</td><td class=\"num\">$5.77</td></tr>\n</tbody></table></div>\n\n### Assumption notes\n- EBITDA missing or non-positive \u2014 switched priced-in model to EV/Sales (no placeholder EBITDA).\n- Base EV/Sales seeded from current EV \u00f7 revenue (10.3x).\n\n## Scenario price ranges (headwinds & tailwinds) [S40]\n\n> Medium-term (18\u201336 months (medium / medium-long term)) driver \u2192 EV/EBITDA bridge. Distinct from the FCF DCF path. Not investment advice.\n\n- Spot: $3.51\n- Sparse Street mean target: $6.45\n- Anchor multiple: 10.3x (driver_ev_ebitda_bridge)\n- Anchor EBITDA: $229.28M\n- Probability-weighted midpoint: **$11.02** (heuristic weights, not a rating)\n- Driver extraction: `rules`\n\n### Headwinds (bear-case fuel)\n\n- **Negative free cash flow** \u2014 Latest FCF -$347.06M \u2014 cash burn raises financing risk _(source: fundamentals)_\n- **Balance-sheet / refinancing pressure** \u2014 sector=Technology industry=Information Technology Services revenue=229276000.0 ebitda=-74012000.0 fcf=-347055000.0 net_debt=110316000.0 nd_ebitda=-1.490515051613252 target=6.45 rec _(source: fundamentals)_\n\n### Tailwinds (bull-case fuel)\n\n- **Manageable leverage** \u2014 Net debt / EBITDA \u2248 -1.5x \u2014 room for reinvestment or returns _(source: fundamentals)_\n- **Revenue growth momentum** \u2014 Latest revenue YoY \u2248 72.0% _(source: fundamentals)_\n- **Street target implies upside** \u2014 Mean target $6.45 vs spot $3.51 _(source: fundamentals)_\n- **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - Company Overview Bitfarms is a North American digital and energy infrastructure company that develops, owns and plans to operate data centers and energ _(source: item_1a)_\n- **Contract / backlog wins** \u2014 ### Item 7 \u2014 MD&A - \u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS I. - Introduction The following Management\u2019s Discussion and Analysis of Financial Co _(source: item_7)_\n- **Growth / execution upside** \u2014 Keel Infrastructure (KEEL) Stock Forecast and Price Target ... KEEL's current price target is $6.25. Learn why top analysts are making this stock forecast for Keel Infrastructure a _(source: web)_\n- **Multiple re-rating / Street upgrades** \u2014 KEEL Stock Quote Price and Forecast | CNN 2 days ago - with shares up 5.67% by TipRanks Jul 31, 2026 10:16am ET Crypto Currents: Coinbase, Strategy report weak Q2 earnings by TipRa _(source: web)_\n- **Capital returns / FCF inflection** \u2014 Leverage Wiki - FandomLEVERAGE- RUTH KADIRI VAN VICKER SAMARA ADAEZE - YouTubeAI infrastructure debt and leverage draw market scrutiny - CNBCKEEL Stock Price Quote | MorningstarLis _(source: web)_\n\n### Price ranges by case\n\n| Case | Prob. | Metric vs TTM | Multiple | Price low | Mid | High | Upside vs spot |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| bear | 0.17 | 0.78x | 7.2x | $1.70 | $1.91 | $2.12 | -45% |\n| base | 0.38 | 1.08x | 10.3x | $3.67 | $3.96 | $4.25 | +13% |\n| bull | 0.45 | 1.25x | 44.4x | $18.36 | $20.42 | $22.48 | +482% |\n\n#### Bear \u2014 headwinds dominate\n\nHeadwinds bite: weaker operating trajectory and multiple compression. Equity duration shrinks if cash generation fails to offset leverage / competitive pressure.\n\n- **Range:** $1.70 \u2013 $2.12 (mid $1.91) \u00b7 EBITDA $178.84M \u00b7 multiple 7.2x\n- Driver: **Negative free cash flow** \u2014 Latest FCF -$347.06M \u2014 cash burn raises financing risk\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Technology industry=Information Technology Services revenue=229276000.0 ebitda=-74012000.0 fcf=-347055000.0 net_debt=110316000.0 nd_ebitda=-1.49051505161\n\n#### Base \u2014 mixed execution\n\nBalanced path: some tailwinds offset headwinds. Operating scale roughly holds with modest repair/normalization; valuation stays near the current EV/EBITDA anchor.\n\n- **Range:** $3.67 \u2013 $4.25 (mid $3.96) \u00b7 EBITDA $247.62M \u00b7 multiple 10.3x\n- Driver: **Manageable leverage** \u2014 Net debt / EBITDA \u2248 -1.5x \u2014 room for reinvestment or returns\n- Driver: **Revenue growth momentum** \u2014 Latest revenue YoY \u2248 72.0%\n- Driver: **Negative free cash flow** \u2014 Latest FCF -$347.06M \u2014 cash burn raises financing risk\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Technology industry=Information Technology Services revenue=229276000.0 ebitda=-74012000.0 fcf=-347055000.0 net_debt=110316000.0 nd_ebitda=-1.49051505161\n\n#### Bull \u2014 tailwinds dominate\n\nTailwinds compound: operating improvement plus a re-rating toward peer or recovery multiples as balance-sheet and growth narratives improve.\n\n- **Range:** $18.36 \u2013 $22.48 (mid $20.42) \u00b7 EBITDA $286.60M \u00b7 multiple 44.4x\n- Driver: **Manageable leverage** \u2014 Net debt / EBITDA \u2248 -1.5x \u2014 room for reinvestment or returns\n- Driver: **Revenue growth momentum** \u2014 Latest revenue YoY \u2248 72.0%\n- Driver: **Street target implies upside** \u2014 Mean target $6.45 vs spot $3.51\n- Driver: **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - Company Overview Bitfarms is a North American digital and energy infrastructure company that develops, owns and plans to operate da\n- Driver: **Contract / backlog wins** \u2014 ### Item 7 \u2014 MD&A - \u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS I. - Introduction The following Management\u2019s Discussion and Anal\n\n### Method notes\n\n- Item 1A risks weighted toward headwinds.\n- Current ev_ebitda multiple missing; anchored at 10.3x.\n- Peer EV/EBITDA band 10.9x\u201346.7x (median 18.8x) informs multiple ranges.\n- Mapping follows Gemini/Perplexity-style scenario memos: qualitative drivers \u2192 operating metric & multiple paths \u2192 share-price ranges over a medium-term horizon.\n\n## Altman Z-score (medium-term bankruptcy risk) [S41]\n\n**Ticker:** KEEL\n**Primary model:** `z_double_prime`\n**Z-score:** **1.67** \u2014 Grey zone (Z'')\n\n### Medium-term read (18\u201336 months)\n\nMedium-term credit risk is ambiguous under the non-manufacturer model \u2014 watch WC, RE, and EBIT trends.\n\n### Model scores\n\n| Model | Score | Zone guide |\n| --- | ---: | --- |\n| Classic public Z | 1.41 | >2.99 safe \u00b7 1.81\u20132.99 grey \u00b7 <1.81 distress |\n| Non-manufacturer Z'' | 1.67 | >2.60 safe \u00b7 1.10\u20132.60 grey \u00b7 <1.10 distress |\n\n### Inputs (latest statements / market)\n\n| Item | Value |\n| --- | ---: |\n| Total assets | $1.30B |\n| Total liabilities | $736.0M |\n| Working capital | $678.4M |\n| Current assets | $826.5M |\n| Current liabilities | $148.1M |\n| Retained earnings | $-612.5M |\n| EBIT / operating income | $-196.6M |\n| Sales / revenue | $229.3M |\n| Market value of equity | $2.17B |\n| Book equity | $560.4M |\n\n### Ratio components\n\n| Component | Definition | Value |\n| --- | --- | ---: |\n| X1 | Working capital / Total assets | 0.523 |\n| X2 | Retained earnings / Total assets | -0.472 |\n| X3 | EBIT / Total assets | -0.152 |\n| X4 | Market equity / Total liabilities | 2.945 |\n| X4b | Book equity / Total liabilities (Z'') | 0.761 |\n| X5 | Sales / Total assets | 0.177 |\n\n### Formulas\n\n- Classic Z = `1.2\u00b7X1 + 1.4\u00b7X2 + 3.3\u00b7X3 + 0.6\u00b7X4 + 1.0\u00b7X5`\n- Z'' = `6.56\u00b7X1 + 3.26\u00b7X2 + 6.72\u00b7X3 + 1.05\u00b7X4b`\n\n- _Altman Z is a statistical screen from historical samples \u2014 not a forecast or credit rating._\n- _Use alongside liquidity, covenants, and refinancing calendar over an 18\u201336 month horizon._\n- _Sector/industry (Technology / Information Technology Services) leans non-manufacturing; primary screen uses Z'' when available._\n\n_Not investment advice. Altman thresholds are historical; banks/REITs/financials are poorly suited to these models._\n\n## Peer & factor comps\n\n- Sector / industry: Technology / Information Technology Services\n- Peers: MSFT, ORCL, ADBE, CRM, NOW\n\n| Ticker | Company | EV/EBITDA | P/E | FCF yield | ND/EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| KEEL | Keel Infrastructure Corp. | -40.6x | -14.8x | -8.3% | -5.5x | -75.6% |\n| MSFT | Microsoft Corporation | 19.3x | 21.0x | 0.4% | 0.3x | 34.0% |\n| ORCL | Oracle Corporation | 18.8x | 13.8x | -5.7% | 4.4x | 53.4% |\n| ADBE | Adobe Inc. | 10.9x | 9.6x | 8.8% | 0.1x | 63.0% |\n| CRM | Salesforce, Inc. | 14.8x | 12.6x | \u2014 | 2.4x | 16.9% |\n| NOW | ServiceNow, Inc. | 46.7x | 24.8x | 4.0% | 1.3x | 14.2% |\n| **Peer median** | | 18.8x | 13.8x | 2.2% | 1.3x | 34.0% |\n\n- Peer set (heuristic sector/industry): MSFT, ORCL, ADBE, CRM, NOW\n- Beta vs MSFT (daily, ~5y overlap): 1.25\n\n_Price returns are price-only (dividends ignored). Peer set is heuristic, not a formal comps universe._\n\n## Earnings, guidance & revision catalysts\n\n- Next earnings (calendar): 2026-11-09\n\n| Date | EPS est | EPS actual | Surprise | 1-day move |\n|---|---:|---:|---:|---:|\n| 2026-11-09 | -0.11 | \u2014 | \u2014 | \u2014 |\n| 2026-08-10 | -0.07 | -0.19 | -0.12 | -3.2% |\n| 2026-05-11 | -0.04 | -0.09 | -0.05 | -5.3% |\n| 2026-03-31 | -0.02 | -0.11 | -0.09 | 1.5% |\n| 2025-11-13 | -0.02 | -0.15 | -0.13 | -0.8% |\n| 2025-08-12 | -0.02 | -0.05 | -0.03 | 0.0% |\n| 2025-05-14 | -0.03 | -0.07 | -0.04 | -1.8% |\n| 2025-03-27 | -0.04 | 0.03 | 0.07 | -11.5% |\n| 2024-11-13 | -0.10 | -0.08 | 0.02 | -6.8% |\n| 2024-08-08 | -0.11 | -0.07 | 0.04 | -1.3% |\n| 2024-05-15 | -0.04 | -0.04 | 0.00 | -4.9% |\n| 2024-03-07 | -0.02 | -0.04 | -0.02 | 6.4% |\n\n_EPS surprise vs 1-day move Pearson r=-0.441 (n=11, p\u22480.141); treat as suggestive only._\n\n_Guidance vs Street and adjusted EBITDA are often missing from free feeds; use web/SEC sections for narrative guidance._\n\n## Recent SEC filings (10-Q / 8-K)\n\n| Date | Form | Description |\n|---|---|---|\n| 2026-08-10 | 10-Q | [10-Q](https://www.sec.gov/Archives/edgar/data/1812477/000181247726000023/keel-20260630.htm) |\n| 2026-08-10 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1812477/000181247726000021/keel-20260810.htm) |\n| 2026-07-06 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026075205/ea0297077-8k_keelinfra.htm) |\n| 2026-06-16 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026069269/ea0294938-8k_keelinfra.htm) |\n| 2026-06-10 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026067042/ea0294115-8k_keelinfra.htm) |\n| 2026-06-05 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026065506/ea0293748-8k_keelinfra.htm) |\n| 2026-06-04 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026065369/ea0293674-8k_keelinfra.htm) |\n| 2026-05-11 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026054167/ea0289914-8k_keelinfra.htm) |\n| 2026-05-11 | 10-Q | [QUARTERLY REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026054166/ea0288134-10q_keel.htm) |\n| 2026-04-03 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026039924/ea0284972-8k_keelinfra.htm) |\n| 2026-04-01 | 8-K | [CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026038080/ea0284500-8k_keelinfra.htm) |\n| 2026-03-31 | 10-K | [ANNUAL REPORT](https://www.sec.gov/Archives/edgar/data/1812477/000121390026037514/ea0282809-10k_bitfarms.htm) |\n\n_Headlines/meta only \u2014 documents not fully parsed in this pass._\n\n## Key driver analysis (quarterly)\n\nPearson / Spearman correlations of quarterly stock returns with fundamentals.\n\n| Driver | Pearson r | p | n | Spearman \u03c1 | p |\n|---|---:|---:|---:|---:|---:|\n| Revenue growth (YoY) | \u2014 | \u2014 | 1 | \u2014 | \u2014 |\n| Free cash flow | 0.446 | 0.388 | 5 | 0.000 | 1.000 |\n| FCF margin | 0.478 | 0.346 | 5 | 0.700 | 0.090 |\n| Operating cash flow | -0.187 | 0.742 | 5 | -0.400 | 0.450 |\n| Long-term debt level | -0.348 | 0.520 | 5 | 0.000 | 1.000 |\n| EBITDA | 0.329 | 0.546 | 5 | 0.100 | 0.862 |\n| Capex (abs) | -0.760 | 0.043 | 5 | -0.900 | 0.000 |\n\n### Regime check (FCF)\n\n- later: r=0.446 (n=5, p\u22480.388)\n\n- Correlations describe association, not causation.\n- Small samples (especially regime splits) are directional only.\n- Regime split at 2023-12-31 (sample midpoint); directional only.\n\n## 1. Executive Summary & Investment Recommendation\n\n**Recommendation**: UNDERWEIGHT\n**12-Month Price Target**: $1.10 (Weighted: 40% Faded UFCF DCF, 30% SOTP/EV-EBITDA, 30% Peer Multiples)\n**Target Price Spread**: Base -100.0%, Bull -94.9%, Bear -100.0% vs. Spot ($3.51)\n\n- **Pillar 1 \u2014 cash generation:** revenue $229.28M, FCF -$347.06M, FCF yield -16.0%, ROIC -29.3%.\n- **Pillar 2 \u2014 leverage mix:** funded ND $96.01M (-1.30x EBITDA) vs reported ND $110.32M (-1.49x) with leases $14.31M.\n- **Pillar 3 \u2014 operating trajectory:** Rev YoY 72.0%, op. margin -42.4%.\n\n## 2. Variant Perception & Street Consensus Debate\n\n- **Street Consensus View:** rec=strong_buy, mean target=$6.45. Sparse targets are not a full Street model.\n- **Variant Thesis:** (1) funded-vs-lease split can re-rate equity if the market capitalizes ASC 842 as funded debt; (2) UFCF DCF vs levered FCF; (3) peer-median EV/EBITDA vs the name's print.\n- **The Inflection Trigger:** funded ND/EBITDA path and whether FCF covers capex plus funded-debt service.\n\n## 3. Segment Operating Teardown & Revenue Forensics\n\n| Segment Name | Core Divisions / Key Products | Est. Revenue Share (%) | Operating Margin (%) | Primary Growth Drivers |\n| :--- | :--- | :--- | :--- | :--- |\n| Company-level | See SEC extract | 100.0% | -42.4% | Not disclosed |\n| **Total Consolidated** | \u2014 | **100.0%** | **-42.4%** | \u2014 |\n\n## Segment breakdown & revenue mix\n\n- During the fiscal year ended December 31, 2025, one Mining Pool operator accounted for 88% of our total revenue.\n- Market Opportunity and Competitive Advantages  Market Opportunity  Growing enterprise and retail demand for HPC and AI workloads is driving unprecedented buildout of next-generation data centers, with McKinsey estimating that AI data centers may require approximately $5.2 trillion in global capital expenditures by 2030.\n- We believe that this is an effective reallocation of our Infrastructure Assets, anchored by an opportunity to shift from a commodity-exposed, cyclical revenue stream to a business that we expect to be underpinned by multi-year lease agreements with higher revenue per unit of power, improved revenue visibility, and stronger risk-adjusted returns compared to Bitcoin Mining.\n- During 2025, we executed on the decision to strategically pivot through a series of acquisitions, capital raises, development commitments, and divestitures that are expected to reposition the Company as a 100% North American digital and energy infrastructure company.\n\n## Recent operational dynamics\n\n- By entering such commercial discussions regarding lease negotiations with reduced development risk, shorter time to revenue, and higher actionability, we believe these factors, combined with our positioning in supply-constrained markets, are expected to enhance our ability to negotiate favorable rates and terms under multi-year agreements with creditworthy counterparties.\n- As of the date of this Annual Report, we have not yet entered into any HPC data center lease agreements.\n- During FY 2025 the cost per kWh was $0.049 compared to $0.047 in FY 2024.\n- The 4% increase is mainly due to higher cost of energy for the Panther Creek and Scrubgrass data centers.\n\n## Balance sheet forensics & refinancing\n\n- During FY 2024 the cost per kWh was $0.047 compared to $0.049 in FY 2023.\n- The 5% decrease is mainly due to lower cost in North American Bitcoin data centers.\n- The increase of $96.0 million, or 72% is mainly due to a $78.0 million increase in Bitcoin Mining revenue resulting from the increase in average Bitcoin price and the increase in Bitfarms\u2019 average hashrate.\n- During FY 2025, we mined 2,008 Bitcoins with an average Bitcoin price of $100,942, compared to 1,992 Bitcoins with an average Bitcoin price of $63,715 in FY 2024.\n\n## Guidance evolution & sentiment\n\n- Not disclosed in extracts at a period-by-period level; use earnings calendar and MD&A.\n\n- **Margin mechanics / channel mix:** Not disclosed in structured feed unless MD&A extract below states it. Company-level ROIC -29.3%.\n\n## 4. Balance Sheet, Credit Durability & Capital Allocation\n\n| Capital Structure Element | Amount ($M / $B) | % of Total EV | Notes & Interest Profile |\n| :--- | :--- | :--- | :--- |\n| Cash & Cash Equivalents | $573.46M | 24.2% | Unrestricted liquidity |\n| Funded Financial Debt | $669.47M | 28.3% | Senior notes & credit facilities |\n| ASC 842 Lease Liabilities | $14.31M | 0.6% | Capitalized operating leases |\n| **Total Debt Stack** | **$683.78M** | **28.9%** | \u2014 |\n| **Funded Net Debt / Reported Net Debt** | **$96.01M / $110.32M** | \u2014 | **-1.3x / -1.5x EBITDA** |\n\n- Cash & Equivalents: $573.46M\n- Funded Financial Debt (senior notes / credit facilities): $669.47M\n- ASC 842 Lease Liabilities: $14.31M\n- Net Debt / EBITDA (Reported vs Funded): -1.49x vs -1.30x\n- Interest coverage (EBIT / interest): -16.7x\n- Debt maturity wall (1\u20135 years): Not disclosed in structured feed.\n- Dividend yield: \u2014; buybacks: Not disclosed.\n- Altman Z: 1.6726090371986206 (grey; z_double_prime). Medium-term credit risk is ambiguous under the non-manufacturer model \u2014 watch WC, RE, and EBIT trends.\n\n## 5. Integrated Valuation & Scenario Blueprint\n\n- **Cost of capital:** Rf 4.2%, beta 4.11x, ERP 5.0% \u2192 r_e 24.8%; r_d 1.8%, tax 0.0% \u2192 after-tax 1.8%; E/V 76.4% vs D/V 23.6% \u2192 WACC 16.0%\n- **EV \u2192 equity (base):** PV UFCF $30.14M + PV TV $37.66M = EV $67.80M; less reported ND $110.32M \u2192 raw equity -$42.52M \u2192 published $0 (option floor $0.00/sh) / $0.00.\n\n| Metric | Bear Case | Base Case | Bull Case |\n| :--- | :--- | :--- | :--- |\n| Year 1\u20135 Revenue Growth Path | Fade: 15.0% \u2192 1.5% | Fade: 15.0% \u2192 2.5% | Fade: 15.0% \u2192 3.0% |\n| Normalized UFCF Margin | 1.0% | 3.0% | 8.0% |\n| WACC / Terminal Growth (g) | 18.0% / 1.5% | 16.0% / 2.5% | 14.0% / 3.0% |\n| Enterprise Value / Net Debt | $18.61M / $110.32M | $67.80M / $110.32M | $221.55M / $110.32M |\n| **Target Share Price** | **$0.00** | **$0.00** | **$0.18** |\n| **Implied Return vs. Spot** | **-100.0%** | **-100.0%** | **-94.9%** |\n\n\n**Institutional Peer Comps Matrix**\n\n| Ticker | Company Name | EV / NTM EBITDA | P / NTM EPS | FCF Yield | ND / EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| KEEL | Keel Infrastructure Corp. | -40.6x | -14.8x | -8.3% | -5.5x | N/M (Capital Base Distortion) |\n| MSFT | Microsoft Corporation | 19.3x | 21.0x | 0.4% | 0.3x | 34.0% |\n| ORCL | Oracle Corporation | 18.8x | 13.8x | -5.7% | 4.4x | 53.4% |\n| ADBE | Adobe Inc. | 10.9x | 9.6x | 8.8% | 0.1x | 63.0% |\n| CRM | Salesforce, Inc. | 14.8x | 12.6x | N/A | 2.4x | 16.9% |\n| NOW | ServiceNow, Inc. | 46.7x | 24.8x | 4.0% | 1.3x | 14.2% |\n| Peer Median | \u2014 | 18.8x | 13.8x | 2.2% | 1.3x | 34.0% |\n\n| Top-Line Growth \\ UFCF Margin | Margin -150 bps | Base Margin | Margin +150 bps |\n| :--- | :--- | :--- | :--- |\n| **Lower Growth Path** | $0.00 (-100.0%) | $0.00 (-100.0%) | $0.00 (-100.0%) |\n| **Base Growth Path** | $0.00 (-100.0%) | **$0.00 (-100.0%)** | $0.00 (-100.0%) |\n| **Higher Growth Path** | $0.00 (-100.0%) | $0.00 (-100.0%) | $0.00 (-100.0%) |\n\n## 6. Catalyst Roadmap & Thesis Falsification Criteria\n\n| Date / Window | Event / Filing | Expected Focus & Key Metric to Monitor |\n| :--- | :--- | :--- |\n| 2026-11-09 | Earnings | Next print from calendar |\n| 2026-08-10 | 10-Q | 10-Q |\n| 2026-08-10 | 8-K | 8-K |\n| 2026-07-06 | 8-K | CURRENT REPORT |\n| 2026-06-16 | 8-K | CURRENT REPORT |\n| 2026-06-10 | 8-K | CURRENT REPORT |\n\n- Peer tape: MSFT, ORCL, ADBE, CRM, NOW.\n\n**Thesis Falsifiers (Kill Switches)**\n\n- *Kill Switch 1 (Core Growth Deceleration)*: Segment organic growth turning negative for two consecutive prints without a disclosed one-time mix shift.\n- *Kill Switch 2 (Margin Breakdown)*: Company-level operating margin break vs last reported print (-42.4%) without a disclosed price/mix offset.\n- *Kill Switch 3 (Integration / Regulatory Friction)*: Material clinical, regulatory, or integration setback disclosed in 8-K that is not in this extract.\n- *Credit overlay*: Funded ND/EBITDA sustained above -1.30x without EBITDA growth (or >4.0x if funded print was lower).\n\n_Source limits: yfinance + SEC extracts + public web. Heuristic peers. Local draft \u2014 not investment advice._\n\n## Early proxy tracker\n\n| Proxy | Why it matters | Current signal | Source |\n| --- | --- | --- | --- |\n| Guidance / outlook | Forward cash/earnings path | Keel Infrastructure (KEEL) Stock Forecast and Price Target ... KEEL's current price target is $6.25. Learn why top analysts are making this stock forecast for Keel Infrastructure a | Keel Infrastructure (KEEL) Stock Forecast and Price Target ... |\n| Leverage / leases / refinancing | Balance-sheet repair | KEEL Q2 Earnings Call Highlights 2027 Power and Leasing Push KEEL is pressing 2027 power availability to deepen lease talks at Moses Lake, Sharon and Panther... | KEEL Q2 Earnings Call Highlights 2027 Power and Leasing Push |\n\n_Proxies are heuristic extractions from public web/SEC context; verify against primary filings._\n\n## Catalyst calendar\n\n| Window | Catalyst | Notes |\n|---|---|---|\n| 2026-11-09 | Earnings | Next report date from yfinance calendar |\n| 2026-08-10 | 10-Q | 10-Q |\n| 2026-08-10 | 8-K | 8-K |\n| 2026-07-06 | 8-K | CURRENT REPORT |\n| 2026-06-16 | 8-K | CURRENT REPORT |\n| 2026-06-10 | 8-K | CURRENT REPORT |\n| 2026-06-05 | 8-K | CURRENT REPORT |\n| 2026-06-04 | 8-K | CURRENT REPORT |\n| 2026-05-11 | 8-K | CURRENT REPORT |\n| 2026-05-11 | 10-Q | QUARTERLY REPORT |\n| 2026-04-03 | 8-K | CURRENT REPORT |\n| 2026-04-01 | 8-K | CURRENT REPORT |\n| 2026-03-31 | 10-K | ANNUAL REPORT |\n| Jul 31, 2026 | Web event | KEEL Stock Quote Price and Forecast | CNN |\n| Jul 27, 2026 | Web event | Keel Infrastructure Q2 2026 Earnings Call Set for Aug. 10 - Stock Titan |\n| Apr 9, 2026 | Web event | Leverage Wiki - FandomLEVERAGE- RUTH KADIRI VAN VICKER SAMARA ADAEZE - YouTubeAI infrastructure debt and leverage draw market scrutiny - CNB |\n\n## Web research \u2014 web_analysts\n\n- Queries: Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus, Keel Infrastructure Corp. (KEEL) stock rating OR upgrade OR downgrade OR wall street, Keel Infrastructure Corp. (KEEL) guidance OR investor day OR catalyst\n- Unique hits: 16\n- Pages fetched: 3/3\n\n### Web synthesis \u2014 web_analysts\n- | www.marketbeat.com | https://www.marketbeat.com/stocks/NASDAQ/KEEL/forecast/ KEEL's current price target is $6.25.\n- Learn why top analysts are making this stock forecast for Keel Infrastructure at MarketBeat.\n- (KEEL) stock, with detailed revenue and earnings estimates.\n\n### Sources found\n- [Keel Infrastructure (KEEL) Stock Forecast and Price Target ...](https://www.marketbeat.com/stocks/NASDAQ/KEEL/forecast/)\n  - KEEL's current price target is $6.25. Learn why top analysts are making this stock forecast for Keel Infrastructure at MarketBeat.\n- [Keel Infrastructure (KEEL) Stock Forecast & Analyst Price Targets](https://stockanalysis.com/stocks/keel/forecast/)\n  - Stock forecasts and analyst price target predictions for Keel Infrastructure Corp. (KEEL) stock, with detailed revenue and earnings estimates.\n- [What is the current Price Target and Forecast for Keel ...](https://www.zacks.com/stock/research/KEEL/price-target-stock-forecast)\n  - 4 hours ago \u00b7 Price Target Based on short-term price targets offered by 12 analysts, the average price target for Keel Infrastructure Corp comes to $6.33. Th\u2026\n- [Keel Infrastructure Corp. (KEEL) Stock Forecast, Price ...](https://www.tipranks.com/stocks/tse:keel/forecast)\n  - Keel Infrastructure Corp. has a consensus rating of Strong Buy which is based on 7 buy ratings, 1 hold ratings and 0 sell ratings. What is Keel Infrastructur\u2026\n- [News Flash: 6 Analysts Think Keel Infrastructure Corp. (NASDAQ:KEEL) Earnings...](https://finance.yahoo.com/news/news-flash-6-analysts-think-125153945.html)\n  - Market forces rained on the parade of Keel Infrastructure Corp. (NASDAQ:KEEL) shareholders today,...\n- [Keel Infrastructure Soars 455% in a Year: Buy, Hold or Fold the Stock?](https://finance.yahoo.com/markets/stocks/articles/keel-infrastructure-soars-455-buy-134100467.html)\n  - Keel Infrastructure Corp.\u2019s KEEL share price movement over the past year has been truly remarkable. ...\n- [KEEL Q2 Earnings Call Highlights 2027 Power and Leasing Push](https://finance.yahoo.com/markets/stocks/articles/keel-q2-earnings-call-highlights-140000957.html)\n  - KEEL is pressing 2027 power availability to deepen lease talks at Moses Lake, Sharon and Panther...\n- [Clear Street Keeps Their Buy Rating on Keel Infrastructure (KEEL)](https://www.theglobeandmail.com/investing/markets/stocks/KEEL/pressreleases/3800768/clear-street-keeps-their-buy-rating-on-keel-infrastructure-keel/)\n  - Detailed price information for Keel Infrastructure Corp (KEEL-Q) from The Globe and Mail including charting and trades.\n- [KEEL Stock Heads For Worst Month In 2026: Retail Turns Bearish On 'Dead' Company](https://stocktwits.com/news-articles/markets/equity/keel-stock-heads-for-worst-month-in-2026-retail-turns-bearish-on-dead-company/cZZYSsfR7U6)\n  - 1 week ago - On Stocktwits, retail sentiment ... 24 hours. Wall Street analysts are, however, optimistic about KEEL stock, which has a 12-month average price\u2026\n- [KEEL Stock Quote Price and Forecast | CNN](https://www.cnn.com/markets/stocks/KEEL)\n  - 2 days ago - with shares up 5.67% by TipRanks Jul 31, 2026 10:16am ET Crypto Currents: Coinbase, Strategy report weak Q2 earnings by TipRanks Jul 30, 2026 12\u2026\n- [Keel Infrastructure (Nasdaq:KEEL) - Stock Analysis - Simply Wall St](https://simplywall.st/stocks/us/software/nasdaq-keel/keel-infrastructure)\n  - 4 days ago - Volatility Over Time: KEEL's weekly volatility (15%) has been stable over the past year, but is still higher than 75% of US stocks.\n- [KEEL Stock Slides As Traders Eye Support Levels - StocksToTrade](https://stockstotrade.com/news/keel-infrastructure-corp-keel-news-2026_07_16/)\n  - 1 month ago - Keel Infrastructure Corp. faces heightened pressure as regulatory probes into project delays weigh on sentiment, with stocks trading down by -9\u2026\n\n### Search warnings\n- news:Keel Infrastructure Corp. (KEEL) stock rating OR upgrade OR downgrade OR wall street: No results found.\n- news:Keel Infrastructure Corp. (KEEL) guidance OR investor day OR catalyst: No results found.\n\n## Web research \u2014 web_drivers\n\n- Queries: Keel Infrastructure Corp. (KEEL) outlook OR catalyst OR commodity OR demand drivers, Keel Infrastructure Corp. (KEEL) sector drivers OR market demand OR competitive position, Keel Infrastructure Corp. (KEEL) backlog OR contract OR refinancing OR leverage\n- Unique hits: 9\n- Pages fetched: 2/3\n\n### Web synthesis \u2014 web_drivers\n- | www.marketwatch.com | https://www.marketwatch.com/investing/stock/keel 1 day ago \u00b7 KEEL | Complete Keel Infrastructure Corp.\n- | quartr.com | https://quartr.com/companies/keel-infrastructure-corp_5845 5 days ago \u00b7 Access Keel Infrastructure (KEEL) IR material: earnings summary, earnings date, guidance, transcripts, filings & reports, and live & recorded earnings calls.\n- Get top stock picks.Keel Infrastructure is set to report its Q2 2026 earnings today, with analysts projecting a 55.1% decline in revenue to $35 million amid a strategic shift towards high-performance computing.\n\n### Sources found\n- [KEEL Stock Price | Keel Infrastructure Corp. Stock Quote (U.S ...](https://www.marketwatch.com/investing/stock/keel)\n  - 1 day ago \u00b7 KEEL | Complete Keel Infrastructure Corp. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.\n- [Keel Infrastructure Corp. (KEEL.TO) Stock Price, News, Quote ...](https://ca.finance.yahoo.com/quote/KEEL.TO/)\n  - Find the latest Keel Infrastructure Corp. (KEEL.TO) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- [Keel Infrastructure Corp. (KEEL) Latest Stock News ...](https://finance.yahoo.com/quote/KEEL/news/?fr=sycsrp_catchall)\n  - Get the latest Keel Infrastructure Corp. (KEEL) stock news and headlines to help you in your trading and investing decisions.\n- [Keel Infrastructure (KEEL) Investor Relations, Earnings ...](https://quartr.com/companies/keel-infrastructure-corp_5845)\n  - 5 days ago \u00b7 Access Keel Infrastructure (KEEL) IR material: earnings summary, earnings date, guidance, transcripts, filings & reports, and live & recorded ea\u2026\n- [Keel Infrastructure Corp. (KEEL) Stock Price, News... - Yahoo Finance](https://finance.yahoo.com/quote/KEEL/)\n  - Keel Infrastructure Corp. (KEEL). Get top stock picks.Keel Infrastructure is set to report its Q2 2026 earnings today, with analysts projecting a 55.1% decli\u2026\n- [Keel Infrastructure Corp NASDAQ Stock Price Today - Investing.com](https://www.investing.com/equities/bitfarms-ltd?cid=1173542)\n  - Keel Infrastructure Corp stock price live, this page displays TSX KEEL stock exchange data. View the KEEL premarket stock price ahead of the market session o\u2026\n- [KEEL Price Today: Keel Infrastructure Corp. Stock Price... | MEXC](https://www.mexc.co/stocks/keel)\n  - Keel Infrastructure Corp. (KEEL) 7-Day Stock Price Changes. Over the past seven days, Keel Infrastructure Corp. has traded within a short-term range shaped b\u2026\n- [Investor Overview | Keel Infrastructure](https://ir.keelinfra.com/)\n  - Keel Infrastructure Investor relations (IR) website contains information about our business for stockholders, potential investors, and financial analysts.\n- [Leverage Wiki - FandomLEVERAGE- RUTH KADIRI VAN VICKER SAMARA ADAEZE - YouTubeAI infrastructure debt and leverage draw market scrutiny - CNBCKEEL Stock Price Quote | MorningstarList of Leverage episodes - Wikipedia](https://leverage.fandom.com/wiki/Leverage_Wiki)\n  - Mysterious, and elusive, the most formidable adversary the team has faced is Damien Moreau, the international bank of crime. Operating from his base on the s\u2026\n\n### Search warnings\n- news:Keel Infrastructure Corp. (KEEL) outlook OR catalyst OR commodity OR demand drivers: No results found.\n- news:Keel Infrastructure Corp. (KEEL) sector drivers OR market demand OR competitive position: No results found.\n- news:Keel Infrastructure Corp. (KEEL) backlog OR contract OR refinancing OR leverage: No results found.\n\n## SEC filing [S27]\n- Filing: 10-K dated 2026-03-31 for \u2014\n- Accession: 0001213900-26-037514\n- Local extraction: succeeded (Item 1: 34,539 chars; Item 1A: 44,865 chars; Item 7: 44,872 chars)\n\n## Research loop (think \u2192 act)\n\n1. _heuristic_ \u2014 Coverage looks adequate for this pass; stopping iterative loop.\n\n## Sources\n\n- **[S1]** KEEL fundamentals (yfinance)\n  - Keel Infrastructure Corp.: price=3.51, rev=229276000.0, fcf=-347055000.0, shares=617573212.0, rev_cagr=0.1719823559397149, ROIC=-0.29319313961272775, FCF yield=-0.1601042188391459\n- **[S2]** KEEL EV/EBITDA valuation (multiples)\n  - Base implied price=3.65412580103944, multiple=10.32382895723931\n- **[S3]** KEEL DCF valuation (dcf)\n  - Base share price=0.0, bull=0.1801189974456471, bear=0.0\n- **[S4]** KEEL peer comps (peers)\n  - Peers: MSFT, ORCL, ADBE, CRM, NOW; rows=6\n- **[S5]** KEEL earnings history (earnings)\n  - rows=12; next=2026-11-09\n- **[S6]** Keel Infrastructure (KEEL) Stock Forecast and Price Target ... (web) \u2014 https://www.marketbeat.com/stocks/NASDAQ/KEEL/forecast/\n  - KEEL's current price target is $6.25. Learn why top analysts are making this stock forecast for Keel Infrastructure at MarketBeat.\n- **[S7]** Keel Infrastructure (KEEL) Stock Forecast & Analyst Price Targets (web) \u2014 https://stockanalysis.com/stocks/keel/forecast/\n  - Stock forecasts and analyst price target predictions for Keel Infrastructure Corp. (KEEL) stock, with detailed revenue and earnings estimates.\n- **[S8]** What is the current Price Target and Forecast for Keel ... (web) \u2014 https://www.zacks.com/stock/research/KEEL/price-target-stock-forecast\n  - 4 hours ago \u00b7 Price Target Based on short-term price targets offered by 12 analysts, the average price target for Keel Infrastructure Corp comes to $6.33. The forecasts range fr\u2026\n- **[S9]** Keel Infrastructure Corp. (KEEL) Stock Forecast, Price ... (web) \u2014 https://www.tipranks.com/stocks/tse:keel/forecast\n  - Keel Infrastructure Corp. has a consensus rating of Strong Buy which is based on 7 buy ratings, 1 hold ratings and 0 sell ratings. What is Keel Infrastructure Corp.\u2019s price targ\u2026\n- **[S10]** News Flash: 6 Analysts Think Keel Infrastructure Corp. (NASDAQ:KEEL) Earnings... (web) \u2014 https://finance.yahoo.com/news/news-flash-6-analysts-think-125153945.html\n  - Market forces rained on the parade of Keel Infrastructure Corp. (NASDAQ:KEEL) shareholders today,...\n- **[S11]** Keel Infrastructure Soars 455% in a Year: Buy, Hold or Fold the Stock? (web) \u2014 https://finance.yahoo.com/markets/stocks/articles/keel-infrastructure-soars-455-buy-134100467.html\n  - Keel Infrastructure Corp.\u2019s KEEL share price movement over the past year has been truly remarkable. ...\n- **[S12]** KEEL Q2 Earnings Call Highlights 2027 Power and Leasing Push (web) \u2014 https://finance.yahoo.com/markets/stocks/articles/keel-q2-earnings-call-highlights-140000957.html\n  - KEEL is pressing 2027 power availability to deepen lease talks at Moses Lake, Sharon and Panther...\n- **[S13]** Clear Street Keeps Their Buy Rating on Keel Infrastructure (KEEL) (web) \u2014 https://www.theglobeandmail.com/investing/markets/stocks/KEEL/pressreleases/3800768/clear-street-keeps-their-buy-rating-on-keel-infrastructure-keel/\n  - Detailed price information for Keel Infrastructure Corp (KEEL-Q) from The Globe and Mail including charting and trades.\n- **[S14]** Keel Infrastructure (KEEL) Stock Forecast and Price Target 2026 (web_page) \u2014 https://www.marketbeat.com/stocks/NASDAQ/KEEL/forecast/\n  - Keel Infrastructure (KEEL) Stock Forecast and Price Target 2026 Skip to main content \u2192 The cat is out the bag (From Porter & Company) (Ad) Free KEEL Stock Alerts Keel Infrastruc\u2026\n- **[S15]** Keel Infrastructure (KEEL) Stock Forecast & Analyst Price Targets (web_page) \u2014 https://stockanalysis.com/stocks/keel/forecast/\n  - Keel Infrastructure (KEEL) Stock Forecast & Analyst Price Targets Collapse Keel Infrastructure Corp. (KEEL) NASDAQ: KEEL \u00b7 Real-Time Price \u00b7 USD Full Chart Watchlist Alerts Comp\u2026\n- **[S16]** What is the current Price Target and Forecast for Keel ... (web_page) \u2014 https://www.zacks.com/stock/research/KEEL/price-target-stock-forecast\n  - Pardon Our Interruption As you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen: You're a power user moving thr\u2026\n- **[S17]** KEEL Stock Price | Keel Infrastructure Corp. Stock Quote (U.S ... (web) \u2014 https://www.marketwatch.com/investing/stock/keel\n  - 1 day ago \u00b7 KEEL | Complete Keel Infrastructure Corp. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.\n- **[S18]** Keel Infrastructure Corp. (KEEL.TO) Stock Price, News, Quote ... (web) \u2014 https://ca.finance.yahoo.com/quote/KEEL.TO/\n  - Find the latest Keel Infrastructure Corp. (KEEL.TO) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- **[S19]** Keel Infrastructure Corp. (KEEL) Latest Stock News ... (web) \u2014 https://finance.yahoo.com/quote/KEEL/news/?fr=sycsrp_catchall\n  - Get the latest Keel Infrastructure Corp. (KEEL) stock news and headlines to help you in your trading and investing decisions.\n- **[S20]** Keel Infrastructure (KEEL) Investor Relations, Earnings ... (web) \u2014 https://quartr.com/companies/keel-infrastructure-corp_5845\n  - 5 days ago \u00b7 Access Keel Infrastructure (KEEL) IR material: earnings summary, earnings date, guidance, transcripts, filings & reports, and live & recorded earnings calls.\n- **[S21]** Keel Infrastructure Corp. (KEEL) Stock Price, News... - Yahoo Finance (web) \u2014 https://finance.yahoo.com/quote/KEEL/\n  - Keel Infrastructure Corp. (KEEL). Get top stock picks.Keel Infrastructure is set to report its Q2 2026 earnings today, with analysts projecting a 55.1% decline in revenue to $35\u2026\n- **[S22]** Keel Infrastructure Corp NASDAQ Stock Price Today - Investing.com (web) \u2014 https://www.investing.com/equities/bitfarms-ltd?cid=1173542\n  - Keel Infrastructure Corp stock price live, this page displays TSX KEEL stock exchange data. View the KEEL premarket stock price ahead of the market session or assess the after h\u2026\n- **[S23]** KEEL Price Today: Keel Infrastructure Corp. Stock Price... | MEXC (web) \u2014 https://www.mexc.co/stocks/keel\n  - Keel Infrastructure Corp. (KEEL) 7-Day Stock Price Changes. Over the past seven days, Keel Infrastructure Corp. has traded within a short-term range shaped by market sentiment i\u2026\n- **[S24]** Investor Overview | Keel Infrastructure (web) \u2014 https://ir.keelinfra.com/\n  - Keel Infrastructure Investor relations (IR) website contains information about our business for stockholders, potential investors, and financial analysts.\n- **[S25]** Keel Infrastructure Corp. (KEEL.TO) Stock Price, News, Quote & History - Yahoo Finance (web_page) \u2014 https://ca.finance.yahoo.com/quote/KEEL.TO/\n  - Keel Infrastructure Corp. (KEEL.TO) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right column To\u2026\n- **[S26]** Keel Infrastructure Corp. (KEEL) Latest Stock News & Headlines - Yahoo Finance (web_page) \u2014 https://finance.yahoo.com/quote/KEEL/news/?fr=sycsrp_catchall\n  - Keel Infrastructure Corp. (KEEL) Latest Stock News & Headlines - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right column NasdaqGM -\u2026\n- **[S27]** KEEL 10-K (sec)\n  - Item 1 chars=34539, Item 1A chars=44865, Item 7 chars=44872, ok=True, source=edgartools\n- **[S28]** KEEL 10-Q 2026-08-10 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000181247726000023/keel-20260630.htm\n  - 10-Q\n- **[S29]** KEEL 8-K 2026-08-10 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000181247726000021/keel-20260810.htm\n  - 8-K\n- **[S30]** KEEL 8-K 2026-07-06 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000121390026075205/ea0297077-8k_keelinfra.htm\n  - CURRENT REPORT\n- **[S31]** KEEL 8-K 2026-06-16 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000121390026069269/ea0294938-8k_keelinfra.htm\n  - CURRENT REPORT\n- **[S32]** KEEL 8-K 2026-06-10 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000121390026067042/ea0294115-8k_keelinfra.htm\n  - CURRENT REPORT\n- **[S33]** KEEL 8-K 2026-06-05 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000121390026065506/ea0293748-8k_keelinfra.htm\n  - CURRENT REPORT\n- **[S34]** KEEL 8-K 2026-06-04 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000121390026065369/ea0293674-8k_keelinfra.htm\n  - CURRENT REPORT\n- **[S35]** KEEL 8-K 2026-05-11 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1812477/000121390026054167/ea0289914-8k_keelinfra.htm\n  - CURRENT REPORT\n- **[S36]** Item 1 Business summary (nlp)\n  - ### Item 1 \u2014 Business - Company Overview  Bitfarms is a North American digital and energy infrastructure company that develops, owns, and plans to operate data centers and energ\u2026\n- **[S37]** Item 1A summary (nlp)\n  - ### Item 1A \u2014 Risk Factors - Company Overview  Bitfarms is a North American digital and energy infrastructure company that develops, owns and plans to operate data centers and e\u2026\n- **[S38]** Item 7 summary (nlp)\n  - ### Item 7 \u2014 MD&A - \u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS  I. - Introduction  The following Management\u2019s Discussion and Analysis of Financi\u2026\n- **[S39]** KEEL associate forensics (associate)\n  - mode=rules\n- **[S40]** KEEL scenario price ranges (scenarios)\n  - ok=True; base mid=3.9607461222589433; headwinds=2; tailwinds=8\n- **[S41]** KEEL Altman Z-score (altman)\n  - ok=True; model=z_double_prime; Z=1.6726090371986206; zone=grey\n- **[S42]** KEEL driver analysis (drivers)\n  - ok=True; drivers=7\n- **[S43]** KEEL equity-analyst note (memo)\n  - mode=rules; proxies=2\n\n## Self-critique\n\n_Automated review (heuristic)._\n\n### Strengths\n- Combines local fundamentals, optional DCF scenarios, and cited sources where available.\n- Keeps a non-advisory framing for local research drafts.\n\n### Issues & gaps\n- Base-case implies deep downside vs spot (<-70%); confirm whether near-term FCF normalization is appropriate for this business.\n- Draft uses strong recommendation language; this local agent should stay descriptive, not advisory.\n\n### Caution for readers\n- Treat scenario prices as sensitivity output, not a forecast.\n- Re-check primary filings and fresh market data before any decision.\n",
+      "sections": {
+        "meta": {
+          "accession_number": "0001213900-26-037514",
+          "filing_date": "2026-03-31",
+          "source": "edgartools",
+          "path": "C:\\DevWork\\equity_research_agent\\data\\filings\\KEEL_10k.txt"
+        },
+        "item_1_chars": 34539,
+        "item_1a_chars": 44865,
+        "item_7_chars": 44872,
+        "extraction_ok": true,
+        "error": null
+      },
+      "nlp": {
+        "business_mode": "rule_based",
+        "item_1a_mode": "rule_based",
+        "item_7_mode": "rule_based",
+        "ollama_up": true,
+        "provider": "google"
+      },
+      "plan": {
+        "ticker": "KEEL",
+        "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+        "mode": "deep",
+        "template": "equity",
+        "sections": [
+          {
+            "id": "fundamentals",
+            "title": "(1) Snapshot, KPIs & capital structure",
+            "enabled": true,
+            "tools": [
+              "get_fundamentals"
+            ],
+            "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+            "queries": []
+          },
+          {
+            "id": "multiples",
+            "title": "(2) EV/EBITDA priced-in scenarios",
+            "enabled": true,
+            "tools": [
+              "run_ev_ebitda"
+            ],
+            "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+            "queries": []
+          },
+          {
+            "id": "valuation",
+            "title": "(3) DCF cross-check",
+            "enabled": true,
+            "tools": [
+              "run_dcf"
+            ],
+            "notes": "FCF DCF as second valuation lens vs multiples",
+            "queries": []
+          },
+          {
+            "id": "peers",
+            "title": "(4) Peer & factor comps",
+            "enabled": true,
+            "tools": [
+              "get_peer_comps"
+            ],
+            "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+            "queries": []
+          },
+          {
+            "id": "earnings",
+            "title": "(5) Earnings & surprise history",
+            "enabled": true,
+            "tools": [
+              "get_earnings"
+            ],
+            "notes": "EPS estimate vs actual vs 1-day move when available",
+            "queries": []
+          },
+          {
+            "id": "web_analysts",
+            "title": "(6a) Street / narrative web",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Analyst targets, thesis debates, guidance headlines",
+            "queries": [
+              "stock analyst price target OR consensus",
+              "stock rating OR upgrade OR downgrade OR wall street",
+              "guidance OR investor day OR catalyst"
+            ]
+          },
+          {
+            "id": "web_drivers",
+            "title": "(6b) Drivers & proxies",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+            "queries": [
+              "outlook OR catalyst OR commodity OR demand drivers",
+              "sector drivers OR market demand OR competitive position",
+              "backlog OR contract OR refinancing OR leverage"
+            ]
+          },
+          {
+            "id": "sec_fetch",
+            "title": "(7a) SEC 10-K intake",
+            "enabled": true,
+            "tools": [
+              "fetch_10k"
+            ],
+            "notes": "Latest 10-K for business, risks, and MD&A",
+            "queries": []
+          },
+          {
+            "id": "recent_filings",
+            "title": "(7b) Recent 10-Q / 8-K headlines",
+            "enabled": true,
+            "tools": [
+              "fetch_recent_filings"
+            ],
+            "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+            "queries": []
+          },
+          {
+            "id": "business",
+            "title": "(7c) Business overview (Item 1)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1"
+            ],
+            "notes": "Company setup & business model from 10-K Item 1",
+            "queries": []
+          },
+          {
+            "id": "risks",
+            "title": "(7d) Risk factors (Item 1A)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1a"
+            ],
+            "notes": "Falsification inputs from filing risks",
+            "queries": []
+          },
+          {
+            "id": "mda",
+            "title": "(7e) MD&A (Item 7)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_7"
+            ],
+            "notes": "Guidance cues and operating commentary",
+            "queries": []
+          },
+          {
+            "id": "associate",
+            "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+            "enabled": true,
+            "tools": [
+              "analyze_associate"
+            ],
+            "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+            "queries": []
+          },
+          {
+            "id": "scenario_ranges",
+            "title": "(7f) Headwind / tailwind price ranges",
+            "enabled": true,
+            "tools": [
+              "build_scenario_ranges"
+            ],
+            "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+            "queries": []
+          },
+          {
+            "id": "altman",
+            "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+            "enabled": true,
+            "tools": [
+              "run_altman_z"
+            ],
+            "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+            "queries": []
+          },
+          {
+            "id": "drivers",
+            "title": "(8) Quarterly driver correlations",
+            "enabled": true,
+            "tools": [
+              "analyze_drivers"
+            ],
+            "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+            "queries": []
+          },
+          {
+            "id": "memo",
+            "title": "(9) MD equity-analyst note",
+            "enabled": true,
+            "tools": [
+              "draft_memo_sections"
+            ],
+            "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+            "queries": []
+          }
+        ],
+        "constraints": {
+          "max_steps": 12,
+          "max_sources": 40,
+          "mode": "deep"
+        },
+        "planner_mode": "template",
+        "summary_markdown": "# Research plan \u2014 KEEL\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 35.0%, FCF margin 3.0%, WACC 16.0%\n- Bull: growth 42.0%, FCF margin 8.0%, WACC 14.0%\n- Bear: growth 25.0%, FCF margin 1.0%, WACC 18.0%\n\n## EV/EBITDA assumptions\n- Base: EBITDA 229276000.0, multiple 10.3x\n- Bull: EBITDA 263667399.99999997, multiple 13.9x\n- Bear: EBITDA 194884600.0, multiple 6.7x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.35,
+            "fcf_margin": 0.03,
+            "wacc": 0.16,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.42,
+            "fcf_margin": 0.08,
+            "wacc": 0.14,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": 0.25,
+            "fcf_margin": 0.01,
+            "wacc": 0.18,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "Base revenue growth seeded from historical rate (72.0%).",
+            "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+            "UFCF margin approximated from reported FCF / revenue (OCF \u2212 |capex|); interest in OCF means this is a levered-FCF proxy.",
+            "Latest FCF margin was -151.4%; scenarios use normalized positive margins for a going-concern DCF.",
+            "Rf 4.25% (10y heuristic) + beta 4.11 \u00d7 ERP 5.0% \u2192 r_e 24.82%.",
+            "r_d 1.76% pretax, tax 0.0% \u2192 after-tax 1.76%.",
+            "Weights E/V 76.4% / D/V 23.6% \u2192 WACC 19.37%.",
+            "DCF uses clamped WACC 16.00% (raw 19.37%) for terminal-value stability."
+          ],
+          "seed_revenue": 229276000.0,
+          "seed_fcf": -347055000.0,
+          "seed_shares": 617573212.0,
+          "seed_net_debt": 110316000.0,
+          "user_edited": false
+        },
+        "multiples": {
+          "method": "ev_sales",
+          "metric_label": "Revenue (EV/Sales)",
+          "base": {
+            "label": "base",
+            "ebitda": 229276000.0,
+            "multiple": 10.32382895723931
+          },
+          "bull": {
+            "label": "bull",
+            "ebitda": 263667399.99999997,
+            "multiple": 13.93716909227307
+          },
+          "bear": {
+            "label": "bear",
+            "ebitda": 194884600.0,
+            "multiple": 6.710488822205552
+          },
+          "notes": [
+            "EBITDA missing or non-positive \u2014 switched priced-in model to EV/Sales (no placeholder EBITDA).",
+            "Base EV/Sales seeded from current EV \u00f7 revenue (10.3x)."
+          ],
+          "seed_ebitda": 229276000.0,
+          "seed_multiple": 10.32382895723931,
+          "seed_net_debt": 110316000.0,
+          "seed_shares": 617573212.0,
+          "user_edited": false
+        }
+      },
+      "evidence": [
+        {
+          "id": "S1",
+          "source": "yfinance",
+          "title": "KEEL fundamentals",
+          "summary": "Keel Infrastructure Corp.: price=3.51, rev=229276000.0, fcf=-347055000.0, shares=617573212.0, rev_cagr=0.1719823559397149, ROIC=-0.29319313961272775, FCF yield=-0.1601042188391459",
+          "url": null,
+          "meta": {
+            "ratios": {
+              "roic": -0.29319313961272775,
+              "fcf_yield": -0.1601042188391459,
+              "debt_to_equity": 1.2202150345750613,
+              "operating_margin": -0.4241307419878225,
+              "fcf_per_share": -0.5619657609112748,
+              "revenue_per_share": 0.37125314949703486,
+              "ev_to_ebitda": -31.981384207966276,
+              "net_debt_to_ebitda": -1.490515051613252,
+              "funded_net_debt_to_ebitda": -1.297181538128952,
+              "interest_coverage": -16.70563248661966,
+              "effective_tax_rate": 0.0004846146833450888,
+              "dividend_yield": null
+            },
+            "growth": {
+              "revenue_cagr": 0.1719823559397149,
+              "fcf_cagr": null,
+              "revenue_yoy": [
+                {
+                  "from_period": "2024-12-31",
+                  "to_period": "2025-12-31",
+                  "rate": 0.7203355493194471
+                },
+                {
+                  "from_period": "2023-12-31",
+                  "to_period": "2024-12-31",
+                  "rate": 0.10692691029900332
+                },
+                {
+                  "from_period": "2022-12-31",
+                  "to_period": "2023-12-31",
+                  "rate": -0.15466060044373298
+                }
+              ],
+              "fcf_yoy": [
+                {
+                  "from_period": "2024-12-31",
+                  "to_period": "2025-12-31",
+                  "rate": 0.27931248585329793
+                },
+                {
+                  "from_period": "2023-12-31",
+                  "to_period": "2024-12-31",
+                  "rate": -1.7024838376582563
+                },
+                {
+                  "from_period": "2022-12-31",
+                  "to_period": "2023-12-31",
+                  "rate": 0.438592069363142
+                }
+              ],
+              "latest_revenue_yoy": 0.7203355493194471,
+              "latest_fcf_yoy": 0.27931248585329793
+            },
+            "revenue": 229276000.0,
+            "free_cash_flow": -347055000.0,
+            "shares_outstanding": 617573212.0
+          }
+        },
+        {
+          "id": "S2",
+          "source": "multiples",
+          "title": "KEEL EV/EBITDA valuation",
+          "summary": "Base implied price=3.65412580103944, multiple=10.32382895723931",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "base_share_price": 3.65412580103944
+          }
+        },
+        {
+          "id": "S3",
+          "source": "dcf",
+          "title": "KEEL DCF valuation",
+          "summary": "Base share price=0.0, bull=0.1801189974456471, bear=0.0",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "base_share_price": 0.0
+          }
+        },
+        {
+          "id": "S4",
+          "source": "peers",
+          "title": "KEEL peer comps",
+          "summary": "Peers: MSFT, ORCL, ADBE, CRM, NOW; rows=6",
+          "url": null,
+          "meta": {
+            "peers": [
+              "MSFT",
+              "ORCL",
+              "ADBE",
+              "CRM",
+              "NOW"
+            ]
+          }
+        },
+        {
+          "id": "S5",
+          "source": "earnings",
+          "title": "KEEL earnings history",
+          "summary": "rows=12; next=2026-11-09",
+          "url": null,
+          "meta": {
+            "ok": true
+          }
+        },
+        {
+          "id": "S6",
+          "source": "web",
+          "title": "Keel Infrastructure (KEEL) Stock Forecast and Price Target ...",
+          "summary": "KEEL's current price target is $6.25. Learn why top analysts are making this stock forecast for Keel Infrastructure at MarketBeat.",
+          "url": "https://www.marketbeat.com/stocks/NASDAQ/KEEL/forecast/",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S7",
+          "source": "web",
+          "title": "Keel Infrastructure (KEEL) Stock Forecast & Analyst Price Targets",
+          "summary": "Stock forecasts and analyst price target predictions for Keel Infrastructure Corp. (KEEL) stock, with detailed revenue and earnings estimates.",
+          "url": "https://stockanalysis.com/stocks/keel/forecast/",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S8",
+          "source": "web",
+          "title": "What is the current Price Target and Forecast for Keel ...",
+          "summary": "4 hours ago \u00b7 Price Target Based on short-term price targets offered by 12 analysts, the average price target for Keel Infrastructure Corp comes to $6.33. The forecasts range from a low of $4.50 to a high of ...",
+          "url": "https://www.zacks.com/stock/research/KEEL/price-target-stock-forecast",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S9",
+          "source": "web",
+          "title": "Keel Infrastructure Corp. (KEEL) Stock Forecast, Price ...",
+          "summary": "Keel Infrastructure Corp. has a consensus rating of Strong Buy which is based on 7 buy ratings, 1 hold ratings and 0 sell ratings. What is Keel Infrastructure Corp.\u2019s price target? The average price target for Keel Infrastructure Corp. is 9.36. This is based on 8 Wall Streets Analysts 12-month price targets, issued in the past 3 months.",
+          "url": "https://www.tipranks.com/stocks/tse:keel/forecast",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S10",
+          "source": "web",
+          "title": "News Flash: 6 Analysts Think Keel Infrastructure Corp. (NASDAQ:KEEL) Earnings...",
+          "summary": "Market forces rained on the parade of Keel Infrastructure Corp. (NASDAQ:KEEL) shareholders today,...",
+          "url": "https://finance.yahoo.com/news/news-flash-6-analysts-think-125153945.html",
+          "meta": {
+            "kind": "news",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S11",
+          "source": "web",
+          "title": "Keel Infrastructure Soars 455% in a Year: Buy, Hold or Fold the Stock?",
+          "summary": "Keel Infrastructure Corp.\u2019s KEEL share price movement over the past year has been truly remarkable. ...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/keel-infrastructure-soars-455-buy-134100467.html",
+          "meta": {
+            "kind": "news",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S12",
+          "source": "web",
+          "title": "KEEL Q2 Earnings Call Highlights 2027 Power and Leasing Push",
+          "summary": "KEEL is pressing 2027 power availability to deepen lease talks at Moses Lake, Sharon and Panther...",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/keel-q2-earnings-call-highlights-140000957.html",
+          "meta": {
+            "kind": "news",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S13",
+          "source": "web",
+          "title": "Clear Street Keeps Their Buy Rating on Keel Infrastructure (KEEL)",
+          "summary": "Detailed price information for Keel Infrastructure Corp (KEEL-Q) from The Globe and Mail including charting and trades.",
+          "url": "https://www.theglobeandmail.com/investing/markets/stocks/KEEL/pressreleases/3800768/clear-street-keeps-their-buy-rating-on-keel-infrastructure-keel/",
+          "meta": {
+            "kind": "news",
+            "query": "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S14",
+          "source": "web_page",
+          "title": "Keel Infrastructure (KEEL) Stock Forecast and Price Target 2026",
+          "summary": "Keel Infrastructure (KEEL) Stock Forecast and Price Target 2026\nSkip to main content\n\u2192 The cat is out the bag\n(From Porter & Company)\n(Ad)\nFree KEEL Stock Alerts\nKeel Infrastructure (KEEL)  Stock Forecast & Price Target\n$3.51\n+0.20\u00a0(+6.04%)\nClosing price 04:00 PM Eastern\nExtended Trading\n$3.72\n+0.21\u00a0(+5.95%)\nAs of 08:00 PM Eastern\nExtended trading is trading that happens on electronic markets outs",
+          "url": "https://www.marketbeat.com/stocks/NASDAQ/KEEL/forecast/",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S15",
+          "source": "web_page",
+          "title": "Keel Infrastructure (KEEL) Stock Forecast & Analyst Price Targets",
+          "summary": "Keel Infrastructure (KEEL) Stock Forecast & Analyst Price Targets\nCollapse\nKeel Infrastructure Corp. (KEEL)\nNASDAQ: KEEL \u00b7 Real-Time Price \u00b7 USD\nFull Chart\nWatchlist\nAlerts\nCompare\n3.510\n+0.200 (6.04%)\nAt close:\nAug 14, 2026, 4:00 PM EDT\n3.710\n+0.200 (5.70%)\nAfter-hours:\nAug 14, 2026, 7:59 PM EDT\nKeel Infrastructure Stock Forecast\nAll Analysts\nTop Analysts\nStock Price Forecast\nAccording to 11 anal",
+          "url": "https://stockanalysis.com/stocks/keel/forecast/",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S16",
+          "source": "web_page",
+          "title": "What is the current Price Target and Forecast for Keel ...",
+          "summary": "Pardon Our Interruption\nAs you were browsing something about your browser made us think you were a bot. There are a few reasons this might happen:\nYou're a power user moving through this website with super-human speed.\nYou've disabled cookies in your web browser.\nA third-party browser plugin, such as Ghostery or NoScript, is preventing JavaScript from running. Additional information is available i",
+          "url": "https://www.zacks.com/stock/research/KEEL/price-target-stock-forecast",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S17",
+          "source": "web",
+          "title": "KEEL Stock Price | Keel Infrastructure Corp. Stock Quote (U.S ...",
+          "summary": "1 day ago \u00b7 KEEL | Complete Keel Infrastructure Corp. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.",
+          "url": "https://www.marketwatch.com/investing/stock/keel",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S18",
+          "source": "web",
+          "title": "Keel Infrastructure Corp. (KEEL.TO) Stock Price, News, Quote ...",
+          "summary": "Find the latest Keel Infrastructure Corp. (KEEL.TO) stock quote, history, news and other vital information to help you with your stock trading and investing.",
+          "url": "https://ca.finance.yahoo.com/quote/KEEL.TO/",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S19",
+          "source": "web",
+          "title": "Keel Infrastructure Corp. (KEEL) Latest Stock News ...",
+          "summary": "Get the latest Keel Infrastructure Corp. (KEEL) stock news and headlines to help you in your trading and investing decisions.",
+          "url": "https://finance.yahoo.com/quote/KEEL/news/?fr=sycsrp_catchall",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S20",
+          "source": "web",
+          "title": "Keel Infrastructure (KEEL) Investor Relations, Earnings ...",
+          "summary": "5 days ago \u00b7 Access Keel Infrastructure (KEEL) IR material: earnings summary, earnings date, guidance, transcripts, filings & reports, and live & recorded earnings calls.",
+          "url": "https://quartr.com/companies/keel-infrastructure-corp_5845",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S21",
+          "source": "web",
+          "title": "Keel Infrastructure Corp. (KEEL) Stock Price, News... - Yahoo Finance",
+          "summary": "Keel Infrastructure Corp. (KEEL). Get top stock picks.Keel Infrastructure is set to report its Q2 2026 earnings today, with analysts projecting a 55.1% decline in revenue to $35 million amid a strategic shift towards high-performance computing.",
+          "url": "https://finance.yahoo.com/quote/KEEL/",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S22",
+          "source": "web",
+          "title": "Keel Infrastructure Corp NASDAQ Stock Price Today - Investing.com",
+          "summary": "Keel Infrastructure Corp stock price live, this page displays TSX KEEL stock exchange data. View the KEEL premarket stock price ahead of the market session or assess the after hours quote.",
+          "url": "https://www.investing.com/equities/bitfarms-ltd?cid=1173542",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S23",
+          "source": "web",
+          "title": "KEEL Price Today: Keel Infrastructure Corp. Stock Price... | MEXC",
+          "summary": "Keel Infrastructure Corp. (KEEL) 7-Day Stock Price Changes. Over the past seven days, Keel Infrastructure Corp. has traded within a short-term range shaped by market sentiment in the FINANCE SERVICES sector.",
+          "url": "https://www.mexc.co/stocks/keel",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S24",
+          "source": "web",
+          "title": "Investor Overview | Keel Infrastructure",
+          "summary": "Keel Infrastructure Investor relations (IR) website contains information about our business for stockholders, potential investors, and financial analysts.",
+          "url": "https://ir.keelinfra.com/",
+          "meta": {
+            "kind": "text",
+            "query": "Keel Infrastructure Corp. (KEEL) backlog OR contract OR refinancing OR leverage",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S25",
+          "source": "web_page",
+          "title": "Keel Infrastructure Corp. (KEEL.TO) Stock Price, News, Quote & History - Yahoo Finance",
+          "summary": "Keel Infrastructure Corp. (KEEL.TO) Stock Price, News, Quote & History - Yahoo Finance\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nToronto - Delayed Quote\n\u2022\nCAD\nKeel Infrastructure Corp. (KEEL.TO)\nGet top stock picks\n4.8700\n+0.2300\n(+4.96%)\nAt close: August 14 at 4:00:00 p.m. EDT\nGet top stock picks\nChart Range Bar\n1D\n5D\n-9.81%\n1M\n-22.70%\n6M\n66.21%\nYTD\n4",
+          "url": "https://ca.finance.yahoo.com/quote/KEEL.TO/",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S26",
+          "source": "web_page",
+          "title": "Keel Infrastructure Corp. (KEEL) Latest Stock News & Headlines - Yahoo Finance",
+          "summary": "Keel Infrastructure Corp. (KEEL) Latest Stock News & Headlines - Yahoo Finance\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nNasdaqGM - Nasdaq Real Time Price\n\u2022\nUSD\nKeel Infrastructure Corp. (KEEL)\nGet top stock picks\n3.5100\n+0.2000\n(+6.04%)\nAt close: August 14 at 4:00:01 PM EDT\n3.7100\n+0.2000\n(+5.70%)\nAfter hours: August 14 at 7:59:59 PM EDT\nGet top stock",
+          "url": "https://finance.yahoo.com/quote/KEEL/news/?fr=sycsrp_catchall",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S27",
+          "source": "sec",
+          "title": "KEEL 10-K",
+          "summary": "Item 1 chars=34539, Item 1A chars=44865, Item 7 chars=44872, ok=True, source=edgartools",
+          "url": null,
+          "meta": {
+            "filing_date": "2026-03-31",
+            "accession": "0001213900-26-037514"
+          }
+        },
+        {
+          "id": "S28",
+          "source": "sec",
+          "title": "KEEL 10-Q 2026-08-10",
+          "summary": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000023/keel-20260630.htm",
+          "meta": {
+            "form": "10-Q",
+            "accession": "0001812477-26-000023"
+          }
+        },
+        {
+          "id": "S29",
+          "source": "sec",
+          "title": "KEEL 8-K 2026-08-10",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000181247726000021/keel-20260810.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001812477-26-000021"
+          }
+        },
+        {
+          "id": "S30",
+          "source": "sec",
+          "title": "KEEL 8-K 2026-07-06",
+          "summary": "CURRENT REPORT",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026075205/ea0297077-8k_keelinfra.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001213900-26-075205"
+          }
+        },
+        {
+          "id": "S31",
+          "source": "sec",
+          "title": "KEEL 8-K 2026-06-16",
+          "summary": "CURRENT REPORT",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026069269/ea0294938-8k_keelinfra.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001213900-26-069269"
+          }
+        },
+        {
+          "id": "S32",
+          "source": "sec",
+          "title": "KEEL 8-K 2026-06-10",
+          "summary": "CURRENT REPORT",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026067042/ea0294115-8k_keelinfra.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001213900-26-067042"
+          }
+        },
+        {
+          "id": "S33",
+          "source": "sec",
+          "title": "KEEL 8-K 2026-06-05",
+          "summary": "CURRENT REPORT",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026065506/ea0293748-8k_keelinfra.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001213900-26-065506"
+          }
+        },
+        {
+          "id": "S34",
+          "source": "sec",
+          "title": "KEEL 8-K 2026-06-04",
+          "summary": "CURRENT REPORT",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026065369/ea0293674-8k_keelinfra.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001213900-26-065369"
+          }
+        },
+        {
+          "id": "S35",
+          "source": "sec",
+          "title": "KEEL 8-K 2026-05-11",
+          "summary": "CURRENT REPORT",
+          "url": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026054167/ea0289914-8k_keelinfra.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001213900-26-054167"
+          }
+        },
+        {
+          "id": "S36",
+          "source": "nlp",
+          "title": "Item 1 Business summary",
+          "summary": "### Item 1 \u2014 Business\n- Company Overview  Bitfarms is a North American digital and energy infrastructure company that develops, owns, and plans to operate data centers and energy infrastructure for HPC and AI workloads.\n- We currently maintain our legacy North American Bitcoin Mining operations to help fund our operations and development efforts.\n- We have a portfolio of assets (our \u201cInfrastructure Assets\u201d) that include owned and operated power generation facilities with collocated Bitcoin Minin",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S37",
+          "source": "nlp",
+          "title": "Item 1A summary",
+          "summary": "### Item 1A \u2014 Risk Factors\n- Company Overview  Bitfarms is a North American digital and energy infrastructure company that develops, owns and plans to operate data centers and energy infrastructure for high-performance computing (\u201cHPC\u201d) and artificial intelligence (\u201cAI\u201d) workloads.\n- In 2025, we began a significant transformation in our corporate strategy, pivoting away from our historical focus on Bitcoin Mining operations in the Americas to concentrate on the United States HPC data center mark",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S38",
+          "source": "nlp",
+          "title": "Item 7 summary",
+          "summary": "### Item 7 \u2014 MD&A\n- \u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS  I.\n- Introduction  The following Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations (the \u201cMD&A\u201d) for Bitfarms Ltd.\n- This discussion contains forward-looking statements that involve risks and uncertainties.\n",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S39",
+          "source": "associate",
+          "title": "KEEL associate forensics",
+          "summary": "mode=rules",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        },
+        {
+          "id": "S40",
+          "source": "scenarios",
+          "title": "KEEL scenario price ranges",
+          "summary": "ok=True; base mid=3.9607461222589433; headwinds=2; tailwinds=8",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "expected_mid": 11.018803258248582,
+            "driver_mode": "rules"
+          }
+        },
+        {
+          "id": "S41",
+          "source": "altman",
+          "title": "KEEL Altman Z-score",
+          "summary": "ok=True; model=z_double_prime; Z=1.6726090371986206; zone=grey",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "z": 1.6726090371986206,
+            "zone": "grey",
+            "primary_model": "z_double_prime"
+          }
+        },
+        {
+          "id": "S42",
+          "source": "drivers",
+          "title": "KEEL driver analysis",
+          "summary": "ok=True; drivers=7",
+          "url": null,
+          "meta": {
+            "ok": true
+          }
+        },
+        {
+          "id": "S43",
+          "source": "memo",
+          "title": "KEEL equity-analyst note",
+          "summary": "mode=rules; proxies=2",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        }
+      ],
+      "valuation": {
+        "ok": true,
+        "method": "ufcf_dcf",
+        "spot_price": 3.51,
+        "base_revenue": 229276000.0,
+        "shares": 617573212.0,
+        "net_debt": 110316000.0,
+        "net_debt_basis": "reported",
+        "reported_net_debt": 110316000.0,
+        "lease_liabilities": 14309000.0,
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.35,
+            "fcf_margin": 0.03,
+            "wacc": 0.16,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.42,
+            "fcf_margin": 0.08,
+            "wacc": 0.14,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": 0.25,
+            "fcf_margin": 0.01,
+            "wacc": 0.18,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "Base revenue growth seeded from historical rate (72.0%).",
+            "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+            "UFCF margin approximated from reported FCF / revenue (OCF \u2212 |capex|); interest in OCF means this is a levered-FCF proxy.",
+            "Latest FCF margin was -151.4%; scenarios use normalized positive margins for a going-concern DCF.",
+            "Rf 4.25% (10y heuristic) + beta 4.11 \u00d7 ERP 5.0% \u2192 r_e 24.82%.",
+            "r_d 1.76% pretax, tax 0.0% \u2192 after-tax 1.76%.",
+            "Weights E/V 76.4% / D/V 23.6% \u2192 WACC 19.37%.",
+            "DCF uses clamped WACC 16.00% (raw 19.37%) for terminal-value stability."
+          ],
+          "seed_revenue": 229276000.0,
+          "seed_fcf": -347055000.0,
+          "seed_shares": 617573212.0,
+          "seed_net_debt": 110316000.0,
+          "user_edited": false
+        },
+        "scenarios": {
+          "base": {
+            "label": "base",
+            "params": {
+              "label": "base",
+              "revenue_growth": 0.35,
+              "fcf_margin": 0.03,
+              "wacc": 0.16,
+              "terminal_growth": 0.025,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 263667399.99999997,
+                "fcf": 7910021.999999999,
+                "pv_fcf": 6818984.482758621,
+                "growth": 0.15
+              },
+              {
+                "year": 2,
+                "revenue": 294977903.74999994,
+                "fcf": 8849337.112499997,
+                "pv_fcf": 6576499.043177763,
+                "growth": 0.11875
+              },
+              {
+                "year": 3,
+                "revenue": 320788470.3281249,
+                "fcf": 9623654.109843746,
+                "pv_fcf": 6165467.852979153,
+                "growth": 0.0875
+              },
+              {
+                "year": 4,
+                "revenue": 338832821.7840819,
+                "fcf": 10164984.653522456,
+                "pv_fcf": 5614030.534232095,
+                "growth": 0.056249999999999994
+              },
+              {
+                "year": 5,
+                "revenue": 347303642.3286839,
+                "fcf": 10419109.269860517,
+                "pv_fcf": 4960673.53240336,
+                "growth": 0.024999999999999994
+              }
+            ],
+            "growth_path": [
+              0.15,
+              0.11875,
+              0.0875,
+              0.056249999999999994,
+              0.024999999999999994
+            ],
+            "revenue_cagr": 0.08660111997353548,
+            "terminal_value": 79108051.86375576,
+            "pv_terminal_value": 37664373.116395876,
+            "tv_share_of_ev": 0.5555214933572344,
+            "tv_capped_at_75pct": false,
+            "enterprise_value": 67800028.56194687,
+            "equity_value": 0.0,
+            "equity_value_raw": -42515971.43805313,
+            "share_price": 0.0,
+            "upside_vs_price": -1.0,
+            "bridge": {
+              "pv_explicit_ufcf": 30135655.445550993,
+              "pv_terminal_value": 37664373.116395876,
+              "tv_share_of_ev": 0.5555214933572344,
+              "tv_capped_at_75pct": false,
+              "enterprise_value": 67800028.56194687,
+              "less_net_debt": 110316000.0,
+              "equity_value_raw": -42515971.43805313,
+              "equity_value_published": 0.0,
+              "option_floor_applied": true,
+              "implied_debt_recovery": 0.6145983226544369,
+              "diluted_shares": 617573212.0,
+              "share_price": 0.0
+            },
+            "implied_exit_multiple": 7.592592592592592,
+            "warnings": [
+              "**Equity option floor (base):** unlevered DCF enterprise value ($67.80M) does not cover net debt ($110.32M); implied debt recovery \u2248 61% of par. Residual equity is impaired \u2014 published share price is **$0.00** (call-option floor), not a negative print."
+            ],
+            "anomaly_flags": [
+              "equity_option_floor"
+            ]
+          },
+          "bull": {
+            "label": "bull",
+            "params": {
+              "label": "bull",
+              "revenue_growth": 0.42,
+              "fcf_margin": 0.08,
+              "wacc": 0.14,
+              "terminal_growth": 0.03,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 263667399.99999997,
+                "fcf": 21093391.999999996,
+                "pv_fcf": 18502975.438596487,
+                "growth": 0.15
+              },
+              {
+                "year": 2,
+                "revenue": 295307488.0,
+                "fcf": 23624599.04,
+                "pv_fcf": 18178361.83441058,
+                "growth": 0.12
+              },
+              {
+                "year": 3,
+                "revenue": 321885161.92,
+                "fcf": 25750812.9536,
+                "pv_fcf": 17381065.26272591,
+                "growth": 0.09
+              },
+              {
+                "year": 4,
+                "revenue": 341198271.6352,
+                "fcf": 27295861.730816003,
+                "pv_fcf": 16161341.384639878,
+                "growth": 0.06
+              },
+              {
+                "year": 5,
+                "revenue": 351434219.78425604,
+                "fcf": 28114737.582740486,
+                "pv_fcf": 14601913.707174627,
+                "growth": 0.03
+              }
+            ],
+            "growth_path": [
+              0.15,
+              0.12,
+              0.09,
+              0.06,
+              0.03
+            ],
+            "revenue_cagr": 0.08917356003478827,
+            "terminal_value": 263256179.18384272,
+            "pv_terminal_value": 136727010.1671806,
+            "tv_share_of_ev": 0.6171309581966319,
+            "tv_capped_at_75pct": false,
+            "enterprise_value": 221552667.79472807,
+            "equity_value": 111236667.79472807,
+            "equity_value_raw": 111236667.79472807,
+            "share_price": 0.1801189974456471,
+            "upside_vs_price": -0.9486840463117815,
+            "bridge": {
+              "pv_explicit_ufcf": 84825657.62754747,
+              "pv_terminal_value": 136727010.1671806,
+              "tv_share_of_ev": 0.6171309581966319,
+              "tv_capped_at_75pct": false,
+              "enterprise_value": 221552667.79472807,
+              "less_net_debt": 110316000.0,
+              "equity_value_raw": 111236667.79472807,
+              "equity_value_published": 111236667.79472807,
+              "option_floor_applied": false,
+              "implied_debt_recovery": 2.0083457322122635,
+              "diluted_shares": 617573212.0,
+              "share_price": 0.1801189974456471
+            },
+            "implied_exit_multiple": 9.363636363636363,
+            "warnings": [
+              "**Valuation Model Anomaly Warning (bull):** implied downside -95% is extreme versus spot."
+            ],
+            "anomaly_flags": [
+              "extreme_downside"
+            ]
+          },
+          "bear": {
+            "label": "bear",
+            "params": {
+              "label": "bear",
+              "revenue_growth": 0.25,
+              "fcf_margin": 0.01,
+              "wacc": 0.18,
+              "terminal_growth": 0.015,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 263667399.99999997,
+                "fcf": 2636673.9999999995,
+                "pv_fcf": 2234469.4915254232,
+                "growth": 0.15
+              },
+              {
+                "year": 2,
+                "revenue": 294318735.24999994,
+                "fcf": 2943187.3524999996,
+                "pv_fcf": 2113751.3304366563,
+                "growth": 0.11624999999999999
+              },
+              {
+                "year": 3,
+                "revenue": 318600030.9081249,
+                "fcf": 3186000.3090812494,
+                "pv_fcf": 1939098.1484726102,
+                "growth": 0.08249999999999999
+              },
+              {
+                "year": 4,
+                "revenue": 334131782.414896,
+                "fcf": 3341317.8241489604,
+                "pv_fcf": 1723414.5620429239,
+                "growth": 0.04874999999999999
+              },
+              {
+                "year": 5,
+                "revenue": 339143759.1511194,
+                "fcf": 3391437.591511194,
+                "pv_fcf": 1482428.6275199724,
+                "growth": 0.014999999999999986
+              }
+            ],
+            "growth_path": [
+              0.15,
+              0.11624999999999999,
+              0.08249999999999999,
+              0.04874999999999999,
+              0.014999999999999986
+            ],
+            "revenue_cagr": 0.0814465180578825,
+            "terminal_value": 20862479.729599163,
+            "pv_terminal_value": 9119182.16322892,
+            "tv_share_of_ev": 0.4899534419126888,
+            "tv_capped_at_75pct": false,
+            "enterprise_value": 18612344.323226504,
+            "equity_value": 0.0,
+            "equity_value_raw": -91703655.67677349,
+            "share_price": 0.0,
+            "upside_vs_price": -1.0,
+            "bridge": {
+              "pv_explicit_ufcf": 9493162.159997584,
+              "pv_terminal_value": 9119182.16322892,
+              "tv_share_of_ev": 0.4899534419126888,
+              "tv_capped_at_75pct": false,
+              "enterprise_value": 18612344.323226504,
+              "less_net_debt": 110316000.0,
+              "equity_value_raw": -91703655.67677349,
+              "equity_value_published": 0.0,
+              "option_floor_applied": true,
+              "implied_debt_recovery": 0.16871844812381254,
+              "diluted_shares": 617573212.0,
+              "share_price": 0.0
+            },
+            "implied_exit_multiple": 6.151515151515151,
+            "warnings": [
+              "**Equity option floor (bear):** unlevered DCF enterprise value ($18.61M) does not cover net debt ($110.32M); implied debt recovery \u2248 17% of par. Residual equity is impaired \u2014 published share price is **$0.00** (call-option floor), not a negative print."
+            ],
+            "anomaly_flags": [
+              "equity_option_floor"
+            ]
+          }
+        },
+        "notes": [
+          "Base revenue growth seeded from historical rate (72.0%).",
+          "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+          "UFCF margin approximated from reported FCF / revenue (OCF \u2212 |capex|); interest in OCF means this is a levered-FCF proxy.",
+          "Latest FCF margin was -151.4%; scenarios use normalized positive margins for a going-concern DCF.",
+          "Rf 4.25% (10y heuristic) + beta 4.11 \u00d7 ERP 5.0% \u2192 r_e 24.82%.",
+          "r_d 1.76% pretax, tax 0.0% \u2192 after-tax 1.76%.",
+          "Weights E/V 76.4% / D/V 23.6% \u2192 WACC 19.37%.",
+          "DCF uses clamped WACC 16.00% (raw 19.37%) for terminal-value stability.",
+          "Cash flows labeled UFCF: projected as revenue \u00d7 UFCF margin (NOPAT+D&A\u2212Capex\u2212\u0394NWC identity)."
+        ],
+        "lease_notes": [],
+        "anomaly_warnings": [
+          "**Equity option floor (base):** unlevered DCF enterprise value ($67.80M) does not cover net debt ($110.32M); implied debt recovery \u2248 61% of par. Residual equity is impaired \u2014 published share price is **$0.00** (call-option floor), not a negative print.",
+          "**Valuation Model Anomaly Warning (bull):** implied downside -95% is extreme versus spot.",
+          "**Equity option floor (bear):** unlevered DCF enterprise value ($18.61M) does not cover net debt ($110.32M); implied debt recovery \u2248 17% of par. Residual equity is impaired \u2014 published share price is **$0.00** (call-option floor), not a negative print."
+        ],
+        "sensitivity": [
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "margin-150bps",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "base margin",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "margin+150bps",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "margin-150bps",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "base margin",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "margin+150bps",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "margin-150bps",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "base margin",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "margin+150bps",
+            "share_price": 0.0,
+            "upside_vs_spot": -1.0
+          }
+        ],
+        "wacc_build": {
+          "rf": 0.0425,
+          "erp": 0.05,
+          "beta": 4.113,
+          "cost_of_equity": 0.24815000000000004,
+          "pre_tax_cost_of_debt": 0.017582591576308985,
+          "effective_tax_rate": 0.0004846146833450888,
+          "after_tax_cost_of_debt": 0.017574070794259846,
+          "equity_weight": 0.7640347485626348,
+          "debt_weight": 0.23596525143736527,
+          "wacc": 0.16,
+          "wacc_raw": 0.19374209288956343,
+          "notes": [
+            "Rf 4.25% (10y heuristic) + beta 4.11 \u00d7 ERP 5.0% \u2192 r_e 24.82%.",
+            "r_d 1.76% pretax, tax 0.0% \u2192 after-tax 1.76%.",
+            "Weights E/V 76.4% / D/V 23.6% \u2192 WACC 19.37%.",
+            "DCF uses clamped WACC 16.00% (raw 19.37%) for terminal-value stability."
+          ]
+        }
+      },
+      "multiples": {
+        "scenarios": {
+          "bear": {
+            "share_price": 1.9389683792178474
+          },
+          "base": {
+            "share_price": 3.65412580103944
+          },
+          "bull": {
+            "share_price": 5.77172239446163
+          }
+        },
+        "ok": true
+      },
+      "price_ranges": {
+        "company_name": "Keel Infrastructure Corp.",
+        "spot_price": 3.51,
+        "dcf": {
+          "scenarios": {
+            "bear": {
+              "share_price": 0.0
+            },
+            "base": {
+              "share_price": 0.0
+            },
+            "bull": {
+              "share_price": 0.1801189974456471
+            }
+          },
+          "spot_price": 3.51,
+          "ok": true,
+          "method": "ufcf_dcf"
+        },
+        "multiples": {
+          "scenarios": {
+            "bear": {
+              "share_price": 1.9389683792178474
+            },
+            "base": {
+              "share_price": 3.65412580103944
+            },
+            "bull": {
+              "share_price": 5.77172239446163
+            }
+          },
+          "ok": true,
+          "method": "ev_ebitda"
+        }
+      },
+      "web": {
+        "queries": [
+          "Keel Infrastructure Corp. (KEEL) stock analyst price target OR consensus",
+          "Keel Infrastructure Corp. (KEEL) stock rating OR upgrade OR downgrade OR wall street",
+          "Keel Infrastructure Corp. (KEEL) guidance OR investor day OR catalyst",
+          "Keel Infrastructure Corp. (KEEL) outlook OR catalyst OR commodity OR demand drivers",
+          "Keel Infrastructure Corp. (KEEL) sector drivers OR market demand OR competitive position",
+          "Keel Infrastructure Corp. (KEEL) backlog OR contract OR refinancing OR leverage"
+        ],
+        "hit_count": 25,
+        "fetched_ok": 5,
+        "summary_mode": "rule_based"
+      },
+      "loop": {
+        "steps": [
+          {
+            "thought": "Coverage looks adequate for this pass; stopping iterative loop.",
+            "done": true,
+            "actions": [],
+            "mode": "heuristic"
+          }
+        ],
+        "max_steps": 3
+      },
+      "critique": {
+        "mode": "heuristic",
+        "issues": [
+          "Base-case implies deep downside vs spot (<-70%); confirm whether near-term FCF normalization is appropriate for this business.",
+          "Draft uses strong recommendation language; this local agent should stay descriptive, not advisory."
+        ],
+        "issue_count": 2
+      },
+      "charts": {
+        "ticker": "KEEL",
+        "charts": [
+          {
+            "id": "revenue_fcf",
+            "title": "Revenue & FCF history",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\KEEL_equity_revenue_fcf.png",
+            "filename": "KEEL_equity_revenue_fcf.png",
+            "url": "/charts/KEEL_equity_revenue_fcf.png"
+          },
+          {
+            "id": "dcf_scenarios",
+            "title": "DCF scenario prices",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\KEEL_equity_dcf_scenarios.png",
+            "filename": "KEEL_equity_dcf_scenarios.png",
+            "url": "/charts/KEEL_equity_dcf_scenarios.png"
+          },
+          {
+            "id": "base_fcf_path",
+            "title": "Base-case FCF path",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\KEEL_equity_base_fcf_path.png",
+            "filename": "KEEL_equity_base_fcf_path.png",
+            "url": "/charts/KEEL_equity_base_fcf_path.png"
+          },
+          {
+            "id": "ev_ebitda_scenarios",
+            "title": "EV/EBITDA scenario prices",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\KEEL_equity_ev_ebitda_scenarios.png",
+            "filename": "KEEL_equity_ev_ebitda_scenarios.png",
+            "url": "/charts/KEEL_equity_ev_ebitda_scenarios.png"
+          },
+          {
+            "id": "scenario_ranges",
+            "title": "Headwind/tailwind price ranges",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\KEEL_equity_scenario_ranges.png",
+            "filename": "KEEL_equity_scenario_ranges.png",
+            "url": "/charts/KEEL_equity_scenario_ranges.png"
+          },
+          {
+            "id": "peers_normalized",
+            "title": "Normalized price vs peers",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\KEEL_equity_peers_normalized.png",
+            "filename": "KEEL_equity_peers_normalized.png",
+            "url": "/charts/KEEL_equity_peers_normalized.png"
+          }
+        ],
+        "name_tag": "equity"
+      },
+      "quant_summary": {
+        "company_name": "Keel Infrastructure Corp.",
+        "price": 3.51,
+        "ratios": {
+          "roic": -0.29319313961272775,
+          "fcf_yield": -0.1601042188391459,
+          "debt_to_equity": 1.2202150345750613,
+          "operating_margin": -0.4241307419878225,
+          "fcf_per_share": -0.5619657609112748,
+          "revenue_per_share": 0.37125314949703486,
+          "ev_to_ebitda": -31.981384207966276,
+          "net_debt_to_ebitda": -1.490515051613252,
+          "funded_net_debt_to_ebitda": -1.297181538128952,
+          "interest_coverage": -16.70563248661966,
+          "effective_tax_rate": 0.0004846146833450888,
+          "dividend_yield": null
+        },
+        "options_candidates": 0
+      }
+    },
+    "error": null,
+    "thoughts": [
+      {
+        "ts": "2026-08-15T00:19:55.374069+00:00",
+        "kind": "think",
+        "message": "Job started for KEEL (equity)."
+      }
+    ]
+  },
+  "charts": [
+    "KEEL_equity_revenue_fcf.png",
+    "KEEL_equity_dcf_scenarios.png",
+    "KEEL_equity_base_fcf_path.png",
+    "KEEL_equity_ev_ebitda_scenarios.png",
+    "KEEL_equity_scenario_ranges.png",
+    "KEEL_equity_peers_normalized.png"
+  ],
+  "report_file": "KEEL_d213e216_equity.md"
+}

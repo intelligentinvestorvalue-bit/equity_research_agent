@@ -11,6 +11,12 @@ data/*.pid
 data/tunnel*
 data/ensure_online.log
 data/app.*.log
+data/gemini_web_profile/
+data/gemini_web_gems.json
+data/debug_*.png
+scratch_*.png
+scratch_*.py
+commands
 # Keep shared research packs (cloud ↔ local) under data/sync/
 !data/sync/
 !data/sync/**

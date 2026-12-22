@@ -20,7 +20,8 @@ class Job:
     goal: str = ""
     template: str = "auto"
     collaborative: bool = True
-    status: str = "queued"  # queued | planning | awaiting_approval | running | completed | failed
+    llm_provider: str = "ollama"  # ollama | google — queue/auto stays ollama
+    status: str = "queued"  # queued | planning | awaiting_approval | running | completed | failed | cancelled
     stage: str = "queued"
     message: str = ""
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
@@ -50,6 +51,10 @@ def _row_to_job(row: Any) -> Job:
     thoughts = _loads(row["thoughts_json"]) or []
     if not isinstance(thoughts, list):
         thoughts = []
+    keys = row.keys()
+    llm = "ollama"
+    if "llm_provider" in keys:
+        llm = (row["llm_provider"] or "ollama") or "ollama"
     return Job(
         id=row["id"],
         ticker=row["ticker"],
@@ -57,6 +62,7 @@ def _row_to_job(row: Any) -> Job:
         goal=row["goal"] or "",
         template=row["template"] or "auto",
         collaborative=bool(row["collaborative"]),
+        llm_provider=str(llm).lower(),
         status=row["status"],
         stage=row["stage"] or "",
         message=row["message"] or "",
@@ -102,6 +108,14 @@ class JobStore:
                 conn.execute(
                     "CREATE INDEX IF NOT EXISTS idx_jobs_created ON jobs(created_at DESC)"
                 )
+                cols = {
+                    r[1]
+                    for r in conn.execute("PRAGMA table_info(jobs)").fetchall()
+                }
+                if "llm_provider" not in cols:
+                    conn.execute(
+                        "ALTER TABLE jobs ADD COLUMN llm_provider TEXT DEFAULT 'ollama'"
+                    )
                 conn.commit()
             finally:
                 conn.close()
@@ -113,7 +127,10 @@ class JobStore:
         goal: str = "",
         collaborative: bool = True,
         template: str = "auto",
+        llm_provider: str = "ollama",
     ) -> Job:
+        from src.llm_providers import normalize_provider
+
         job = Job(
             id=str(uuid.uuid4()),
             ticker=ticker.upper(),
@@ -121,6 +138,7 @@ class JobStore:
             goal=goal or "",
             template=template or "auto",
             collaborative=collaborative,
+            llm_provider=normalize_provider(llm_provider),
         )
         with self._lock:
             conn = connect()
@@ -128,10 +146,10 @@ class JobStore:
                 conn.execute(
                     """
                     INSERT INTO jobs (
-                        id, ticker, mode, goal, template, collaborative,
+                        id, ticker, mode, goal, template, collaborative, llm_provider,
                         status, stage, message, created_at, finished_at,
                         plan_json, result_json, error, thoughts_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         job.id,
@@ -140,6 +158,7 @@ class JobStore:
                         job.goal,
                         job.template,
                         1 if job.collaborative else 0,
+                        job.llm_provider,
                         job.status,
                         job.stage,
                         job.message,
@@ -158,22 +177,27 @@ class JobStore:
 
     def upsert(self, job: Job) -> None:
         """Insert or fully replace a job row (used by cloud/local sync import)."""
+        from src.llm_providers import normalize_provider
+
+        llm = normalize_provider(getattr(job, "llm_provider", None) or "ollama")
+        job.llm_provider = llm
         with self._lock:
             conn = connect()
             try:
                 conn.execute(
                     """
                     INSERT INTO jobs (
-                        id, ticker, mode, goal, template, collaborative,
+                        id, ticker, mode, goal, template, collaborative, llm_provider,
                         status, stage, message, created_at, finished_at,
                         plan_json, result_json, error, thoughts_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(id) DO UPDATE SET
                         ticker=excluded.ticker,
                         mode=excluded.mode,
                         goal=excluded.goal,
                         template=excluded.template,
                         collaborative=excluded.collaborative,
+                        llm_provider=excluded.llm_provider,
                         status=excluded.status,
                         stage=excluded.stage,
                         message=excluded.message,
@@ -191,6 +215,7 @@ class JobStore:
                         job.goal,
                         job.template,
                         1 if job.collaborative else 0,
+                        llm,
                         job.status,
                         job.stage,
                         job.message,
@@ -224,6 +249,7 @@ class JobStore:
             "goal",
             "template",
             "collaborative",
+            "llm_provider",
             "status",
             "stage",
             "message",
@@ -250,6 +276,11 @@ class JobStore:
             elif k == "collaborative":
                 cols.append("collaborative = ?")
                 vals.append(1 if v else 0)
+            elif k == "llm_provider":
+                from src.llm_providers import normalize_provider
+
+                cols.append("llm_provider = ?")
+                vals.append(normalize_provider(v))
             else:
                 cols.append(f"{k} = ?")
                 vals.append(v)
@@ -324,5 +355,17 @@ class JobStore:
             finally:
                 conn.close()
 
+    def delete(self, job_id: str) -> bool:
+        """Permanently delete a job record from the database."""
+        with self._lock:
+            conn = connect()
+            try:
+                cur = conn.execute("DELETE FROM jobs WHERE id = ?", (job_id,))
+                conn.commit()
+                return cur.rowcount > 0
+            finally:
+                conn.close()
+
 
 job_store = JobStore()
+

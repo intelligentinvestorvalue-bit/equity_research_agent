@@ -1,0 +1,1200 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-08-15T02:05:52.780414+00:00",
+  "job": {
+    "id": "5849648f-46fc-45bf-9849-ddc232d0958c",
+    "ticker": "MDTR",
+    "mode": "deep",
+    "goal": "",
+    "template": "equity",
+    "collaborative": false,
+    "llm_provider": "google",
+    "status": "completed",
+    "stage": "done",
+    "message": "Complete",
+    "created_at": "2026-08-15T02:04:21.775714+00:00",
+    "finished_at": "2026-08-15T02:05:52.763456+00:00",
+    "plan": {
+      "ticker": "MDTR",
+      "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+      "mode": "deep",
+      "template": "equity",
+      "sections": [
+        {
+          "id": "fundamentals",
+          "title": "(1) Snapshot, KPIs & capital structure",
+          "enabled": true,
+          "tools": [
+            "get_fundamentals"
+          ],
+          "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+          "queries": []
+        },
+        {
+          "id": "multiples",
+          "title": "(2) EV/EBITDA priced-in scenarios",
+          "enabled": true,
+          "tools": [
+            "run_ev_ebitda"
+          ],
+          "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+          "queries": []
+        },
+        {
+          "id": "valuation",
+          "title": "(3) DCF cross-check",
+          "enabled": true,
+          "tools": [
+            "run_dcf"
+          ],
+          "notes": "FCF DCF as second valuation lens vs multiples",
+          "queries": []
+        },
+        {
+          "id": "peers",
+          "title": "(4) Peer & factor comps",
+          "enabled": true,
+          "tools": [
+            "get_peer_comps"
+          ],
+          "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+          "queries": []
+        },
+        {
+          "id": "earnings",
+          "title": "(5) Earnings & surprise history",
+          "enabled": true,
+          "tools": [
+            "get_earnings"
+          ],
+          "notes": "EPS estimate vs actual vs 1-day move when available",
+          "queries": []
+        },
+        {
+          "id": "web_analysts",
+          "title": "(6a) Street / narrative web",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Analyst targets, thesis debates, guidance headlines",
+          "queries": [
+            "stock analyst price target OR consensus",
+            "stock rating OR upgrade OR downgrade OR wall street",
+            "guidance OR investor day OR catalyst"
+          ]
+        },
+        {
+          "id": "web_drivers",
+          "title": "(6b) Drivers & proxies",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+          "queries": [
+            "outlook OR catalyst OR commodity OR demand drivers",
+            "sector drivers OR market demand OR competitive position",
+            "backlog OR contract OR refinancing OR leverage"
+          ]
+        },
+        {
+          "id": "sec_fetch",
+          "title": "(7a) SEC 10-K intake",
+          "enabled": true,
+          "tools": [
+            "fetch_10k"
+          ],
+          "notes": "Latest 10-K for business, risks, and MD&A",
+          "queries": []
+        },
+        {
+          "id": "recent_filings",
+          "title": "(7b) Recent 10-Q / 8-K headlines",
+          "enabled": true,
+          "tools": [
+            "fetch_recent_filings"
+          ],
+          "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+          "queries": []
+        },
+        {
+          "id": "business",
+          "title": "(7c) Business overview (Item 1)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1"
+          ],
+          "notes": "Company setup & business model from 10-K Item 1",
+          "queries": []
+        },
+        {
+          "id": "risks",
+          "title": "(7d) Risk factors (Item 1A)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1a"
+          ],
+          "notes": "Falsification inputs from filing risks",
+          "queries": []
+        },
+        {
+          "id": "mda",
+          "title": "(7e) MD&A (Item 7)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_7"
+          ],
+          "notes": "Guidance cues and operating commentary",
+          "queries": []
+        },
+        {
+          "id": "associate",
+          "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+          "enabled": true,
+          "tools": [
+            "analyze_associate"
+          ],
+          "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+          "queries": []
+        },
+        {
+          "id": "scenario_ranges",
+          "title": "(7f) Headwind / tailwind price ranges",
+          "enabled": true,
+          "tools": [
+            "build_scenario_ranges"
+          ],
+          "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+          "queries": []
+        },
+        {
+          "id": "altman",
+          "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+          "enabled": true,
+          "tools": [
+            "run_altman_z"
+          ],
+          "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+          "queries": []
+        },
+        {
+          "id": "drivers",
+          "title": "(8) Quarterly driver correlations",
+          "enabled": true,
+          "tools": [
+            "analyze_drivers"
+          ],
+          "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+          "queries": []
+        },
+        {
+          "id": "memo",
+          "title": "(9) MD equity-analyst note",
+          "enabled": true,
+          "tools": [
+            "draft_memo_sections"
+          ],
+          "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+          "queries": []
+        }
+      ],
+      "constraints": {
+        "max_steps": 12,
+        "max_sources": 40,
+        "mode": "deep"
+      },
+      "planner_mode": "template",
+      "summary_markdown": "# Research plan \u2014 MDTR\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 8.0%, FCF margin 5.0%, WACC 9.2%\n- Bull: growth 15.0%, FCF margin 8.0%, WACC 8.2%\n- Bear: growth 1.0%, FCF margin 3.0%, WACC 11.2%\n\n## EV/EBITDA assumptions\n- Base: EBITDA None, multiple 8.0x\n- Bull: EBITDA None, multiple 10.0x\n- Bear: EBITDA None, multiple 5.0x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+      "assumptions": {
+        "method": "revenue_fcf_dcf",
+        "explicit_years": 5,
+        "base": {
+          "label": "base",
+          "revenue_growth": 0.08,
+          "fcf_margin": 0.05,
+          "wacc": 0.0925,
+          "terminal_growth": 0.025,
+          "explicit_years": 5
+        },
+        "bull": {
+          "label": "bull",
+          "revenue_growth": 0.15000000000000002,
+          "fcf_margin": 0.08,
+          "wacc": 0.0825,
+          "terminal_growth": 0.03,
+          "explicit_years": 5
+        },
+        "bear": {
+          "label": "bear",
+          "revenue_growth": 0.009999999999999995,
+          "fcf_margin": 0.030000000000000002,
+          "wacc": 0.1125,
+          "terminal_growth": 0.015,
+          "explicit_years": 5
+        },
+        "notes": [
+          "No revenue growth history; defaulted base growth to 8%.",
+          "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+          "No FCF/revenue; defaulted UFCF margin to 5%.",
+          "Missing/invalid revenue \u2014 DCF may be unreliable.",
+          "Missing shares outstanding \u2014 cannot compute per-share value.",
+          "Rf 4.25% (10y heuristic) + beta 1.00 \u00d7 ERP 5.0% \u2192 r_e 9.25%.",
+          "r_d 5.50% pretax, tax 21.0% \u2192 after-tax 4.35%.",
+          "Weights E/V 100.0% / D/V 0.0% \u2192 WACC 9.25%."
+        ],
+        "seed_revenue": null,
+        "seed_fcf": null,
+        "seed_shares": null,
+        "seed_net_debt": 0.0,
+        "user_edited": false
+      },
+      "multiples": {
+        "method": "unavailable",
+        "metric_label": "n/a",
+        "base": {
+          "label": "base",
+          "ebitda": null,
+          "multiple": 8.0
+        },
+        "bull": {
+          "label": "bull",
+          "ebitda": null,
+          "multiple": 10.0
+        },
+        "bear": {
+          "label": "bear",
+          "ebitda": null,
+          "multiple": 5.0
+        },
+        "notes": [
+          "EBITDA/revenue/book unavailable \u2014 cannot form priced-in multiples without inventing metrics."
+        ],
+        "seed_ebitda": null,
+        "seed_multiple": null,
+        "seed_net_debt": 0.0,
+        "seed_shares": null,
+        "user_edited": false
+      }
+    },
+    "result": {
+      "ticker": "MDTR",
+      "mode": "deep",
+      "generated_at": "2026-08-15T02:04:22.848918+00:00",
+      "financials_path": "C:\\DevWork\\equity_research_agent\\output\\MDTR_financials.json",
+      "report_path": "C:\\DevWork\\equity_research_agent\\output\\MDTR_analysis_report.md",
+      "report_markdown": "# MDTR \u2014 Planned Research Report\n\n> Not investment advice. Local research draft only.\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Plan executed\n\n- **(1) Snapshot, KPIs & capital structure** (`fundamentals`): get_fundamentals\n  - Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n- **(2) EV/EBITDA priced-in scenarios** (`multiples`): run_ev_ebitda\n  - Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n- **(3) DCF cross-check** (`valuation`): run_dcf\n  - FCF DCF as second valuation lens vs multiples\n- **(4) Peer & factor comps** (`peers`): get_peer_comps\n  - Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n- **(5) Earnings & surprise history** (`earnings`): get_earnings\n  - EPS estimate vs actual vs 1-day move when available\n- **(6a) Street / narrative web** (`web_analysts`): search_web\n  - Analyst targets, thesis debates, guidance headlines\n- **(6b) Drivers & proxies** (`web_drivers`): search_web\n  - Operating KPIs, contracts, refinancing, sector drivers\n- **(7a) SEC 10-K intake** (`sec_fetch`): fetch_10k\n  - Latest 10-K for business, risks, and MD&A\n- **(7b) Recent 10-Q / 8-K headlines** (`recent_filings`): fetch_recent_filings\n  - Catalyst calendar inputs \u2014 meta only, not full parse\n- **(7c) Business overview (Item 1)** (`business`): summarize_item_1\n  - Company setup & business model from 10-K Item 1\n- **(7d) Risk factors (Item 1A)** (`risks`): summarize_item_1a\n  - Falsification inputs from filing risks\n- **(7e) MD&A (Item 7)** (`mda`): summarize_item_7\n  - Guidance cues and operating commentary\n- **(7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`): analyze_associate\n  - Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n- **(7f) Headwind / tailwind price ranges** (`scenario_ranges`): build_scenario_ranges\n  - Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n- **(7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`): run_altman_z\n  - Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n- **(8) Quarterly driver correlations** (`drivers`): analyze_drivers\n  - Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n- **(9) MD equity-analyst note** (`memo`): draft_memo_sections\n  - Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Fundamentals [S1]\n- Company: None\n- Sector / industry: \u2014 / \u2014\n- Price: None\n- 52-week range: \u2014 \u2013 \u2014\n- Market cap: \u2014\n- Enterprise value: \u2014\n- Shares outstanding: \u2014\n- Beta: \u2014\n- Book equity: \u2014\n- Revenue (latest): \u2014\n- EBITDA (latest): \u2014\n- Free cash flow (latest): \u2014\n- Operating income: \u2014\n- Operating margin: \u2014\n- EV / EBITDA: \u2014\n- ROIC: \u2014\n- FCF yield: \u2014\n- Debt / Equity: \u2014\n- FCF / share: \u2014\n- Revenue / share: \u2014\n\n### Capital structure\n- Cash: \u2014\n- Short-term debt: \u2014\n- Long-term debt: \u2014\n- Total debt (reported, may include leases): \u2014\n- Funded financial debt (bonds/bank): \u2014\n- Lease liabilities (ASC 842 / capital leases): \u2014\n- Net debt (total \u2212 cash): \u2014\n- Funded net debt (funded \u2212 cash): \u2014\n- Net debt / EBITDA (reported): \u2014\n- Funded net debt / EBITDA: \u2014\n- Working capital: \u2014\n- Total assets: \u2014\n- Total liabilities: \u2014\n- Retained earnings: \u2014\n- Current ratio: \u2014\n\n### Growth\n- Revenue CAGR: \u2014\n- FCF CAGR: \u2014\n- Latest revenue YoY: \u2014\n- Latest FCF YoY: \u2014\n\n## Charts\n\n### Normalized price vs peers\n![Normalized price vs peers](/charts/MDTR_equity_peers_normalized.png)\n\n## DCF valuation (base / bull / bear) [S36]\n\n> UFCF DCF: NOPAT + D&A \u2212 Capex \u2212 \u0394NWC (\u0394NWC = 0 if unobserved). EV \u2192 equity bridge is explicit. Impaired equity uses a $0 option floor. Not investment advice; assumptions are editable heuristics.\n\n- **Error:** Cannot run DCF without positive base revenue.\n- **Error:** Cannot run DCF without shares outstanding.\n\n## Valuation \u2014 multiples unavailable\n\n> Could not form EV/EBITDA, EV/Sales, or P/B scenarios without inventing metrics.\n\n- EBITDA/revenue/book unavailable \u2014 cannot form priced-in multiples without inventing metrics.\n\n## Scenario price ranges (headwinds & tailwinds) [S28]\n\n> Medium-term (18\u201336 months (medium / medium-long term)) driver \u2192 EV/EBITDA bridge. Distinct from the FCF DCF path. Not investment advice.\n\n- Anchor multiple: 8.0x (driver_ev_ebitda_bridge)\n- Driver extraction: `rules`\n\n### Headwinds (bear-case fuel)\n\n- **Balance-sheet / refinancing pressure** \u2014 sector=None industry=None revenue=None ebitda=None fcf=None net_debt=None nd_ebitda=None target=None rec=None _(source: fundamentals)_\n\n### Tailwinds (bull-case fuel)\n\n- **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors [Web SEC Fallback] - 10-K Annual Report May 2020.Summary Of Significant Accounting Policies - Revenues (Details). - [HIT] Mediterranean Towers Ltd Stock  _(source: item_1a)_\n- **Margin expansion / cost takeout** \u2014 ### Item 1 \u2014 Business [Web SEC Fallback] - | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr?countrycode=jo View real-time MDTR stock price and news, along with i _(source: item_1)_\n- **Multiple re-rating / Street upgrades** \u2014 Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and do _(source: web)_\n- **Growth / execution upside** \u2014 Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Financ _(source: web_page)_\n\n### Price ranges by case\n\n| Case | Prob. | Metric vs TTM | Multiple | Price low | Mid | High | Upside vs spot |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| bear | 0.18 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | Missing positive EBITDA and revenue \u2014 cannot price scenarios; Missing shares outstanding |\n| base | 0.44 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | Missing positive EBITDA and revenue \u2014 cannot price scenarios; Missing shares outstanding |\n| bull | 0.38 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | Missing positive EBITDA and revenue \u2014 cannot price scenarios; Missing shares outstanding |\n\n#### Bear \u2014 headwinds dominate\n\nHeadwinds bite: weaker operating trajectory and multiple compression. Equity duration shrinks if cash generation fails to offset leverage / competitive pressure.\n\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=None industry=None revenue=None ebitda=None fcf=None net_debt=None nd_ebitda=None target=None rec=None\n\n#### Base \u2014 mixed execution\n\nBalanced path: some tailwinds offset headwinds. Operating scale roughly holds with modest repair/normalization; valuation stays near the current EV/EBITDA anchor.\n\n- Driver: **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors [Web SEC Fallback] - 10-K Annual Report May 2020.Summary Of Significant Accounting Policies - Revenues (Details). - [HIT] Mediterrane\n- Driver: **Margin expansion / cost takeout** \u2014 ### Item 1 \u2014 Business [Web SEC Fallback] - | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr?countrycode=jo View real-time MDTR stock price an\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=None industry=None revenue=None ebitda=None fcf=None net_debt=None nd_ebitda=None target=None rec=None\n\n#### Bull \u2014 tailwinds dominate\n\nTailwinds compound: operating improvement plus a re-rating toward peer or recovery multiples as balance-sheet and growth narratives improve.\n\n- Driver: **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors [Web SEC Fallback] - 10-K Annual Report May 2020.Summary Of Significant Accounting Policies - Revenues (Details). - [HIT] Mediterrane\n- Driver: **Margin expansion / cost takeout** \u2014 ### Item 1 \u2014 Business [Web SEC Fallback] - | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr?countrycode=jo View real-time MDTR stock price an\n- Driver: **Multiple re-rating / Street upgrades** \u2014 Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, \n- Driver: **Growth / execution upside** \u2014 Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Fore\n\n### Method notes\n\n- Item 1A risks weighted toward headwinds.\n- Current ev_ebitda multiple missing; anchored at 8.0x.\n- Peer EV/EBITDA band 7.7x\u201315.2x (median 11.9x) informs multiple ranges.\n- Mapping follows Gemini/Perplexity-style scenario memos: qualitative drivers \u2192 operating metric & multiple paths \u2192 share-price ranges over a medium-term horizon.\n\n### Errors\n\n- Missing positive EBITDA and revenue \u2014 cannot price scenarios\n- Missing shares outstanding\n\n## Altman Z-score (medium-term bankruptcy risk) [S29]\n\n**Ticker:** MDTR\n**Primary model:** `classic`\n**Z-score:** **\u2014** \u2014 Insufficient data\n\n### Medium-term read (18\u201336 months)\n\nCould not score medium-term bankruptcy risk \u2014 missing balance-sheet inputs.\n\n### Model scores\n\n| Model | Score | Zone guide |\n| --- | ---: | --- |\n| Classic public Z | \u2014 | >2.99 safe \u00b7 1.81\u20132.99 grey \u00b7 <1.81 distress |\n| Non-manufacturer Z'' | \u2014 | >2.60 safe \u00b7 1.10\u20132.60 grey \u00b7 <1.10 distress |\n\n### Inputs (latest statements / market)\n\n| Item | Value |\n| --- | ---: |\n| Total assets | \u2014 |\n| Total liabilities | \u2014 |\n| Working capital | \u2014 |\n| Current assets | \u2014 |\n| Current liabilities | \u2014 |\n| Retained earnings | \u2014 |\n| EBIT / operating income | \u2014 |\n| Sales / revenue | \u2014 |\n| Market value of equity | \u2014 |\n| Book equity | \u2014 |\n\n### Ratio components\n\n| Component | Definition | Value |\n| --- | --- | ---: |\n| X1 | Working capital / Total assets | \u2014 |\n| X2 | Retained earnings / Total assets | \u2014 |\n| X3 | EBIT / Total assets | \u2014 |\n| X4 | Market equity / Total liabilities | \u2014 |\n| X4b | Book equity / Total liabilities (Z'') | \u2014 |\n| X5 | Sales / Total assets | \u2014 |\n\n### Formulas\n\n- Classic Z = `1.2\u00b7X1 + 1.4\u00b7X2 + 3.3\u00b7X3 + 0.6\u00b7X4 + 1.0\u00b7X5`\n- Z'' = `6.56\u00b7X1 + 3.26\u00b7X2 + 6.72\u00b7X3 + 1.05\u00b7X4b`\n\n**Missing inputs:** total_assets, total_liabilities, working_capital, retained_earnings, ebit, sales\n\n**Data gaps / errors:**\n- total_assets missing or zero \u2014 cannot compute Z ratios\n- total_liabilities missing or zero \u2014 cannot compute X4\n- Classic Z incomplete \u2014 missing x1_wc_ta, x2_re_ta, x3_ebit_ta, x4_mve_tl, x5_sales_ta\n\n- _Altman Z is a statistical screen from historical samples \u2014 not a forecast or credit rating._\n- _Use alongside liquidity, covenants, and refinancing calendar over an 18\u201336 month horizon._\n- _Primary screen uses classic public Altman Z (manufacturing-oriented sample)._\n\n_Not investment advice. Altman thresholds are historical; banks/REITs/financials are poorly suited to these models._\n\n## Peer & factor comps\n\n- Sector / industry: \u2014 / \u2014\n- Peers: MAS, AOS, ALLE, LII, SPB, FBIN\n\n| Ticker | Company | EV/EBITDA | P/E | FCF yield | ND/EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| MDTR | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |\n| MAS | Masco Corporation | 11.9x | 15.9x | 6.1% | 2.0x | 5862.5% |\n| AOS | A.O. Smith Corporation | 11.4x | 15.2x | 5.7% | 0.6x | 27.1% |\n| ALLE | Allegion plc | 15.2x | 16.9x | 3.5% | 1.8x | 33.7% |\n| LII | Lennox International, Inc. | 14.1x | 16.0x | 1.9% | 1.7x | 71.8% |\n| SPB | Spectrum Brands Holdings, In | 7.7x | 16.0x | 13.2% | 1.4x | 4.5% |\n| FBIN | Fortune Brands Innovations,  | 9.9x | 13.8x | 6.3% | 3.1x | 6.4% |\n| **Peer median** | | 11.6x | 16.0x | 5.9% | 1.7x | 30.4% |\n\n- No industry peer map match; using default peer basket to populate comps.\n\n_Price returns are price-only (dividends ignored). Peer set is heuristic, not a formal comps universe._\n\n## Earnings, guidance & revision catalysts\n\n_No earnings surprise history available from yfinance._\n\n- No earnings dates available from yfinance\n\n## Recent SEC filings (10-Q / 8-K)\n\n**Error:** CIK not found for ticker MDTR\n\n## Key driver analysis (quarterly)\n\nInsufficient historical quarterly data to establish statistically significant factor correlations.\n\n## 1. Executive Summary & Investment Recommendation\n\n**Recommendation**: NEUTRAL\n**12-Month Target Price**: \u2014 (Methodology: Blended weighting of DCF, Multiple Comps, and Asset/Run-Rate Multiples)\n**Target Price Spread**: Base \u2014, Bull \u2014, Bear \u2014 vs. Spot (\u2014)\n\n- **Pillar 1 \u2014 cash generation:** revenue \u2014, FCF \u2014, FCF yield \u2014, ROIC N/A.\n- **Pillar 2 \u2014 leverage mix:** funded ND \u2014 (\u2014 EBITDA) vs reported ND \u2014 (\u2014) with leases \u2014.\n- **Pillar 3 \u2014 operating trajectory:** Rev YoY \u2014, op. margin \u2014.\n\n## 2. Variant Perception & Street Consensus Debate\n\n- **Street Consensus View:** rec=\u2014, mean target=\u2014. Sparse targets are not a full Street model.\n- **Variant Thesis:** (1) funded-vs-lease split can re-rate equity if the market capitalizes ASC 842 as funded debt; (2) UFCF DCF vs levered FCF; (3) peer-median EV/EBITDA vs the name's print.\n- **The Inflection Trigger:** funded ND/EBITDA path and whether FCF covers capex plus funded-debt service.\n\n## 3. Segment Operating Teardown & Revenue Forensics\n\n| Segment / Business Line | Key Revenue Engines / Products | Revenue Share (%) | Operating Margin (%) | Core Operational Drivers |\n| :--- | :--- | :--- | :--- | :--- |\n| Consolidated operations | \u2014 | 100.0% | \u2014 | \u2014 |\n| **Total / Consolidated** | \u2014 | **100.0%** | **\u2014** | \u2014 |\n\n## Segment breakdown & revenue mix\n\n- - 2026), 35% below its 10Y median of 0.95.The current ratio can give a sense of the efficiency of a company's operating cycle or its ability to turn its product into cash.\n- _Source tag: **[Web SEC Fallback]** \u2014 synthesized from public web results after local Item extraction failed; verify against EDGAR before relying on wording._  TRANSCRIPTS / GUIDANCE WEB:\n\n## Recent operational dynamics\n\n- Not disclosed in extracts.\n\n## Balance sheet forensics & refinancing\n\n- Not disclosed in extracts.\n\n## Guidance evolution & sentiment\n\n- Not disclosed in extracts at a period-by-period level; use earnings calendar and MD&A.\n\n- **Margin mechanics / channel mix:** Not disclosed in structured feed unless MD&A extract below states it. Company-level ROIC N/A.\n\n## 4. Balance Sheet, Credit Durability & Capital Allocation\n\n| Capital Structure Element | Amount ($M / $B) | % of Total EV | Notes & Interest Profile |\n| :--- | :--- | :--- | :--- |\n| Cash & Cash Equivalents | \u2014 | N/A | Unrestricted liquidity |\n| Funded Financial Debt | \u2014 | N/A | Senior notes & credit facilities |\n| ASC 842 Lease Liabilities | \u2014 | N/A | Capitalized operating leases |\n| **Total Debt Stack** | **$0** | **N/A** | \u2014 |\n| **Funded Net Debt / Reported Net Debt** | **\u2014 / \u2014** | \u2014 | **N/A / N/A EBITDA** |\n\n- Cash & Equivalents: \u2014\n- Funded Financial Debt (senior notes / credit facilities): \u2014\n- ASC 842 Lease Liabilities: \u2014\n- Net Debt / EBITDA (Reported vs Funded): \u2014 vs \u2014\n- Interest coverage (EBIT / interest): Not disclosed\n- Liquidity runway: Not disclosed\n- Cash-burn / adaptive note: Trailing EBITDA/FCF not flagged as cash-burning on this pass.\n- Debt maturity wall (1\u20135 years): Not disclosed in structured feed.\n- Dividend yield: \u2014; buybacks: Not disclosed.\n- Altman Z: not computed this pass.\n\n## 5. Integrated Valuation & Scenario Blueprint\n\n- **Cost of capital:** Not disclosed\n\n| Metric | Bear Case | Base Case | Bull Case |\n| :--- | :--- | :--- | :--- |\n| Operating Metric Anchor | \u2014 | \u2014 | \u2014 |\n| Target Multiple / WACC | \u2014 / \u2014 | \u2014 / \u2014 | \u2014 / \u2014 |\n| Implied Enterprise Value | \u2014 | \u2014 | \u2014 |\n| Less: Net Debt & Leases | \u2014 | \u2014 | \u2014 |\n| **Target Share Price** | **\u2014** | **\u2014** | **\u2014** |\n| **Implied Upside / Downside** | **N/A** | **N/A** | **N/A** |\n\n\n**Institutional Peer Comps Matrix**\n\n| Ticker | Company Name | EV / Sales | EV / EBITDA | P / E | ND / EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| MDTR | \u2014 | N/A | N/A | N/A | N/A | N/A |\n| MAS | Masco Corporation | 2.3x | 11.9x | 15.9x | 2.0x | 58.6% |\n| AOS | A.O. Smith Corporation | 2.4x | 11.4x | 15.2x | 0.6x | 27.1% |\n| ALLE | Allegion plc | 3.7x | 15.2x | 16.9x | 1.8x | 33.7% |\n| LII | Lennox International, Inc. | 3.1x | 14.1x | 16.0x | 1.7x | 71.8% |\n| SPB | Spectrum Brands Holdings, In | 0.9x | 7.7x | 16.0x | 1.4x | 4.5% |\n| FBIN | Fortune Brands Innovations,  | 1.9x | 9.9x | 13.8x | 3.1x | 6.4% |\n| Peer Median | \u2014 | 2.3x | 11.6x | 16.0x | 1.7x | 30.4% |\n\n| Top-Line Growth \\ UFCF Margin | Margin -150 bps | Base Margin | Margin +150 bps |\n| :--- | :--- | :--- | :--- |\n| **Lower Growth Path** | \u2014 (N/A) | \u2014 (N/A) | \u2014 (N/A) |\n| **Base Growth Path** | \u2014 (N/A) | **\u2014 (N/A)** | \u2014 (N/A) |\n| **Higher Growth Path** | \u2014 (N/A) | \u2014 (N/A) | \u2014 (N/A) |\n\n## 6. Catalyst Roadmap & Thesis Falsification Criteria\n\n| Date / Window | Event / Filing | Expected Focus & Key Metric to Monitor |\n| :--- | :--- | :--- |\n| unconfirmed | Earnings | Next print from calendar |\n\n- Peer tape: MAS, AOS, ALLE, LII, SPB, FBIN.\n\n**Thesis Falsifiers (Kill Switches)**\n\n- *Kill Switch 1 (Liquidity / Cash Burn)*: Cash runway below six months at trailing FCF burn, or a primary raise that dilutes shares >15% without a contracted capacity offset. Current cash \u2014.\n- *Kill Switch 2 (Execution / Contract Failure)*: Contracted pipeline, lease, or MW energization slips more than two quarters vs the last disclosed timetable.\n- *Kill Switch 3 (Unit Cost / Margin Break)*: Company-level operating margin break vs last reported print (\u2014) without a disclosed price/mix or unit-cost offset.\n- *Credit overlay*: Funded ND/EBITDA sustained above \u2014 without EBITDA growth (or >4.0x if funded print was lower).\n\n_Source limits: yfinance + SEC extracts + public web. Heuristic peers. Local draft \u2014 not investment advice._\n\n## Early proxy tracker\n\n| Proxy | Why it matters | Current signal | Source |\n| --- | --- | --- | --- |\n| Guidance / outlook | Forward cash/earnings path | Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right column T | Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance |\n\n_Proxies are heuristic extractions from public web/SEC context; verify against primary filings._\n\n## Catalyst calendar\n\n| Window | Catalyst | Notes |\n|---|---|---|\n| Near term | Monitor filings & earnings | No dated catalysts extracted |\n\n## Web research \u2014 web_analysts\n\n- Queries: MDTR (MDTR) stock analyst price target OR consensus, MDTR (MDTR) stock rating OR upgrade OR downgrade OR wall street, MDTR (MDTR) guidance OR investor day OR catalyst\n- Unique hits: 7\n- Pages fetched: 1/3\n\n### Web synthesis \u2014 web_analysts\n- (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.\n- [HIT] Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live | www.investing.com | https://www.investing.com/equities/mediteranean-ltd View the MDTR premarket stock price ahead of the market session or assess the after hours quote.\n- | MarketWatch | www.marketwatch.com | https://www.marketwatch.com/investing/stock/mdtr?countryCode=IL MDTR | Complete Mediterranean Towers Ltd.\n\n### Sources found\n- [Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance](https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/)\n  - See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.\n- [Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live](https://www.investing.com/equities/mediteranean-ltd)\n  - View the MDTR premarket stock price ahead of the market session or assess the after hours quote. Monitor the latest movements within the Mediterranean Towers\u2026\n- [MDTR Stock | Mediterranean Towers Ltd. Price... - TipRanks.com](https://www.tipranks.com/stocks/il:mdtr)\n  - Track MDTR Stock with real-time price updates, overview, analysis, insider insights, and Smart Score ratings.Price Target UpsideN/A. Rating ConsensusN/A. Num\u2026\n- [MDTR Stock Price and Chart \u2014 TASE:MDTR \u2014 TradingView](https://www.tradingview.com/symbols/TASE-MDTR/)\n  - View more price dynamics on MDTR chart. See other stocks reaching their highest and lowest prices.\n- [MDTR Stock Price | Mediterranean Towers Ltd. Stock... | MarketWatch](https://www.marketwatch.com/investing/stock/mdtr?countryCode=IL)\n  - MDTR | Complete Mediterranean Towers Ltd. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.\n- [Mediterranean Tourism & Investment Co. Advanced Charts | MDTR](https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countrycode=jo)\n  - View MDTR historical stock data and compare to other stocks, and exchanges.\n- [Mediterranean Tourism Investment Co (AMM:MDTR)... | GuruFocus](https://www.gurufocus.com/stock/JO0030/summary)\n  - GuruFocus detected 5 Medium warning signs with MDTR. Try a 7-Day Free Trial to check it out. Trade In: VolumeThe 52 week high of AMM:MDTR is JOD1.97 and 52 w\u2026\n\n### Search warnings\n- news:MDTR (MDTR) stock analyst price target OR consensus: No results found.\n- news:MDTR (MDTR) stock rating OR upgrade OR downgrade OR wall street: No results found.\n- news:MDTR (MDTR) guidance OR investor day OR catalyst: No results found.\n\n## Web research \u2014 web_drivers\n\n- Queries: MDTR (MDTR) outlook OR catalyst OR commodity OR demand drivers, MDTR (MDTR) sector drivers OR market demand OR competitive position, MDTR (MDTR) backlog OR contract OR refinancing OR leverage\n- Unique hits: 8\n- Pages fetched: 1/3\n\n### Web synthesis \u2014 web_drivers\n- [HIT] Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live | www.investing.com | https://www.investing.com/equities/mediteranean-ltd View the MDTR premarket stock price ahead of the market session or assess the after hours quote.\n- (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.\n- Advanced Charts | MDTR | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countrycode=jo View MDTR historical stock data and compare to other stocks, and exchanges.\n\n### Sources found\n- [Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live](https://www.investing.com/equities/mediteranean-ltd)\n  - View the MDTR premarket stock price ahead of the market session or assess the after hours quote. Monitor the latest movements within the Mediterranean Towers\u2026\n- [Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance](https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/)\n  - See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.\n- [Mediterranean Tourism & Investment Co. Advanced Charts | MDTR](https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countrycode=jo)\n  - View MDTR historical stock data and compare to other stocks, and exchanges.\n- [MDTR Stock | Mediterranean Towers Ltd. Price, Quote... - TipRanks.com](https://www.tipranks.com/stocks/il:mdtr)\n  - Track MDTR Stock with real-time price updates, overview, analysis, insider insights, and Smart Score ratings. Get Mediterranean Towers Ltd. news, earnings, a\u2026\n- [Mediterranean Tourism Investment Co (AMM:MDTR)... | GuruFocus](https://www.gurufocus.com/stock/JO0030/summary)\n  - Traded in other countries / regions. MDTR.Jordan. IPO Date.The current price of AMM:MDTR is JOD1.92.\n- [MDTR Stock Price and Chart \u2014 TASE:MDTR \u2014 TradingView \u2014 India](https://in.tradingview.com/symbols/TASE-MDTR/)\n  - View live Mediterranean Towers Ltd. chart to track its stock's price action. Find market predictions, MDTR financials and market news.\n- [PNC Bank v. MDTR, LLC, 243 So. 3d 456 (Fla. 5th DCA 2018) - FLexlaw](https://flexlaw.co/case/290995/2018-pnc-bank-v-mdtr-llc-243-so-3d-456)\n  - While the deed purported to assign MDTR the right to defend against foreclosure proceedings, nothing in the deed assigned MDTR an interest in the note or mor\u2026\n- [AMM:MDTR Current Ratio: 0.62 \u2014 35% Below Median](https://www.gurufocus.com/term/current-ratio/AMM:MDTR)\n  - Mediterranean Tourism Investment Co (AMM:MDTR) Current Ratio Explanation. The current ratio can give a sense of the efficiency of a company's operating cycle\u2026\n\n### Search warnings\n- news:MDTR (MDTR) outlook OR catalyst OR commodity OR demand drivers: No results found.\n- news:MDTR (MDTR) sector drivers OR market demand OR competitive position: No results found.\n- news:MDTR (MDTR) backlog OR contract OR refinancing OR leverage: No results found.\n\n## SEC filing [S23]\n- Filing: 10-K dated \u2014 for \u2014\n- Accession: \u2014\n- Local extraction: failed or incomplete (Item 1: 0 chars; Item 1A: 0 chars; Item 7: 0 chars)\n\n- Note: one or more Item sections were empty locally; qualitative blocks may use **[Web SEC Fallback]** synthesis tagged as such.\n\n## Run warnings\n\n- ev_ebitda: No suitable operating metric for multiples (EBITDA/revenue/book missing).\n- dcf: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- sec: CIK not found for ticker MDTR\n- scenarios: Missing positive EBITDA and revenue \u2014 cannot price scenarios; Missing shares outstanding\n- altman: total_assets missing or zero \u2014 cannot compute Z ratios; total_liabilities missing or zero \u2014 cannot compute X4; Classic Z incomplete \u2014 missing x1_wc_ta, x2_re_ta, x3_ebit_ta, x4_mve_tl, x5_sales_ta\n- dcf: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- ev_ebitda: No suitable operating metric for multiples (EBITDA/revenue/book missing).\n- dcf: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- ev_ebitda: No suitable operating metric for multiples (EBITDA/revenue/book missing).\n- dcf: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- ev_ebitda: No suitable operating metric for multiples (EBITDA/revenue/book missing).\n\n## Research loop (think \u2192 act)\n\n1. _heuristic_ \u2014 Fundamentals present but DCF missing/failed; retrying valuation. EV/EBITDA scenarios missing; retrying multiples valuation.\n   - act `run_dcf`: DCF incomplete \n   - act `run_ev_ebitda`: EV/EBITDA incomplete \n2. _heuristic_ \u2014 Fundamentals present but DCF missing/failed; retrying valuation. EV/EBITDA scenarios missing; retrying multiples valuation.\n   - act `run_dcf`: DCF incomplete \n   - act `run_ev_ebitda`: EV/EBITDA incomplete \n3. _heuristic_ \u2014 Fundamentals present but DCF missing/failed; retrying valuation. EV/EBITDA scenarios missing; retrying multiples valuation.\n   - act `run_dcf`: DCF incomplete \n   - act `run_ev_ebitda`: EV/EBITDA incomplete \n\n## Sources\n\n- **[S1]** MDTR fundamentals (yfinance)\n  - MDTR: price=None, rev=None, fcf=None, shares=None, rev_cagr=None, ROIC=None, FCF yield=None\n- **[S2]** MDTR EV/EBITDA valuation (multiples)\n  - Base implied price=None, multiple=None\n- **[S3]** MDTR DCF valuation (dcf)\n  - DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- **[S4]** MDTR peer comps (peers)\n  - Peers: MAS, AOS, ALLE, LII, SPB, FBIN; rows=7\n- **[S5]** MDTR earnings history (earnings)\n  - rows=0; next=None\n- **[S6]** Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance (web) \u2014 https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/\n  - See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.\n- **[S7]** Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live (web) \u2014 https://www.investing.com/equities/mediteranean-ltd\n  - View the MDTR premarket stock price ahead of the market session or assess the after hours quote. Monitor the latest movements within the Mediterranean Towers Ltd real time stock\u2026\n- **[S8]** MDTR Stock | Mediterranean Towers Ltd. Price... - TipRanks.com (web) \u2014 https://www.tipranks.com/stocks/il:mdtr\n  - Track MDTR Stock with real-time price updates, overview, analysis, insider insights, and Smart Score ratings.Price Target UpsideN/A. Rating ConsensusN/A. Number of Analyst Cover\u2026\n- **[S9]** MDTR Stock Price and Chart \u2014 TASE:MDTR \u2014 TradingView (web) \u2014 https://www.tradingview.com/symbols/TASE-MDTR/\n  - View more price dynamics on MDTR chart. See other stocks reaching their highest and lowest prices.\n- **[S10]** MDTR Stock Price | Mediterranean Towers Ltd. Stock... | MarketWatch (web) \u2014 https://www.marketwatch.com/investing/stock/mdtr?countryCode=IL\n  - MDTR | Complete Mediterranean Towers Ltd. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.\n- **[S11]** Mediterranean Tourism & Investment Co. Advanced Charts | MDTR (web) \u2014 https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countrycode=jo\n  - View MDTR historical stock data and compare to other stocks, and exchanges.\n- **[S12]** Mediterranean Tourism Investment Co (AMM:MDTR)... | GuruFocus (web) \u2014 https://www.gurufocus.com/stock/JO0030/summary\n  - GuruFocus detected 5 Medium warning signs with MDTR. Try a 7-Day Free Trial to check it out. Trade In: VolumeThe 52 week high of AMM:MDTR is JOD1.97 and 52 week low is JOD1.33. \u2026\n- **[S13]** Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance (web_page) \u2014 https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/\n  - Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right colum\u2026\n- **[S14]** Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live (web) \u2014 https://www.investing.com/equities/mediteranean-ltd\n  - View the MDTR premarket stock price ahead of the market session or assess the after hours quote. Monitor the latest movements within the Mediterranean Towers Ltd real time stock\u2026\n- **[S15]** Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance (web) \u2014 https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/\n  - See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.\n- **[S16]** Mediterranean Tourism & Investment Co. Advanced Charts | MDTR (web) \u2014 https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countrycode=jo\n  - View MDTR historical stock data and compare to other stocks, and exchanges.\n- **[S17]** MDTR Stock | Mediterranean Towers Ltd. Price, Quote... - TipRanks.com (web) \u2014 https://www.tipranks.com/stocks/il:mdtr\n  - Track MDTR Stock with real-time price updates, overview, analysis, insider insights, and Smart Score ratings. Get Mediterranean Towers Ltd. news, earnings, and stock analysis \u2014 \u2026\n- **[S18]** Mediterranean Tourism Investment Co (AMM:MDTR)... | GuruFocus (web) \u2014 https://www.gurufocus.com/stock/JO0030/summary\n  - Traded in other countries / regions. MDTR.Jordan. IPO Date.The current price of AMM:MDTR is JOD1.92.\n- **[S19]** MDTR Stock Price and Chart \u2014 TASE:MDTR \u2014 TradingView \u2014 India (web) \u2014 https://in.tradingview.com/symbols/TASE-MDTR/\n  - View live Mediterranean Towers Ltd. chart to track its stock's price action. Find market predictions, MDTR financials and market news.\n- **[S20]** PNC Bank v. MDTR, LLC, 243 So. 3d 456 (Fla. 5th DCA 2018) - FLexlaw (web) \u2014 https://flexlaw.co/case/290995/2018-pnc-bank-v-mdtr-llc-243-so-3d-456\n  - While the deed purported to assign MDTR the right to defend against foreclosure proceedings, nothing in the deed assigned MDTR an interest in the note or mortgage. Instead, the \u2026\n- **[S21]** AMM:MDTR Current Ratio: 0.62 \u2014 35% Below Median (web) \u2014 https://www.gurufocus.com/term/current-ratio/AMM:MDTR\n  - Mediterranean Tourism Investment Co (AMM:MDTR) Current Ratio Explanation. The current ratio can give a sense of the efficiency of a company's operating cycle or its ability to t\u2026\n- **[S22]** Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance (web_page) \u2014 https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/\n  - Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right colum\u2026\n- **[S23]** MDTR 10-K (sec)\n  - Error: CIK not found for ticker MDTR\n- **[S24]** Item 1 Business summary (nlp)\n  - ### Item 1 \u2014 Business [Web SEC Fallback] - | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr?countrycode=jo View real-time MDTR stock price and news, along wit\u2026\n- **[S25]** Item 1A summary (nlp)\n  - ### Item 1A \u2014 Risk Factors [Web SEC Fallback] - 10-K Annual Report May 2020.Summary Of Significant Accounting Policies - Revenues (Details). - [HIT] Mediterranean Towers Ltd Sto\u2026\n- **[S26]** Item 7 summary (nlp)\n  - ### Item 7 \u2014 MD&A [Web SEC Fallback] - [HIT] Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live | www.investing.com | https://www.investing.com/equities/mediteranean-l\u2026\n- **[S27]** MDTR associate forensics (associate)\n  - mode=rules\n- **[S28]** MDTR scenario price ranges (scenarios)\n  - ok=False; base mid=None; headwinds=1; tailwinds=4\n- **[S29]** MDTR Altman Z-score (altman)\n  - ok=False; model=classic; Z=None; zone=n/a\n- **[S30]** MDTR driver analysis (drivers)\n  - ok=False; drivers=7\n- **[S31]** MDTR equity-analyst note (memo)\n  - mode=rules; proxies=1\n- **[S32]** MDTR DCF valuation (dcf)\n  - DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- **[S33]** MDTR EV/EBITDA valuation (multiples)\n  - Base implied price=None, multiple=None\n- **[S34]** MDTR DCF valuation (dcf)\n  - DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- **[S35]** MDTR EV/EBITDA valuation (multiples)\n  - Base implied price=None, multiple=None\n- **[S36]** MDTR DCF valuation (dcf)\n  - DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.\n- **[S37]** MDTR EV/EBITDA valuation (multiples)\n  - Base implied price=None, multiple=None\n\n## Self-critique\n\n_Automated review (heuristic)._\n\n### Strengths\n- Combines local fundamentals, optional DCF scenarios, and cited sources where available.\n- Keeps a non-advisory framing for local research drafts.\n\n### Issues & gaps\n- DCF section was planned but valuation did not complete successfully.\n- EV/EBITDA section was planned but multiples valuation did not complete.\n- Run recorded 11 tool warning(s); see Run warnings before relying on the draft.\n\n### Caution for readers\n- Treat scenario prices as sensitivity output, not a forecast.\n- Re-check primary filings and fresh market data before any decision.\n",
+      "sections": {
+        "meta": null,
+        "item_1_chars": null,
+        "item_1a_chars": null,
+        "item_7_chars": null,
+        "extraction_ok": false,
+        "error": "CIK not found for ticker MDTR"
+      },
+      "nlp": {
+        "business_mode": "web_sec_fallback",
+        "item_1a_mode": "web_sec_fallback",
+        "item_7_mode": "web_sec_fallback",
+        "ollama_up": true,
+        "provider": "google"
+      },
+      "plan": {
+        "ticker": "MDTR",
+        "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+        "mode": "deep",
+        "template": "equity",
+        "sections": [
+          {
+            "id": "fundamentals",
+            "title": "(1) Snapshot, KPIs & capital structure",
+            "enabled": true,
+            "tools": [
+              "get_fundamentals"
+            ],
+            "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+            "queries": []
+          },
+          {
+            "id": "multiples",
+            "title": "(2) EV/EBITDA priced-in scenarios",
+            "enabled": true,
+            "tools": [
+              "run_ev_ebitda"
+            ],
+            "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+            "queries": []
+          },
+          {
+            "id": "valuation",
+            "title": "(3) DCF cross-check",
+            "enabled": true,
+            "tools": [
+              "run_dcf"
+            ],
+            "notes": "FCF DCF as second valuation lens vs multiples",
+            "queries": []
+          },
+          {
+            "id": "peers",
+            "title": "(4) Peer & factor comps",
+            "enabled": true,
+            "tools": [
+              "get_peer_comps"
+            ],
+            "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+            "queries": []
+          },
+          {
+            "id": "earnings",
+            "title": "(5) Earnings & surprise history",
+            "enabled": true,
+            "tools": [
+              "get_earnings"
+            ],
+            "notes": "EPS estimate vs actual vs 1-day move when available",
+            "queries": []
+          },
+          {
+            "id": "web_analysts",
+            "title": "(6a) Street / narrative web",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Analyst targets, thesis debates, guidance headlines",
+            "queries": [
+              "stock analyst price target OR consensus",
+              "stock rating OR upgrade OR downgrade OR wall street",
+              "guidance OR investor day OR catalyst"
+            ]
+          },
+          {
+            "id": "web_drivers",
+            "title": "(6b) Drivers & proxies",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+            "queries": [
+              "outlook OR catalyst OR commodity OR demand drivers",
+              "sector drivers OR market demand OR competitive position",
+              "backlog OR contract OR refinancing OR leverage"
+            ]
+          },
+          {
+            "id": "sec_fetch",
+            "title": "(7a) SEC 10-K intake",
+            "enabled": true,
+            "tools": [
+              "fetch_10k"
+            ],
+            "notes": "Latest 10-K for business, risks, and MD&A",
+            "queries": []
+          },
+          {
+            "id": "recent_filings",
+            "title": "(7b) Recent 10-Q / 8-K headlines",
+            "enabled": true,
+            "tools": [
+              "fetch_recent_filings"
+            ],
+            "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+            "queries": []
+          },
+          {
+            "id": "business",
+            "title": "(7c) Business overview (Item 1)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1"
+            ],
+            "notes": "Company setup & business model from 10-K Item 1",
+            "queries": []
+          },
+          {
+            "id": "risks",
+            "title": "(7d) Risk factors (Item 1A)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1a"
+            ],
+            "notes": "Falsification inputs from filing risks",
+            "queries": []
+          },
+          {
+            "id": "mda",
+            "title": "(7e) MD&A (Item 7)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_7"
+            ],
+            "notes": "Guidance cues and operating commentary",
+            "queries": []
+          },
+          {
+            "id": "associate",
+            "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+            "enabled": true,
+            "tools": [
+              "analyze_associate"
+            ],
+            "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+            "queries": []
+          },
+          {
+            "id": "scenario_ranges",
+            "title": "(7f) Headwind / tailwind price ranges",
+            "enabled": true,
+            "tools": [
+              "build_scenario_ranges"
+            ],
+            "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+            "queries": []
+          },
+          {
+            "id": "altman",
+            "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+            "enabled": true,
+            "tools": [
+              "run_altman_z"
+            ],
+            "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+            "queries": []
+          },
+          {
+            "id": "drivers",
+            "title": "(8) Quarterly driver correlations",
+            "enabled": true,
+            "tools": [
+              "analyze_drivers"
+            ],
+            "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+            "queries": []
+          },
+          {
+            "id": "memo",
+            "title": "(9) MD equity-analyst note",
+            "enabled": true,
+            "tools": [
+              "draft_memo_sections"
+            ],
+            "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+            "queries": []
+          }
+        ],
+        "constraints": {
+          "max_steps": 12,
+          "max_sources": 40,
+          "mode": "deep"
+        },
+        "planner_mode": "template",
+        "summary_markdown": "# Research plan \u2014 MDTR\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 8.0%, FCF margin 5.0%, WACC 9.2%\n- Bull: growth 15.0%, FCF margin 8.0%, WACC 8.2%\n- Bear: growth 1.0%, FCF margin 3.0%, WACC 11.2%\n\n## EV/EBITDA assumptions\n- Base: EBITDA None, multiple 8.0x\n- Bull: EBITDA None, multiple 10.0x\n- Bear: EBITDA None, multiple 5.0x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.08,
+            "fcf_margin": 0.05,
+            "wacc": 0.0925,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.15000000000000002,
+            "fcf_margin": 0.08,
+            "wacc": 0.0825,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": 0.009999999999999995,
+            "fcf_margin": 0.030000000000000002,
+            "wacc": 0.1125,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "No revenue growth history; defaulted base growth to 8%.",
+            "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+            "No FCF/revenue; defaulted UFCF margin to 5%.",
+            "Missing/invalid revenue \u2014 DCF may be unreliable.",
+            "Missing shares outstanding \u2014 cannot compute per-share value.",
+            "Rf 4.25% (10y heuristic) + beta 1.00 \u00d7 ERP 5.0% \u2192 r_e 9.25%.",
+            "r_d 5.50% pretax, tax 21.0% \u2192 after-tax 4.35%.",
+            "Weights E/V 100.0% / D/V 0.0% \u2192 WACC 9.25%."
+          ],
+          "seed_revenue": null,
+          "seed_fcf": null,
+          "seed_shares": null,
+          "seed_net_debt": 0.0,
+          "user_edited": false
+        },
+        "multiples": {
+          "method": "unavailable",
+          "metric_label": "n/a",
+          "base": {
+            "label": "base",
+            "ebitda": null,
+            "multiple": 8.0
+          },
+          "bull": {
+            "label": "bull",
+            "ebitda": null,
+            "multiple": 10.0
+          },
+          "bear": {
+            "label": "bear",
+            "ebitda": null,
+            "multiple": 5.0
+          },
+          "notes": [
+            "EBITDA/revenue/book unavailable \u2014 cannot form priced-in multiples without inventing metrics."
+          ],
+          "seed_ebitda": null,
+          "seed_multiple": null,
+          "seed_net_debt": 0.0,
+          "seed_shares": null,
+          "user_edited": false
+        }
+      },
+      "evidence": [
+        {
+          "id": "S1",
+          "source": "yfinance",
+          "title": "MDTR fundamentals",
+          "summary": "MDTR: price=None, rev=None, fcf=None, shares=None, rev_cagr=None, ROIC=None, FCF yield=None",
+          "url": null,
+          "meta": {
+            "ratios": {
+              "roic": null,
+              "fcf_yield": null,
+              "debt_to_equity": null,
+              "operating_margin": null,
+              "fcf_per_share": null,
+              "revenue_per_share": null,
+              "ev_to_ebitda": null,
+              "ev_to_sales": null,
+              "net_debt_to_ebitda": null,
+              "funded_net_debt_to_ebitda": null,
+              "interest_coverage": null,
+              "effective_tax_rate": null,
+              "dividend_yield": null
+            },
+            "growth": {
+              "revenue_cagr": null,
+              "fcf_cagr": null,
+              "revenue_yoy": [],
+              "fcf_yoy": [],
+              "latest_revenue_yoy": null,
+              "latest_fcf_yoy": null
+            },
+            "revenue": null,
+            "free_cash_flow": null,
+            "shares_outstanding": null
+          }
+        },
+        {
+          "id": "S2",
+          "source": "multiples",
+          "title": "MDTR EV/EBITDA valuation",
+          "summary": "Base implied price=None, multiple=None",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        },
+        {
+          "id": "S3",
+          "source": "dcf",
+          "title": "MDTR DCF valuation",
+          "summary": "DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        },
+        {
+          "id": "S4",
+          "source": "peers",
+          "title": "MDTR peer comps",
+          "summary": "Peers: MAS, AOS, ALLE, LII, SPB, FBIN; rows=7",
+          "url": null,
+          "meta": {
+            "peers": [
+              "MAS",
+              "AOS",
+              "ALLE",
+              "LII",
+              "SPB",
+              "FBIN"
+            ]
+          }
+        },
+        {
+          "id": "S5",
+          "source": "earnings",
+          "title": "MDTR earnings history",
+          "summary": "rows=0; next=None",
+          "url": null,
+          "meta": {
+            "ok": false
+          }
+        },
+        {
+          "id": "S6",
+          "source": "web",
+          "title": "Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance",
+          "summary": "See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.",
+          "url": "https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S7",
+          "source": "web",
+          "title": "Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live",
+          "summary": "View the MDTR premarket stock price ahead of the market session or assess the after hours quote. Monitor the latest movements within the Mediterranean Towers Ltd real time stock price chart below.Position. Price Target.",
+          "url": "https://www.investing.com/equities/mediteranean-ltd",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S8",
+          "source": "web",
+          "title": "MDTR Stock | Mediterranean Towers Ltd. Price... - TipRanks.com",
+          "summary": "Track MDTR Stock with real-time price updates, overview, analysis, insider insights, and Smart Score ratings.Price Target UpsideN/A. Rating ConsensusN/A. Number of Analyst Covering0. EPS Forecast (FY)N/A.",
+          "url": "https://www.tipranks.com/stocks/il:mdtr",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S9",
+          "source": "web",
+          "title": "MDTR Stock Price and Chart \u2014 TASE:MDTR \u2014 TradingView",
+          "summary": "View more price dynamics on MDTR chart. See other stocks reaching their highest and lowest prices.",
+          "url": "https://www.tradingview.com/symbols/TASE-MDTR/",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S10",
+          "source": "web",
+          "title": "MDTR Stock Price | Mediterranean Towers Ltd. Stock... | MarketWatch",
+          "summary": "MDTR | Complete Mediterranean Towers Ltd. stock news by MarketWatch. View real-time stock prices and stock quotes for a full financial overview.",
+          "url": "https://www.marketwatch.com/investing/stock/mdtr?countryCode=IL",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) stock rating OR upgrade OR downgrade OR wall street",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S11",
+          "source": "web",
+          "title": "Mediterranean Tourism & Investment Co. Advanced Charts | MDTR",
+          "summary": "View MDTR historical stock data and compare to other stocks, and exchanges.",
+          "url": "https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countrycode=jo",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) guidance OR investor day OR catalyst",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S12",
+          "source": "web",
+          "title": "Mediterranean Tourism Investment Co (AMM:MDTR)... | GuruFocus",
+          "summary": "GuruFocus detected 5 Medium warning signs with MDTR. Try a 7-Day Free Trial to check it out. Trade In: VolumeThe 52 week high of AMM:MDTR is JOD1.97 and 52 week low is JOD1.33. When is next earnings date of Mediterranean Tourism Investment Co(AMM:MDTR)?",
+          "url": "https://www.gurufocus.com/stock/JO0030/summary",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) guidance OR investor day OR catalyst",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S13",
+          "source": "web_page",
+          "title": "Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance",
+          "summary": "Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nTel Aviv - Delayed Quote\n\u2022\nILA\nMediterranean Towers Ltd. (MDTR.TA)\nGet top stock picks\n1,408.00\n+14.00\n(+1.00%)\nAt close: August 14 at 1:44:24 p.m. GMT+3\nGet top stock picks\nCurrency in USD\nCurrent Qtr. (Jan 1970)\nNext Qt",
+          "url": "https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S14",
+          "source": "web",
+          "title": "Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live",
+          "summary": "View the MDTR premarket stock price ahead of the market session or assess the after hours quote. Monitor the latest movements within the Mediterranean Towers Ltd real time stock price chart below.",
+          "url": "https://www.investing.com/equities/mediteranean-ltd",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S15",
+          "source": "web",
+          "title": "Mediterranean Towers Ltd. (MDTR.TA) Analyst... - Yahoo Finance",
+          "summary": "See Mediterranean Towers Ltd. (MDTR.TA) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.",
+          "url": "https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S16",
+          "source": "web",
+          "title": "Mediterranean Tourism & Investment Co. Advanced Charts | MDTR",
+          "summary": "View MDTR historical stock data and compare to other stocks, and exchanges.",
+          "url": "https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countrycode=jo",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S17",
+          "source": "web",
+          "title": "MDTR Stock | Mediterranean Towers Ltd. Price, Quote... - TipRanks.com",
+          "summary": "Track MDTR Stock with real-time price updates, overview, analysis, insider insights, and Smart Score ratings. Get Mediterranean Towers Ltd. news, earnings, and stock analysis \u2014 all in one place at TipRanks.",
+          "url": "https://www.tipranks.com/stocks/il:mdtr",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S18",
+          "source": "web",
+          "title": "Mediterranean Tourism Investment Co (AMM:MDTR)... | GuruFocus",
+          "summary": "Traded in other countries / regions. MDTR.Jordan. IPO Date.The current price of AMM:MDTR is JOD1.92.",
+          "url": "https://www.gurufocus.com/stock/JO0030/summary",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S19",
+          "source": "web",
+          "title": "MDTR Stock Price and Chart \u2014 TASE:MDTR \u2014 TradingView \u2014 India",
+          "summary": "View live Mediterranean Towers Ltd. chart to track its stock's price action. Find market predictions, MDTR financials and market news.",
+          "url": "https://in.tradingview.com/symbols/TASE-MDTR/",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S20",
+          "source": "web",
+          "title": "PNC Bank v. MDTR, LLC, 243 So. 3d 456 (Fla. 5th DCA 2018) - FLexlaw",
+          "summary": "While the deed purported to assign MDTR the right to defend against foreclosure proceedings, nothing in the deed assigned MDTR an interest in the note or mortgage. Instead, the transfer was subject to all existing liens against the property, including PNC's mortgage.",
+          "url": "https://flexlaw.co/case/290995/2018-pnc-bank-v-mdtr-llc-243-so-3d-456",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) backlog OR contract OR refinancing OR leverage",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S21",
+          "source": "web",
+          "title": "AMM:MDTR Current Ratio: 0.62 \u2014 35% Below Median",
+          "summary": "Mediterranean Tourism Investment Co (AMM:MDTR) Current Ratio Explanation. The current ratio can give a sense of the efficiency of a company's operating cycle or its ability to turn its product into cash.",
+          "url": "https://www.gurufocus.com/term/current-ratio/AMM:MDTR",
+          "meta": {
+            "kind": "text",
+            "query": "MDTR (MDTR) backlog OR contract OR refinancing OR leverage",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S22",
+          "source": "web_page",
+          "title": "Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance",
+          "summary": "Mediterranean Towers Ltd. (MDTR.TA) Analyst Ratings, Estimates & Forecasts - Yahoo Finance\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nTel Aviv - Delayed Quote\n\u2022\nILA\nMediterranean Towers Ltd. (MDTR.TA)\nGet top stock picks\n1,408.00\n+14.00\n(+1.00%)\nAt close: August 14 at 1:44:24 p.m. GMT+3\nGet top stock picks\nCurrency in USD\nCurrent Qtr. (Jan 1970)\nNext Qt",
+          "url": "https://ca.finance.yahoo.com/quote/MDTR.TA/analysis/",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S23",
+          "source": "sec",
+          "title": "MDTR 10-K",
+          "summary": "Error: CIK not found for ticker MDTR",
+          "url": null,
+          "meta": {
+            "filing_date": null,
+            "accession": null
+          }
+        },
+        {
+          "id": "S24",
+          "source": "nlp",
+          "title": "Item 1 Business summary",
+          "summary": "### Item 1 \u2014 Business [Web SEC Fallback]\n- | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr?countrycode=jo View real-time MDTR stock price and news, along with industry-best analysis.It manages Four Seasons Hotel in Amman, which offers room accommodations, dining, and spa services.\n- 2026), 35% below its 10Y median of 0.95.The current ratio can give a sense of the efficiency of a company's operating cycle or its ability to turn its product into cash.\n- [HIT] Mediterranean Towe",
+          "url": null,
+          "meta": {
+            "mode": "web_sec_fallback",
+            "fallback": true
+          }
+        },
+        {
+          "id": "S25",
+          "source": "nlp",
+          "title": "Item 1A summary",
+          "summary": "### Item 1A \u2014 Risk Factors [Web SEC Fallback]\n- 10-K Annual Report May 2020.Summary Of Significant Accounting Policies - Revenues (Details).\n- [HIT] Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live | www.investing.com | https://www.investing.com/equities/mediteranean-ltd View the MDTR premarket stock price ahead of the market session or assess the after hours quote.\n- Advanced Charts | MDTR | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr/interactive-chart?countryc",
+          "url": null,
+          "meta": {
+            "mode": "web_sec_fallback",
+            "fallback": true
+          }
+        },
+        {
+          "id": "S26",
+          "source": "nlp",
+          "title": "Item 7 summary",
+          "summary": "### Item 7 \u2014 MD&A [Web SEC Fallback]\n- [HIT] Mediterranean Towers Ltd Stock Price Today | TASE: MDTR Live | www.investing.com | https://www.investing.com/equities/mediteranean-ltd View the MDTR premarket stock price ahead of the market session or assess the after hours quote.\n- | Barron's | www.barrons.com | https://www.barrons.com/market-data/stocks/mdtr?countrycode=jo View real-time MDTR stock price and news, along with industry-best analysis.Mediterranean Tourism Investment Co.\n- It manages F",
+          "url": null,
+          "meta": {
+            "mode": "web_sec_fallback",
+            "fallback": true
+          }
+        },
+        {
+          "id": "S27",
+          "source": "associate",
+          "title": "MDTR associate forensics",
+          "summary": "mode=rules",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        },
+        {
+          "id": "S28",
+          "source": "scenarios",
+          "title": "MDTR scenario price ranges",
+          "summary": "ok=False; base mid=None; headwinds=1; tailwinds=4",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "expected_mid": null,
+            "driver_mode": "rules"
+          }
+        },
+        {
+          "id": "S29",
+          "source": "altman",
+          "title": "MDTR Altman Z-score",
+          "summary": "ok=False; model=classic; Z=None; zone=n/a",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "z": null,
+            "zone": "n/a",
+            "primary_model": "classic"
+          }
+        },
+        {
+          "id": "S30",
+          "source": "drivers",
+          "title": "MDTR driver analysis",
+          "summary": "ok=False; drivers=7",
+          "url": null,
+          "meta": {
+            "ok": false
+          }
+        },
+        {
+          "id": "S31",
+          "source": "memo",
+          "title": "MDTR equity-analyst note",
+          "summary": "mode=rules; proxies=1",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        },
+        {
+          "id": "S32",
+          "source": "dcf",
+          "title": "MDTR DCF valuation",
+          "summary": "DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        },
+        {
+          "id": "S33",
+          "source": "multiples",
+          "title": "MDTR EV/EBITDA valuation",
+          "summary": "Base implied price=None, multiple=None",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        },
+        {
+          "id": "S34",
+          "source": "dcf",
+          "title": "MDTR DCF valuation",
+          "summary": "DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        },
+        {
+          "id": "S35",
+          "source": "multiples",
+          "title": "MDTR EV/EBITDA valuation",
+          "summary": "Base implied price=None, multiple=None",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        },
+        {
+          "id": "S36",
+          "source": "dcf",
+          "title": "MDTR DCF valuation",
+          "summary": "DCF failed: Cannot run DCF without positive base revenue.; Cannot run DCF without shares outstanding.",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        },
+        {
+          "id": "S37",
+          "source": "multiples",
+          "title": "MDTR EV/EBITDA valuation",
+          "summary": "Base implied price=None, multiple=None",
+          "url": null,
+          "meta": {
+            "ok": false,
+            "base_share_price": null
+          }
+        }
+      ],
+      "valuation": {
+        "ok": false,
+        "errors": [
+          "Cannot run DCF without positive base revenue.",
+          "Cannot run DCF without shares outstanding."
+        ],
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.08,
+            "fcf_margin": 0.05,
+            "wacc": 0.0925,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.15000000000000002,
+            "fcf_margin": 0.08,
+            "wacc": 0.0825,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": 0.009999999999999995,
+            "fcf_margin": 0.030000000000000002,
+            "wacc": 0.1125,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "No revenue growth history; defaulted base growth to 8%.",
+            "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+            "No FCF/revenue; defaulted UFCF margin to 5%.",
+            "Missing/invalid revenue \u2014 DCF may be unreliable.",
+            "Missing shares outstanding \u2014 cannot compute per-share value.",
+            "Rf 4.25% (10y heuristic) + beta 1.00 \u00d7 ERP 5.0% \u2192 r_e 9.25%.",
+            "r_d 5.50% pretax, tax 21.0% \u2192 after-tax 4.35%.",
+            "Weights E/V 100.0% / D/V 0.0% \u2192 WACC 9.25%."
+          ],
+          "seed_revenue": null,
+          "seed_fcf": null,
+          "seed_shares": null,
+          "seed_net_debt": 0.0,
+          "user_edited": false
+        },
+        "scenarios": {},
+        "spot_price": null
+      },
+      "multiples": null,
+      "price_ranges": {
+        "company_name": "None",
+        "spot_price": null,
+        "dcf": null,
+        "multiples": null
+      },
+      "web": {
+        "queries": [
+          "MDTR (MDTR) stock analyst price target OR consensus",
+          "MDTR (MDTR) stock rating OR upgrade OR downgrade OR wall street",
+          "MDTR (MDTR) guidance OR investor day OR catalyst",
+          "MDTR (MDTR) outlook OR catalyst OR commodity OR demand drivers",
+          "MDTR (MDTR) sector drivers OR market demand OR competitive position",
+          "MDTR (MDTR) backlog OR contract OR refinancing OR leverage"
+        ],
+        "hit_count": 10,
+        "fetched_ok": 2,
+        "summary_mode": "rule_based"
+      },
+      "loop": {
+        "steps": [
+          {
+            "thought": "Fundamentals present but DCF missing/failed; retrying valuation. EV/EBITDA scenarios missing; retrying multiples valuation.",
+            "done": false,
+            "actions": [
+              {
+                "tool": "run_dcf",
+                "queries": [],
+                "reason": "DCF incomplete"
+              },
+              {
+                "tool": "run_ev_ebitda",
+                "queries": [],
+                "reason": "EV/EBITDA incomplete"
+              }
+            ],
+            "mode": "heuristic"
+          },
+          {
+            "thought": "Fundamentals present but DCF missing/failed; retrying valuation. EV/EBITDA scenarios missing; retrying multiples valuation.",
+            "done": false,
+            "actions": [
+              {
+                "tool": "run_dcf",
+                "queries": [],
+                "reason": "DCF incomplete"
+              },
+              {
+                "tool": "run_ev_ebitda",
+                "queries": [],
+                "reason": "EV/EBITDA incomplete"
+              }
+            ],
+            "mode": "heuristic"
+          },
+          {
+            "thought": "Fundamentals present but DCF missing/failed; retrying valuation. EV/EBITDA scenarios missing; retrying multiples valuation.",
+            "done": false,
+            "actions": [
+              {
+                "tool": "run_dcf",
+                "queries": [],
+                "reason": "DCF incomplete"
+              },
+              {
+                "tool": "run_ev_ebitda",
+                "queries": [],
+                "reason": "EV/EBITDA incomplete"
+              }
+            ],
+            "mode": "heuristic"
+          }
+        ],
+        "max_steps": 3
+      },
+      "critique": {
+        "mode": "heuristic",
+        "issues": [
+          "DCF section was planned but valuation did not complete successfully.",
+          "EV/EBITDA section was planned but multiples valuation did not complete.",
+          "Run recorded 11 tool warning(s); see Run warnings before relying on the draft."
+        ],
+        "issue_count": 3
+      },
+      "charts": {
+        "ticker": "MDTR",
+        "charts": [
+          {
+            "id": "peers_normalized",
+            "title": "Normalized price vs peers",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\MDTR_equity_peers_normalized.png",
+            "filename": "MDTR_equity_peers_normalized.png",
+            "url": "/charts/MDTR_equity_peers_normalized.png"
+          }
+        ],
+        "name_tag": "equity"
+      },
+      "quant_summary": {
+        "company_name": null,
+        "price": null,
+        "ratios": {
+          "roic": null,
+          "fcf_yield": null,
+          "debt_to_equity": null,
+          "operating_margin": null,
+          "fcf_per_share": null,
+          "revenue_per_share": null,
+          "ev_to_ebitda": null,
+          "ev_to_sales": null,
+          "net_debt_to_ebitda": null,
+          "funded_net_debt_to_ebitda": null,
+          "interest_coverage": null,
+          "effective_tax_rate": null,
+          "dividend_yield": null
+        },
+        "options_candidates": 0
+      }
+    },
+    "error": null,
+    "thoughts": [
+      {
+        "ts": "2026-08-15T02:04:21.818599+00:00",
+        "kind": "think",
+        "message": "Job started for MDTR (equity)."
+      }
+    ]
+  },
+  "charts": [
+    "MDTR_equity_peers_normalized.png"
+  ],
+  "report_file": "MDTR_5849648f_equity.md"
+}

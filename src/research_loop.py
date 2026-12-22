@@ -7,7 +7,6 @@ import logging
 import re
 from typing import Any, Callable
 
-from src.nlp_engine import ollama_available
 from src.plan_schema import ResearchPlan
 from src.thinking import ThinkCb, _noop_think
 from src.tools import TOOL_REGISTRY, ToolContext
@@ -28,7 +27,7 @@ Return ONLY JSON:
   ]
 }}
 
-Allowed tools: search_web, get_fundamentals, run_dcf, run_ev_ebitda, build_scenario_ranges, run_altman_z, get_peer_comps, get_earnings, fetch_10k, summarize_item_1, fetch_recent_filings, analyze_drivers, draft_memo_sections, screen_puts
+Allowed tools: search_web, get_fundamentals, run_dcf, run_ev_ebitda, build_scenario_ranges, run_altman_z, get_peer_comps, get_earnings, fetch_10k, summarize_item_1, fetch_recent_filings, analyze_drivers, analyze_associate, draft_memo_sections, screen_puts
 Max 2 actions. Prefer search_web for missing analyst targets or drivers.
 If coverage is adequate, set done=true and actions=[].
 
@@ -92,14 +91,14 @@ def _heuristic_decision(plan: ResearchPlan, ctx: ToolContext, step: int) -> dict
             {
                 "tool": "search_web",
                 "queries": [
-                    f"{plan.ticker} analyst price target",
-                    f"{plan.ticker} stock news",
+                    "analyst price target OR consensus",
+                    "stock news OR catalyst",
                 ],
                 "reason": "sparse web coverage",
             }
         )
 
-    if plan.template in {"valuation", "memo"} and hits >= 1 and step == 0:
+    if plan.template in {"valuation", "memo", "equity"} and hits >= 1 and step == 0:
         blob = " ".join(
             f"{h.get('title','')} {h.get('snippet','')}" for h in (ctx.web or {}).get("hits") or []
         ).lower()
@@ -109,8 +108,8 @@ def _heuristic_decision(plan: ResearchPlan, ctx: ToolContext, step: int) -> dict
                 {
                     "tool": "search_web",
                     "queries": [
-                        f"{plan.ticker} consensus price target",
-                        f"{plan.ticker} buy sell hold rating",
+                        "consensus price target",
+                        "buy sell hold rating wall street",
                     ],
                     "reason": "missing Street targets",
                 }
@@ -127,7 +126,7 @@ def _heuristic_decision(plan: ResearchPlan, ctx: ToolContext, step: int) -> dict
             actions.append(
                 {
                     "tool": "search_web",
-                    "queries": [f"{plan.ticker} {plan.goal}", f"{plan.ticker} market drivers"],
+                    "queries": [plan.goal or "market drivers", "sector commodity market drivers"],
                     "reason": "missing drivers from goal",
                 }
             )
@@ -142,8 +141,8 @@ def _heuristic_decision(plan: ResearchPlan, ctx: ToolContext, step: int) -> dict
             thoughts.append("EV/EBITDA scenarios missing; retrying multiples valuation.")
             actions.append({"tool": "run_ev_ebitda", "queries": [], "reason": "EV/EBITDA incomplete"})
 
-    if plan.template == "memo" and not snap.get("has_memo") and step <= 1:
-        thoughts.append("Memo thesis sections not drafted yet; drafting.")
+    if plan.template in {"memo", "equity"} and not snap.get("has_memo") and step <= 1:
+        thoughts.append("Thesis / MD note sections not drafted yet; drafting.")
         actions.append({"tool": "draft_memo_sections", "queries": [], "reason": "memo incomplete"})
 
     seen: set[str] = set()
@@ -169,28 +168,14 @@ def _heuristic_decision(plan: ResearchPlan, ctx: ToolContext, step: int) -> dict
 
 
 def _ollama_decision(plan: ResearchPlan, ctx: ToolContext) -> dict[str, Any] | None:
-    if not ollama_available():
+    from src.llm_providers import generate, provider_available
+
+    if not provider_available(getattr(ctx, "llm_provider", None)):
         return None
     try:
-        import httpx
-
-        from src.config import settings
-
         state = json.dumps(_state_snapshot(plan, ctx), default=str)
         prompt = LOOP_PROMPT.format(state=state)
-        url = f"{settings.ollama_base_url}/api/generate"
-        with httpx.Client(timeout=20.0) as client:
-            r = client.post(
-                url,
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": prompt,
-                    "stream": False,
-                    "options": {"temperature": 0.1},
-                },
-            )
-            r.raise_for_status()
-            raw = (r.json() or {}).get("response", "")
+        raw = generate(prompt, getattr(ctx, "llm_provider", None))
         text = raw.strip()
         if text.startswith("```"):
             text = re.sub(r"^```(?:json)?\s*", "", text)
@@ -219,10 +204,10 @@ def _ollama_decision(plan: ResearchPlan, ctx: ToolContext) -> dict[str, Any] | N
             "thought": str(data.get("thought") or "Model suggested follow-ups.")[:500],
             "done": bool(data.get("done")) and not actions,
             "actions": actions,
-            "mode": "ollama",
+            "mode": getattr(ctx, "llm_provider", None) or "llm",
         }
     except Exception as exc:  # noqa: BLE001
-        logger.warning("Ollama loop decision failed: %s", exc)
+        logger.warning("LLM loop decision failed: %s", exc)
         return None
 
 
@@ -240,6 +225,10 @@ def _execute_action(ctx: ToolContext, action: dict[str, Any], think: ThinkCb) ->
     try:
         fn(ctx)
     except Exception as exc:  # noqa: BLE001
+        from src.job_control import JobCancelled
+
+        if isinstance(exc, JobCancelled):
+            raise
         logger.exception("Loop action %s failed", tool)
         ctx.errors.append(f"loop:{tool}: {exc}")
         think("gap", f"Follow-up `{tool}` failed: {exc}")
@@ -262,13 +251,16 @@ def run_research_loop(
     progress = progress or (lambda s, m: None)
     think = think or _noop_think
     if max_steps is None:
-        max_steps = 3 if plan.template in {"valuation", "deep", "memo"} else (2 if plan.template == "income" else 1)
+        max_steps = 3 if plan.template in {"valuation", "deep", "memo", "equity"} else (2 if plan.template == "income" else 1)
 
     steps_log: list[dict[str, Any]] = []
     think("think", f"Starting iterative review for template `{plan.template}` (max {max_steps} follow-ups).")
     progress("think", "Assessing research gaps")
 
     for step in range(max_steps):
+        from src.job_control import check_cancelled
+
+        check_cancelled()
         decision = _ollama_decision(plan, ctx) or _heuristic_decision(plan, ctx, step)
         think("think", decision.get("thought") or f"Loop step {step + 1}")
         steps_log.append(decision)
@@ -279,6 +271,7 @@ def run_research_loop(
 
         progress("think", f"Follow-up step {step + 1}/{max_steps}")
         for action in decision.get("actions") or []:
+            check_cancelled()
             _execute_action(ctx, action, think)
 
     else:

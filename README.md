@@ -86,6 +86,10 @@ python -m src.sync_cli status
 
 API helpers: `POST /api/sync/import`, `POST /api/sync/export`.
 
+## Research queue
+
+Tickers from FilingDesk (and the queue page) are **parked only**. Nothing starts until you click **Start overnight now** on http://127.0.0.1:8000/queue (or `POST /api/queue/start-overnight`).
+
 ## Fallbacks (built in)
 
 - Ollama down → keyword/rule-based text summary

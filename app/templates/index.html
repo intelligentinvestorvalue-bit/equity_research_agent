@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Equity Research</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20260724" />
+  <link rel="stylesheet" href="/static/styles.css?v=20260807" />
 </head>
 <body>
   {% set active_nav = active_nav or 'research' %}
@@ -12,54 +12,79 @@
   <main class="wrap">
     <header>
       <p class="brand">Equity Research Agent</p>
-      <p class="sub">Local · plan templates → approve → tools · Llama via Ollama</p>
+      <p class="sub">Local · plan templates → approve → tools · Llama (Ollama) or Google Gemini</p>
     </header>
 
     {% if error %}
     <p class="banner error">{{ error }}</p>
     {% endif %}
 
+    {% set ls = llm_status or {} %}
     <p class="status {% if ollama_up %}ok{% else %}warn{% endif %}">
-      {% if ollama_up %}Ollama up · model {{ model }}{% else %}Ollama offline · template plan + rule-based NLP{% endif %}
+      {% if ollama_up %}Ollama up · {{ model }}{% else %}Ollama offline · rule-based NLP fallback{% endif %}
+      ·
+      {% if ls.google_configured %}Google AI ready · {{ ls.google_model }}{% else %}Google AI key not set{% endif %}
     </p>
 
     <form class="card-form" method="post" action="/research">
-      <label for="ticker">Ticker</label>
-      <input id="ticker" name="ticker" type="text" inputmode="latin" autocomplete="off"
-             placeholder="UUUU" required maxlength="12" value="{{ prefill_ticker or '' }}" />
+      <div class="field">
+        <label for="ticker">Ticker</label>
+        <input id="ticker" name="ticker" type="text" inputmode="latin" autocomplete="off"
+               placeholder="UUUU" required maxlength="12" value="{{ prefill_ticker or '' }}" />
+      </div>
 
-      <label for="template">Research template</label>
-      <select id="template" name="template">
-        {% for t in templates %}
-        <option value="{{ t.id }}" {% if t.id == 'all' %}selected{% endif %}>{{ t.label }}</option>
-        {% endfor %}
-      </select>
-      <p class="fine" id="template-hint">Run every template for this equity; each opens in its own tab.</p>
+      <div class="field">
+        <label for="template">Research template</label>
+        <select id="template" name="template">
+          {% for t in templates %}
+          <option value="{{ t.id }}" {% if t.id == 'all' %}selected{% endif %}>{{ t.label }}</option>
+          {% endfor %}
+        </select>
+        <p class="field-hint" id="template-hint">Run every template for this equity; each opens in its own tab.</p>
+      </div>
 
-      <label for="goal">Research goal (optional)</label>
-      <input id="goal" name="goal" type="text" maxlength="240"
-             placeholder="e.g. intrinsic value base/bull/bear; uranium & rare earth drivers" />
+      <div class="field">
+        <label for="llm_provider">LLM provider</label>
+        <select id="llm_provider" name="llm_provider">
+          <option value="ollama" selected>Llama via Ollama (local)</option>
+          <option value="google" {% if not ls.google_configured %}disabled{% endif %}>
+            Google Gemini (AI Studio key){% if not ls.google_configured %} — add GOOGLE_AI_API_KEY{% endif %}
+          </option>
+        </select>
+        <p class="field-hint">Overnight queue always uses Ollama. Choose Google only for manual runs after setting the API key.</p>
+      </div>
 
-      <label for="mode">Mode</label>
-      <select id="mode" name="mode">
-        <option value="fast">Fast — skip collaborative review when template is Fast</option>
-        <option value="deep" selected>Deep — plan &amp; approve (single templates)</option>
-      </select>
+      <div class="field">
+        <label for="goal">Research goal (optional)</label>
+        <input id="goal" name="goal" type="text" maxlength="240"
+               placeholder="e.g. intrinsic value base/bull/bear; uranium &amp; rare earth drivers" />
+      </div>
 
-      <label class="check">
-        <input type="checkbox" name="collaborative" value="on" checked id="collaborative" />
-        Review plan before running <span class="muted">(ignored for All templates pack)</span>
-      </label>
+      <div class="field">
+        <label for="mode">Mode</label>
+        <select id="mode" name="mode">
+          <option value="fast">Fast — skip collaborative review when template is Fast</option>
+          <option value="deep" selected>Deep — plan &amp; approve (single templates)</option>
+        </select>
+      </div>
 
-      <label class="check">
-        <input type="checkbox" name="from_scratch" value="on" id="from_scratch"
-               {% if from_scratch %}checked{% endif %} />
-        Re-run from scratch <span class="muted">(clear cached 10-K &amp; local outputs, then research again)</span>
-      </label>
+      <div class="field field-checks">
+        <label class="check">
+          <input type="checkbox" name="collaborative" value="on" checked id="collaborative" />
+          Review plan before running <span class="muted">(ignored for All templates pack)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="from_scratch" value="on" id="from_scratch"
+                 {% if from_scratch %}checked{% endif %} />
+          Re-run from scratch <span class="muted">(clear cached 10-K &amp; local outputs, then research again)</span>
+        </label>
+      </div>
 
       {% if pin_required %}
-      <label for="pin">PIN</label>
-      <input id="pin" name="pin" type="password" inputmode="numeric" />
+      <div class="field">
+        <label for="pin">PIN</label>
+        <input id="pin" name="pin" type="password" inputmode="numeric" />
+      </div>
       {% endif %}
 
       <button type="submit">Start research</button>
@@ -75,7 +100,7 @@
         {% for j in recent_jobs %}
         <li>
           <a class="link" href="{{ j.href }}">{{ j.ticker }}</a>
-          <span class="muted">{{ j.status }} · {{ j.template }} · {{ j.created_at[:16] }}</span>
+          <span class="muted">{{ j.status }} · {{ j.template_label or j.template }} · {{ j.created_at[:16] }}</span>
         </li>
         {% endfor %}
       </ul>

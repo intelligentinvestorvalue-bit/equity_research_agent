@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-10-02T13:26:01.615929+00:00",
+  "job": {
+    "id": "6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1",
+    "ticker": "GRAB",
+    "mode": "gems",
+    "goal": "",
+    "template": "gems",
+    "collaborative": false,
+    "llm_provider": "google",
+    "status": "completed",
+    "stage": "done",
+    "message": "Completed 11 Gem reports via deep-research-preview-04-2026",
+    "created_at": "2026-10-02T13:25:50.233401+00:00",
+    "finished_at": "2026-10-02T13:25:50.260334+00:00",
+    "plan": null,
+    "result": {
+      "kind": "gems",
+      "ticker": "GRAB",
+      "company_name": "Grab Holdings Limited",
+      "job_id": "6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1",
+      "llm_provider": "google",
+      "model": "deep-research-preview-04-2026",
+      "created_at": "2026-10-02T13:26:01.593477+00:00",
+      "goal": "",
+      "gem_reports": [
+        {
+          "id": "fundamental_deep_dive",
+          "name": "Fundamental Deep Dive & Sell-Side Analyst",
+          "short_title": "Fundamental Sell-Side",
+          "icon": "\ud83d\udcca",
+          "tagline": "Wall Street consensus variance, revenue segment models, earnings quality, and DCF triangulation.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Fundamental Deep Dive & Sell-Side Analyst\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 requests per day on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/fundamental_deep_dive.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/fundamental_deep_dive.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/fundamental_deep_dive.md",
+          "pdf_bytes_len": 2728,
+          "docx_bytes_len": 36934,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 requests per day on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "growth_tech_investor",
+          "name": "High-Growth & Tech Equity Investor",
+          "short_title": "Growth & Tech Investor",
+          "icon": "\ud83d\ude80",
+          "tagline": "TAM/SAM expansion, unit economics, Rule of 40, platform moats, and growth multiples.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# High-Growth & Tech Equity Investor\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/growth_tech_investor.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/growth_tech_investor.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/growth_tech_investor.md",
+          "pdf_bytes_len": 2712,
+          "docx_bytes_len": 36943,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "quality_compounder",
+          "name": "Quality & Value Compounder",
+          "short_title": "Quality Compounder",
+          "icon": "\ud83d\udc8e",
+          "tagline": "ROIC durability, economic moats, capital allocation discipline, and margin of safety.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Quality & Value Compounder\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 requests per day on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/quality_compounder.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/quality_compounder.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/quality_compounder.md",
+          "pdf_bytes_len": 2680,
+          "docx_bytes_len": 36929,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 requests per day on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "forensic_accounting_bear",
+          "name": "Forensic Accounting & Red-Team Bear Case",
+          "short_title": "Forensic & Red-Team Bear",
+          "icon": "\ud83d\udd0d",
+          "tagline": "Accounting red flags, working capital anomalies, Altman Z-Score, and short-seller thesis.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Forensic Accounting & Red-Team Bear Case\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 requests per day on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/forensic_accounting_bear.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/forensic_accounting_bear.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/forensic_accounting_bear.md",
+          "pdf_bytes_len": 2726,
+          "docx_bytes_len": 36936,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 requests per day on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "management_catalyst",
+          "name": "Management Governance & Catalyst Engine",
+          "short_title": "Governance & Catalysts",
+          "icon": "\ud83c\udfaf",
+          "tagline": "Executive compensation alignment, insider ownership, operational milestones, and catalyst calendar.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Management Governance & Catalyst Engine\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/management_catalyst.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/management_catalyst.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/management_catalyst.md",
+          "pdf_bytes_len": 2734,
+          "docx_bytes_len": 36943,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "options_flows_execution",
+          "name": "Institutional Flows & Options Execution",
+          "short_title": "Options & Institutional Flows",
+          "icon": "\ud83d\udcc8",
+          "tagline": "13F institutional accumulation, short interest, options volatility skew, and structured trade ideas.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Institutional Flows & Options Execution\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/options_flows_execution.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/options_flows_execution.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/options_flows_execution.md",
+          "pdf_bytes_len": 2724,
+          "docx_bytes_len": 36942,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "competitive_peer_benchmarking",
+          "name": "Industry Structure, Porter's 5 Forces & Peer Benchmarking",
+          "short_title": "Competitive & Peers",
+          "icon": "\u2694\ufe0f",
+          "tagline": "Porter's 5 forces, direct peer matrix, unit economics, market share trends, and economic moat depth.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Industry Structure, Porter's 5 Forces & Peer Benchmarking\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/competitive_peer_benchmarking.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/competitive_peer_benchmarking.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/competitive_peer_benchmarking.md",
+          "pdf_bytes_len": 2802,
+          "docx_bytes_len": 36957,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "macro_geopolitical_cycle",
+          "name": "Macroeconomic, Interest Rates & Geopolitical Strategist",
+          "short_title": "Macro & Geopolitics",
+          "icon": "\ud83c\udf10",
+          "tagline": "Fed interest rate path, business cycle regime, inflation pass-through, FX exposure, and geopolitical supply chain risks.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Macroeconomic, Interest Rates & Geopolitical Strategist\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/macro_geopolitical_cycle.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/macro_geopolitical_cycle.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/macro_geopolitical_cycle.md",
+          "pdf_bytes_len": 2785,
+          "docx_bytes_len": 36952,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "dividend_capital_return",
+          "name": "Dividend Safety & Total Shareholder Yield Specialist",
+          "short_title": "Dividends & Capital Return",
+          "icon": "\ud83d\udcb0",
+          "tagline": "FCF dividend coverage, payout safety score, buyback cannibalization vs SBC dilution, and recession stress tests.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Dividend Safety & Total Shareholder Yield Specialist\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/dividend_capital_return.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/dividend_capital_return.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/dividend_capital_return.md",
+          "pdf_bytes_len": 2775,
+          "docx_bytes_len": 36950,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "technical_quant_momentum",
+          "name": "Technical Analysis & Quantitative Factor Desk",
+          "short_title": "Technicals & Quant Momentum",
+          "icon": "\ud83d\udcc9",
+          "tagline": "Multi-timeframe price action, Volume Profile (POC/VAH/VAL), moving average confluence, and Fama-French factor deciles.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Technical Analysis & Quantitative Factor Desk\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/technical_quant_momentum.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/technical_quant_momentum.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/technical_quant_momentum.md",
+          "pdf_bytes_len": 2750,
+          "docx_bytes_len": 36944,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        },
+        {
+          "id": "regulatory_legal_antitrust",
+          "name": "Regulatory, Legal, Antitrust & ESG Risk Auditor",
+          "short_title": "Regulatory & Legal Auditor",
+          "icon": "\u2696\ufe0f",
+          "tagline": "DOJ/FTC antitrust scrutiny, material litigation, patent cliff defense, labor/union exposure, and compliance audits.",
+          "model": "deep-research-preview-04-2026",
+          "report_markdown": "# Regulatory, Legal, Antitrust & ESG Risk Auditor\n\n*Analysis failed: Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}*",
+          "pdf_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/regulatory_legal_antitrust.pdf",
+          "docx_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/regulatory_legal_antitrust.docx",
+          "md_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/results/regulatory_legal_antitrust.md",
+          "pdf_bytes_len": 2767,
+          "docx_bytes_len": 36951,
+          "error": "Google Deep Research create error HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model deep-research-pro-preview (limit: 0 input tokens per minute on Free Tier). Please upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}",
+          "status": "failed"
+        }
+      ],
+      "all_zip_url": "/gems/6c2aa29a-01cd-4c5b-b5de-6d00cfb09bc1/all-reports.zip",
+      "report_count": 11,
+      "email_status": {
+        "sent": true,
+        "message": "Successfully emailed 11 individual PDF(s) to intelligentinvestorvalue@gmail.com",
+        "recipient": "intelligentinvestorvalue@gmail.com",
+        "pdf_count": 11,
+        "attached_files": [
+          "GRAB_fundamental_deep_dive.pdf",
+          "GRAB_growth_tech_investor.pdf",
+          "GRAB_quality_compounder.pdf",
+          "GRAB_forensic_accounting_bear.pdf",
+          "GRAB_management_catalyst.pdf",
+          "GRAB_options_flows_execution.pdf",
+          "GRAB_competitive_peer_benchmarking.pdf",
+          "GRAB_macro_geopolitical_cycle.pdf",
+          "GRAB_dividend_capital_return.pdf",
+          "GRAB_technical_quant_momentum.pdf",
+          "GRAB_regulatory_legal_antitrust.pdf"
+        ]
+      }
+    },
+    "error": null,
+    "thoughts": [
+      {
+        "ts": "2026-10-02T13:25:50.287255+00:00",
+        "kind": "think",
+        "message": "Initializing multi-Gem research for GRAB across 11 specialized Gem(s) using deep-research-preview-04-2026."
+      },
+      {
+        "ts": "2026-10-02T13:25:51.028783+00:00",
+        "kind": "act",
+        "message": "[1/11] Running Fundamental Deep Dive & Sell-Side Analyst (Fundamental Sell-Side) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:51.914378+00:00",
+        "kind": "act",
+        "message": "[2/11] Running High-Growth & Tech Equity Investor (Growth & Tech Investor) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:52.675799+00:00",
+        "kind": "act",
+        "message": "[3/11] Running Quality & Value Compounder (Quality Compounder) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:53.474348+00:00",
+        "kind": "act",
+        "message": "[4/11] Running Forensic Accounting & Red-Team Bear Case (Forensic & Red-Team Bear) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:54.241691+00:00",
+        "kind": "act",
+        "message": "[5/11] Running Management Governance & Catalyst Engine (Governance & Catalysts) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:55.126325+00:00",
+        "kind": "act",
+        "message": "[6/11] Running Institutional Flows & Options Execution (Options & Institutional Flows) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:55.907673+00:00",
+        "kind": "act",
+        "message": "[7/11] Running Industry Structure, Porter's 5 Forces & Peer Benchmarking (Competitive & Peers) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:56.665552+00:00",
+        "kind": "act",
+        "message": "[8/11] Running Macroeconomic, Interest Rates & Geopolitical Strategist (Macro & Geopolitics) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:57.429054+00:00",
+        "kind": "act",
+        "message": "[9/11] Running Dividend Safety & Total Shareholder Yield Specialist (Dividends & Capital Return) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:58.192320+00:00",
+        "kind": "act",
+        "message": "[10/11] Running Technical Analysis & Quantitative Factor Desk (Technicals & Quant Momentum) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:59.034587+00:00",
+        "kind": "act",
+        "message": "[11/11] Running Regulatory, Legal, Antitrust & ESG Risk Auditor (Regulatory & Legal Auditor) via deep-research-preview-04-2026\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:25:59.797557+00:00",
+        "kind": "act",
+        "message": "Dispatching 11 individual PDF report(s) to intelligentinvestorvalue@gmail.com\u2026"
+      },
+      {
+        "ts": "2026-10-02T13:26:01.543845+00:00",
+        "kind": "think",
+        "message": "Email successfully sent with 11 individual PDF attachment(s) to intelligentinvestorvalue@gmail.com."
+      },
+      {
+        "ts": "2026-10-02T13:26:01.570277+00:00",
+        "kind": "think",
+        "message": "Completed research for 11 Gem(s). Individual PDFs and Word files ready."
+      }
+    ]
+  },
+  "charts": []
+}

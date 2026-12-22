@@ -19,6 +19,11 @@
       <p id="state" class="status">Starting…</p>
       <p id="detail" class="fine"></p>
       <div class="bar"><div id="fill"></div></div>
+      <div class="actions" style="margin-top:0.75rem">
+        <button type="button" id="cancel-btn" class="btn danger compact" hidden>
+          Cancel deep dive
+        </button>
+      </div>
     </div>
 
     <section class="think-panel" aria-label="Thinking">
@@ -42,13 +47,44 @@
     const thoughtsEl = document.getElementById("thoughts");
     const packPanel = document.getElementById("pack-panel");
     const packList = document.getElementById("pack-list");
+    const cancelBtn = document.getElementById("cancel-btn");
     let lastThoughtCount = 0;
+    let cancelling = false;
 
     const stageWidth = {
       queued: "8%", starting: "12%", plan: "18%", planning: "20%",
       pack: "35%", quant: "28%", valuation: "38%", web: "50%", think: "62%",
-      critique: "72%", charts: "82%", sec: "70%", nlp: "88%", done: "100%", error: "100%"
+      critique: "72%", charts: "82%", sec: "70%", nlp: "88%", done: "100%",
+      error: "100%", cancelled: "100%"
     };
+
+    cancelBtn.addEventListener("click", async () => {
+      if (cancelling) return;
+      if (!confirm("Cancel this deep dive and free Ollama / the LLM now?")) return;
+      cancelling = true;
+      cancelBtn.disabled = true;
+      cancelBtn.textContent = "Cancelling…";
+      try {
+        const res = await fetch(`/api/jobs/${jobId}/cancel`, { method: "POST" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          detailEl.textContent = data.detail || "Could not cancel";
+          cancelling = false;
+          cancelBtn.disabled = false;
+          cancelBtn.textContent = "Cancel deep dive";
+          return;
+        }
+        stateEl.textContent = "cancelled · cancelled";
+        stateEl.className = "status warn";
+        detailEl.textContent = "Cancelled — Ollama / LLM freed for other work.";
+        cancelBtn.hidden = true;
+      } catch (e) {
+        detailEl.textContent = "Cancel request failed — retry.";
+        cancelling = false;
+        cancelBtn.disabled = false;
+        cancelBtn.textContent = "Cancel deep dive";
+      }
+    });
 
     function renderThoughts(thoughts) {
       if (!thoughts || thoughts.length === lastThoughtCount) return;
@@ -74,18 +110,19 @@
       if (!data.is_pack) return;
       packPanel.hidden = false;
       const prog = data.pack_progress || {};
-      const total = prog.total || 5;
+      const total = prog.total || 6;
       const idx = prog.index || (data.pack_reports || []).length || 0;
       fillEl.style.width = `${Math.min(95, Math.round((idx / total) * 90) + 5)}%`;
       const doneIds = new Set((data.pack_reports || []).map((r) => r.id));
       const labels = {
+        equity: "Equity analyst (MD note)",
         memo: "Institutional deep dive (memo)",
         valuation: "Valuation",
         deep: "Full diligence",
         income: "Options income",
         fast: "Fast quant",
       };
-      const order = ["memo", "valuation", "deep", "income", "fast"];
+      const order = ["equity", "memo", "valuation", "deep", "income", "fast"];
       packList.innerHTML = "";
       order.forEach((id) => {
         const row = (data.pack_reports || []).find((r) => r.id === id);
@@ -108,13 +145,15 @@
         if (!data.is_pack) fillEl.style.width = stageWidth[data.stage] || "20%";
         renderThoughts(data.thoughts || []);
         renderPack(data);
+        cancelBtn.hidden = !data.cancellable || cancelling;
         if (data.status === "completed") {
           window.location.href = `/jobs/${jobId}/report`;
           return;
         }
-        if (data.status === "failed") {
+        if (data.status === "failed" || data.status === "cancelled") {
           stateEl.className = "status warn";
-          detailEl.textContent = data.error || data.message || "Failed";
+          detailEl.textContent = data.error || data.message || data.status;
+          cancelBtn.hidden = true;
           return;
         }
       } catch (e) {

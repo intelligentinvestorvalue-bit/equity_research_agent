@@ -1,0 +1,1670 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-08-15T03:47:54.394791+00:00",
+  "job": {
+    "id": "081a09dd-65f8-4d5e-af2a-f2d678583825",
+    "ticker": "APTV",
+    "mode": "deep",
+    "goal": "",
+    "template": "equity",
+    "collaborative": false,
+    "llm_provider": "google",
+    "status": "completed",
+    "stage": "done",
+    "message": "Complete",
+    "created_at": "2026-08-15T03:46:50.479015+00:00",
+    "finished_at": "2026-08-15T03:47:54.373848+00:00",
+    "plan": {
+      "ticker": "APTV",
+      "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+      "mode": "deep",
+      "template": "equity",
+      "sections": [
+        {
+          "id": "fundamentals",
+          "title": "(1) Snapshot, KPIs & capital structure",
+          "enabled": true,
+          "tools": [
+            "get_fundamentals"
+          ],
+          "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+          "queries": []
+        },
+        {
+          "id": "multiples",
+          "title": "(2) EV/EBITDA priced-in scenarios",
+          "enabled": true,
+          "tools": [
+            "run_ev_ebitda"
+          ],
+          "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+          "queries": []
+        },
+        {
+          "id": "valuation",
+          "title": "(3) DCF cross-check",
+          "enabled": true,
+          "tools": [
+            "run_dcf"
+          ],
+          "notes": "FCF DCF as second valuation lens vs multiples",
+          "queries": []
+        },
+        {
+          "id": "peers",
+          "title": "(4) Peer & factor comps",
+          "enabled": true,
+          "tools": [
+            "get_peer_comps"
+          ],
+          "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+          "queries": []
+        },
+        {
+          "id": "earnings",
+          "title": "(5) Earnings & surprise history",
+          "enabled": true,
+          "tools": [
+            "get_earnings"
+          ],
+          "notes": "EPS estimate vs actual vs 1-day move when available",
+          "queries": []
+        },
+        {
+          "id": "web_analysts",
+          "title": "(6a) Street / narrative web",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Analyst targets, thesis debates, guidance headlines",
+          "queries": [
+            "stock analyst price target OR consensus",
+            "stock rating OR upgrade OR downgrade OR wall street",
+            "guidance OR investor day OR catalyst"
+          ]
+        },
+        {
+          "id": "web_drivers",
+          "title": "(6b) Drivers & proxies",
+          "enabled": true,
+          "tools": [
+            "search_web"
+          ],
+          "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+          "queries": [
+            "outlook OR catalyst OR commodity OR demand drivers",
+            "sector drivers OR market demand OR competitive position",
+            "backlog OR contract OR refinancing OR leverage"
+          ]
+        },
+        {
+          "id": "sec_fetch",
+          "title": "(7a) SEC 10-K intake",
+          "enabled": true,
+          "tools": [
+            "fetch_10k"
+          ],
+          "notes": "Latest 10-K for business, risks, and MD&A",
+          "queries": []
+        },
+        {
+          "id": "recent_filings",
+          "title": "(7b) Recent 10-Q / 8-K headlines",
+          "enabled": true,
+          "tools": [
+            "fetch_recent_filings"
+          ],
+          "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+          "queries": []
+        },
+        {
+          "id": "business",
+          "title": "(7c) Business overview (Item 1)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1"
+          ],
+          "notes": "Company setup & business model from 10-K Item 1",
+          "queries": []
+        },
+        {
+          "id": "risks",
+          "title": "(7d) Risk factors (Item 1A)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_1a"
+          ],
+          "notes": "Falsification inputs from filing risks",
+          "queries": []
+        },
+        {
+          "id": "mda",
+          "title": "(7e) MD&A (Item 7)",
+          "enabled": true,
+          "tools": [
+            "summarize_item_7"
+          ],
+          "notes": "Guidance cues and operating commentary",
+          "queries": []
+        },
+        {
+          "id": "associate",
+          "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+          "enabled": true,
+          "tools": [
+            "analyze_associate"
+          ],
+          "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+          "queries": []
+        },
+        {
+          "id": "scenario_ranges",
+          "title": "(7f) Headwind / tailwind price ranges",
+          "enabled": true,
+          "tools": [
+            "build_scenario_ranges"
+          ],
+          "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+          "queries": []
+        },
+        {
+          "id": "altman",
+          "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+          "enabled": true,
+          "tools": [
+            "run_altman_z"
+          ],
+          "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+          "queries": []
+        },
+        {
+          "id": "drivers",
+          "title": "(8) Quarterly driver correlations",
+          "enabled": true,
+          "tools": [
+            "analyze_drivers"
+          ],
+          "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+          "queries": []
+        },
+        {
+          "id": "memo",
+          "title": "(9) MD equity-analyst note",
+          "enabled": true,
+          "tools": [
+            "draft_memo_sections"
+          ],
+          "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+          "queries": []
+        }
+      ],
+      "constraints": {
+        "max_steps": 12,
+        "max_sources": 40,
+        "mode": "deep"
+      },
+      "planner_mode": "template",
+      "summary_markdown": "# Research plan \u2014 APTV\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 3.5%, FCF margin 6.6%, WACC 8.0%\n- Bull: growth 10.5%, FCF margin 9.6%, WACC 7.0%\n- Bear: growth -3.5%, FCF margin 4.6%, WACC 10.0%\n\n## EV/EBITDA assumptions\n- Base: EBITDA 2271000000.0, multiple 6.7x\n- Bull: EBITDA 2725200000.0, multiple 8.4x\n- Bear: EBITDA 1589700000.0, multiple 5.0x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+      "assumptions": {
+        "method": "revenue_fcf_dcf",
+        "explicit_years": 5,
+        "base": {
+          "label": "base",
+          "revenue_growth": 0.03474864302744382,
+          "fcf_margin": 0.06599666633983724,
+          "wacc": 0.07971775594900865,
+          "terminal_growth": 0.025,
+          "explicit_years": 5
+        },
+        "bull": {
+          "label": "bull",
+          "revenue_growth": 0.10474864302744383,
+          "fcf_margin": 0.09599666633983724,
+          "wacc": 0.06971775594900866,
+          "terminal_growth": 0.03,
+          "explicit_years": 5
+        },
+        "bear": {
+          "label": "bear",
+          "revenue_growth": -0.035251356972556186,
+          "fcf_margin": 0.04599666633983723,
+          "wacc": 0.09971775594900865,
+          "terminal_growth": 0.015,
+          "explicit_years": 5
+        },
+        "notes": [
+          "Retail/lease-heavy issuer: DCF equity bridge uses Funded Net Debt (bonds + bank debt \u2212 cash), excluding ASC 842 / capital lease liabilities.",
+          "Base revenue growth seeded from historical rate (3.5%).",
+          "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+          "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $1.01B, D&A $991.00M, implied UFCF $1.35B.",
+          "Reported FCF (OCF \u2212 |capex|) is $1.53B; DCF projects unlevered FCF, not levered FCF.",
+          "Rf 4.25% (10y heuristic) + beta 1.36 \u00d7 ERP 5.0% \u2192 r_e 11.05%.",
+          "r_d 4.78% pretax, tax 21.0% \u2192 after-tax 3.78%.",
+          "Weights E/V 57.7% / D/V 42.3% \u2192 WACC 7.97%."
+        ],
+        "seed_revenue": 20398000000.0,
+        "seed_fcf": 1529000000.0,
+        "seed_shares": 207633331.0,
+        "seed_net_debt": 5700000000.0,
+        "user_edited": false
+      },
+      "multiples": {
+        "method": "ev_ebitda",
+        "metric_label": "EBITDA",
+        "base": {
+          "label": "base",
+          "ebitda": 2271000000.0,
+          "multiple": 6.698946677234698
+        },
+        "bull": {
+          "label": "bull",
+          "ebitda": 2725200000.0,
+          "multiple": 8.373683346543373
+        },
+        "bear": {
+          "label": "bear",
+          "ebitda": 1589700000.0,
+          "multiple": 5.0242100079260235
+        },
+        "notes": [
+          "Base EBITDA seeded from latest reported/TTM figure (2,271,000,000).",
+          "Base multiple seeded from current EV/EBITDA (6.7x)."
+        ],
+        "seed_ebitda": 2271000000.0,
+        "seed_multiple": 6.698946677234698,
+        "seed_net_debt": 6243000000.0,
+        "seed_shares": 207633331.0,
+        "user_edited": false
+      }
+    },
+    "result": {
+      "ticker": "APTV",
+      "mode": "deep",
+      "generated_at": "2026-08-15T03:46:52.741787+00:00",
+      "financials_path": "C:\\DevWork\\equity_research_agent\\output\\APTV_financials.json",
+      "report_path": "C:\\DevWork\\equity_research_agent\\output\\APTV_analysis_report.md",
+      "report_markdown": "# APTV \u2014 Planned Research Report\n\n> Not investment advice. Local research draft only.\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Plan executed\n\n- **(1) Snapshot, KPIs & capital structure** (`fundamentals`): get_fundamentals\n  - Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n- **(2) EV/EBITDA priced-in scenarios** (`multiples`): run_ev_ebitda\n  - Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n- **(3) DCF cross-check** (`valuation`): run_dcf\n  - FCF DCF as second valuation lens vs multiples\n- **(4) Peer & factor comps** (`peers`): get_peer_comps\n  - Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n- **(5) Earnings & surprise history** (`earnings`): get_earnings\n  - EPS estimate vs actual vs 1-day move when available\n- **(6a) Street / narrative web** (`web_analysts`): search_web\n  - Analyst targets, thesis debates, guidance headlines\n- **(6b) Drivers & proxies** (`web_drivers`): search_web\n  - Operating KPIs, contracts, refinancing, sector drivers\n- **(7a) SEC 10-K intake** (`sec_fetch`): fetch_10k\n  - Latest 10-K for business, risks, and MD&A\n- **(7b) Recent 10-Q / 8-K headlines** (`recent_filings`): fetch_recent_filings\n  - Catalyst calendar inputs \u2014 meta only, not full parse\n- **(7c) Business overview (Item 1)** (`business`): summarize_item_1\n  - Company setup & business model from 10-K Item 1\n- **(7d) Risk factors (Item 1A)** (`risks`): summarize_item_1a\n  - Falsification inputs from filing risks\n- **(7e) MD&A (Item 7)** (`mda`): summarize_item_7\n  - Guidance cues and operating commentary\n- **(7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`): analyze_associate\n  - Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n- **(7f) Headwind / tailwind price ranges** (`scenario_ranges`): build_scenario_ranges\n  - Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n- **(7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`): run_altman_z\n  - Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n- **(8) Quarterly driver correlations** (`drivers`): analyze_drivers\n  - Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n- **(9) MD equity-analyst note** (`memo`): draft_memo_sections\n  - Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Fundamentals [S1]\n- Company: Aptiv PLC\n- Sector / industry: Consumer Cyclical / Auto Parts\n- Price: 49.56\n- 52-week range: $46.16 \u2013 $88.93\n- Market cap: $10.29B\n- Enterprise value: $15.21B\n- Shares outstanding: 207.63M\n- Beta: 1.36\n- Book equity: $9.21B\n- Revenue (latest): $20.40B\n- EBITDA (latest): $2.27B\n- Free cash flow (latest): $1.53B\n- Operating income: $2.02B\n- Operating margin: 9.9%\n- EV / EBITDA: 6.7x\n- ROIC: 8.3%\n- FCF yield: 14.9%\n- Debt / Equity: 0.8791137178233952\n- FCF / share: $7.36\n- Revenue / share: $98.24\n\n### Capital structure\n- Cash: $1.85B\n- Short-term debt: $81.00M\n- Long-term debt: $7.47B\n- Total debt (reported, may include leases): $8.09B\n- Funded financial debt (bonds/bank): $7.55B\n- Lease liabilities (ASC 842 / capital leases): $543.00M\n- Net debt (total \u2212 cash): $6.24B\n- Funded net debt (funded \u2212 cash): $5.70B\n- Net debt / EBITDA (reported): 2.7x\n- Funded net debt / EBITDA: 2.5x\n- Working capital: $3.71B\n- Total assets: $23.41B\n- Total liabilities: $13.91B\n- Retained earnings: $6.23B\n- Current ratio: 1.7x\n\n### Growth\n- Revenue CAGR: 5.3%\n- FCF CAGR: 54.0%\n- Latest revenue YoY: 3.5%\n- Latest FCF YoY: -5.4%\n\n### Market expectations (yfinance, sparse)\n- Mean target: $66.61\n- Target range: $55.00 \u2013 $78.00\n- Recommendation: buy\n\n_Consensus revenue/EBITDA forecasts are often unavailable via free feeds; treat targets as point-in-time only._\n\n### Historical KPIs (multi-year)\n\n| Year | Revenue | OCF | Capex | FCF | EBITDA | LT debt | Cash | Net debt | Net income |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| 2025 | $20.40B | $2.19B | $656.00M | $1.53B | $2.27B | $7.47B | $1.85B | $5.62B | $165.00M |\n| 2024 | $19.71B | $2.45B | $830.00M | $1.62B | $3.45B | $7.84B | $1.57B | $6.27B | $1.79B |\n| 2023 | $20.05B | $1.90B | $906.00M | $990.00M | $2.53B | $6.20B | $1.64B | $4.56B | $2.94B |\n| 2022 | $17.49B | $1.26B | $844.00M | $419.00M | $1.97B | $6.45B | $1.53B | $4.92B | $594.00M |\n\n## Charts\n\n### Revenue & FCF history\n![Revenue & FCF history](/charts/APTV_equity_revenue_fcf.png)\n\n### DCF scenario prices\n![DCF scenario prices](/charts/APTV_equity_dcf_scenarios.png)\n\n### Base-case FCF path\n![Base-case FCF path](/charts/APTV_equity_base_fcf_path.png)\n\n### EV/EBITDA scenario prices\n![EV/EBITDA scenario prices](/charts/APTV_equity_ev_ebitda_scenarios.png)\n\n### Headwind/tailwind price ranges\n![Headwind/tailwind price ranges](/charts/APTV_equity_scenario_ranges.png)\n\n### Normalized price vs peers\n![Normalized price vs peers](/charts/APTV_equity_peers_normalized.png)\n\n## DCF valuation (base / bull / bear) [S3]\n\n> UFCF DCF: NOPAT + D&A \u2212 Capex \u2212 \u0394NWC (\u0394NWC = 0 if unobserved). EV \u2192 equity bridge is explicit. Impaired equity uses a $0 option floor. Not investment advice; assumptions are editable heuristics.\n\n- Spot price: $49.56\n- Base revenue: $20.40B\n- Shares: 207.63M\n- Funded net debt (ex-leases): $5.70B\n\n- Lease liabilities (not in funded DCF bridge): $543.00M\n- Reported net debt (incl. leases): $6.24B\n\n\n### EV \u2192 equity bridge (base)\n\n- PV of explicit UFCF: $5.88B\n- PV of terminal value: $17.65B\n- **Enterprise value:** $23.53B\n- Less net debt (Funded net debt (ex-leases)): $5.70B\n- Equity value (raw): $17.83B\n- Equity value (published): $17.83B\n- Diluted shares: 207.63M\n\n- **Share price:** $85.87\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">Yr1 g \u2192 term. g</th><th class=\"num\">UFCF margin</th><th class=\"num\">WACC</th><th class=\"num\">Term. g</th><th class=\"num\">EV</th><th class=\"num\">Equity (pub.)</th><th class=\"num\">Share price</th><th class=\"num\">Upside</th></tr></thead><tbody><tr><td>bear</td><td class=\"num\">-3.5% \u2192 1.5%</td><td class=\"num\">4.6%</td><td class=\"num\">10.0%</td><td class=\"num\">1.5%</td><td class=\"num\">$10.00B</td><td class=\"num\">$4.30B</td><td class=\"num\">$20.73</td><td class=\"num\">-58.2%</td></tr><tr><td>base</td><td class=\"num\">3.5% \u2192 2.5%</td><td class=\"num\">6.6%</td><td class=\"num\">8.0%</td><td class=\"num\">2.5%</td><td class=\"num\">$23.53B</td><td class=\"num\">$17.83B</td><td class=\"num\">$85.87</td><td class=\"num\">73.3%</td></tr><tr><td>bull</td><td class=\"num\">10.5% \u2192 3.0%</td><td class=\"num\">9.6%</td><td class=\"num\">7.0%</td><td class=\"num\">3.0%</td><td class=\"num\">$40.27B</td><td class=\"num\">$34.57B</td><td class=\"num\">$166.47</td><td class=\"num\">235.9%</td></tr></tbody></table></div>\n\n**Terminal-value cap (base):** PV(TV) reduced so it does not exceed 75% of enterprise value (explicit UFCF remains at least 25% of EV).\n\n**Terminal-value cap (bull):** PV(TV) reduced so it does not exceed 75% of enterprise value (explicit UFCF remains at least 25% of EV).\n\n### Assumption notes\n- Retail/lease-heavy issuer: DCF equity bridge uses Funded Net Debt (bonds + bank debt \u2212 cash), excluding ASC 842 / capital lease liabilities.\n- Base revenue growth seeded from historical rate (3.5%).\n- Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).\n- UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $1.01B, D&A $991.00M, implied UFCF $1.35B.\n- Reported FCF (OCF \u2212 |capex|) is $1.53B; DCF projects unlevered FCF, not levered FCF.\n- Rf 4.25% (10y heuristic) + beta 1.36 \u00d7 ERP 5.0% \u2192 r_e 11.05%.\n- r_d 4.78% pretax, tax 21.0% \u2192 after-tax 3.78%.\n- Weights E/V 57.7% / D/V 42.3% \u2192 WACC 7.97%.\n- DCF net debt basis: Funded Net Debt (ex-leases).\n- Cash flows labeled UFCF: projected as revenue \u00d7 UFCF margin (NOPAT+D&A\u2212Capex\u2212\u0394NWC identity).\n\n\n### Normalized DCF sensitivity matrix\n\n> Growth \u00b120% crossed with UFCF / operating margin \u00b1150 bps around the base path.\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Growth case</th><th>Margin case</th><th class=\"num\">Share price</th><th class=\"num\">Upside vs spot</th></tr></thead><tbody>\n<tr><td>growth-20%</td><td>margin-150bps</td><td class=\"num\">$58.96</td><td class=\"num\">19%</td></tr>\n<tr><td>growth-20%</td><td>base margin</td><td class=\"num\">$84.38</td><td class=\"num\">70%</td></tr>\n<tr><td>growth-20%</td><td>margin+150bps</td><td class=\"num\">$109.80</td><td class=\"num\">122%</td></tr>\n<tr><td>base growth</td><td>margin-150bps</td><td class=\"num\">$60.12</td><td class=\"num\">21%</td></tr>\n<tr><td>base growth</td><td>base margin</td><td class=\"num\">$85.87</td><td class=\"num\">73%</td></tr>\n<tr><td>base growth</td><td>margin+150bps</td><td class=\"num\">$111.63</td><td class=\"num\">125%</td></tr>\n<tr><td>growth+20%</td><td>margin-150bps</td><td class=\"num\">$61.28</td><td class=\"num\">24%</td></tr>\n<tr><td>growth+20%</td><td>base margin</td><td class=\"num\">$87.38</td><td class=\"num\">76%</td></tr>\n<tr><td>growth+20%</td><td>margin+150bps</td><td class=\"num\">$113.48</td><td class=\"num\">129%</td></tr>\n</tbody></table></div>\n\n### Base-case projected FCF\n\n- Year 1: revenue $21.11B, FCF $1.39B (PV $1.29B), growth 3.5%\n- Year 2: revenue $21.79B, FCF $1.44B (PV $1.23B), growth 3.2%\n- Year 3: revenue $22.44B, FCF $1.48B (PV $1.18B), growth 3.0%\n- Year 4: revenue $23.06B, FCF $1.52B (PV $1.12B), growth 2.7%\n- Year 5: revenue $23.63B, FCF $1.56B (PV $1.06B), growth 2.5%\n- Terminal value $25.90B (PV $17.65B)\n\n## Valuation \u2014 EV/EBITDA scenarios [S2]\n\n> Priced-in model: implied price = (EBITDA \u00d7 EV/EBITDA \u2212 net debt) \u00f7 shares. Not a forecast.\n\n- Spot: $49.56\n- Net debt used: $6.24B\n- Operating metric: EBITDA\n\n<div class=\"table-scroll\"><table class=\"fin-table\"><thead><tr><th>Scenario</th><th class=\"num\">EBITDA</th><th class=\"num\">EV/EBITDA</th><th class=\"num\">Implied EV</th><th class=\"num\">Equity value</th><th class=\"num\">Implied price</th></tr></thead><tbody>\n<tr><td>bear</td><td class=\"num\">$1.59B</td><td class=\"num\">5.0x</td><td class=\"num\">$7.99B</td><td class=\"num\">$1.74B</td><td class=\"num\">$8.40</td></tr>\n<tr><td>base</td><td class=\"num\">$2.27B</td><td class=\"num\">6.7x</td><td class=\"num\">$15.21B</td><td class=\"num\">$8.97B</td><td class=\"num\">$43.20</td></tr>\n<tr><td>bull</td><td class=\"num\">$2.73B</td><td class=\"num\">8.4x</td><td class=\"num\">$22.82B</td><td class=\"num\">$16.58B</td><td class=\"num\">$79.84</td></tr>\n</tbody></table></div>\n\n### Assumption notes\n- Base EBITDA seeded from latest reported/TTM figure (2,271,000,000).\n- Base multiple seeded from current EV/EBITDA (6.7x).\n\n## Scenario price ranges (headwinds & tailwinds) [S39]\n\n> Medium-term (18\u201336 months (medium / medium-long term)) driver \u2192 EV/EBITDA bridge. Distinct from the FCF DCF path. Not investment advice.\n\n- Spot: $49.56\n- Sparse Street mean target: $66.61\n- Anchor multiple: 6.7x (driver_ev_ebitda_bridge)\n- Anchor EBITDA: $2.27B\n- Probability-weighted midpoint: **$160.30** (heuristic weights, not a rating)\n- Driver extraction: `rules`\n\n### Headwinds (bear-case fuel)\n\n- **Balance-sheet / refinancing pressure** \u2014 sector=Consumer Cyclical industry=Auto Parts revenue=20398000000.0 ebitda=2271000000.0 fcf=1529000000.0 net_debt=6243000000.0 nd_ebitda=2.749009247027741 target=66.61111 rec=buy _(source: fundamentals)_\n- **Regulatory / legal risk** \u2014 ### Item 7 \u2014 MD&A - AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS The following management\u2019s discussion and analysis of financial condition and results of operation _(source: item_7)_\n- **Competitive / pricing pressure** \u2014 Aptiv Reports Fourth Quarter 2025 Financial Results Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter. This reflec _(source: web)_\n- **Margin / cost headwind** \u2014 Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus Aug 2, 2024 \u00b7 APTV exhibits a strong competitive position with a focus on innovation and strategic partnerships that _(source: web)_\n\n### Tailwinds (bull-case fuel)\n\n- **Positive free cash flow** \u2014 FCF $1.53B (yield 14.9%) _(source: fundamentals)_\n- **Street target implies upside** \u2014 Mean target $66.61 vs spot $49.56 _(source: fundamentals)_\n- **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - Set forth below are certain risks and uncertainties that could adversely affect our results of operations or financial condition and cause our actual r _(source: item_1a)_\n- **Contract / backlog wins** \u2014 ### Item 7 \u2014 MD&A - AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS The following management\u2019s discussion and analysis of financial condition and results of operation _(source: item_7)_\n- **Growth / execution upside** \u2014 Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What _(source: web)_\n- **Multiple re-rating / Street upgrades** \u2014 Aptiv PLC (APTV) Analyst Ratings, Estimates & Forecasts ... See Aptiv PLC (APTV) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades. _(source: web)_\n- **Capital returns / FCF inflection** \u2014 Aptiv PLC Research & Ratings | APTV | Barron'sAPTV Stock Price | Aptiv PLC Stock Quote (U.S.: NYSE ...Aptiv (APTV) Stock Price & OverviewAPTV Stock Price Quote | Morningstar 1 day  _(source: web)_\n\n### Price ranges by case\n\n| Case | Prob. | Metric vs TTM | Multiple | Price low | Mid | High | Upside vs spot |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| bear | 0.18 | 0.76x | 4.5x | $3.38 | $7.09 | $10.81 | -86% |\n| base | 0.44 | 1.06x | 6.7x | $42.16 | $47.60 | $53.04 | -4% |\n| bull | 0.38 | 1.23x | 29.2x | $324.03 | $363.37 | $402.72 | +633% |\n\n#### Bear \u2014 headwinds dominate\n\nHeadwinds bite: weaker operating trajectory and multiple compression. Equity duration shrinks if cash generation fails to offset leverage / competitive pressure.\n\n- **Range:** $3.38 \u2013 $10.81 (mid $7.09) \u00b7 EBITDA $1.73B \u00b7 multiple 4.5x\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Consumer Cyclical industry=Auto Parts revenue=20398000000.0 ebitda=2271000000.0 fcf=1529000000.0 net_debt=6243000000.0 nd_ebitda=2.749009247027741 target\n- Driver: **Regulatory / legal risk** \u2014 ### Item 7 \u2014 MD&A - AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS The following management\u2019s discussion and analysis of financial condition and \n- Driver: **Competitive / pricing pressure** \u2014 Aptiv Reports Fourth Quarter 2025 Financial Results Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth \n- Driver: **Margin / cost headwind** \u2014 Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus Aug 2, 2024 \u00b7 APTV exhibits a strong competitive position with a focus on innovation and strateg\n\n#### Base \u2014 mixed execution\n\nBalanced path: some tailwinds offset headwinds. Operating scale roughly holds with modest repair/normalization; valuation stays near the current EV/EBITDA anchor.\n\n- **Range:** $42.16 \u2013 $53.04 (mid $47.60) \u00b7 EBITDA $2.41B \u00b7 multiple 6.7x\n- Driver: **Positive free cash flow** \u2014 FCF $1.53B (yield 14.9%)\n- Driver: **Street target implies upside** \u2014 Mean target $66.61 vs spot $49.56\n- Driver: **Balance-sheet / refinancing pressure** \u2014 sector=Consumer Cyclical industry=Auto Parts revenue=20398000000.0 ebitda=2271000000.0 fcf=1529000000.0 net_debt=6243000000.0 nd_ebitda=2.749009247027741 target\n- Driver: **Regulatory / legal risk** \u2014 ### Item 7 \u2014 MD&A - AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS The following management\u2019s discussion and analysis of financial condition and \n\n#### Bull \u2014 tailwinds dominate\n\nTailwinds compound: operating improvement plus a re-rating toward peer or recovery multiples as balance-sheet and growth narratives improve.\n\n- **Range:** $324.03 \u2013 $402.72 (mid $363.37) \u00b7 EBITDA $2.79B \u00b7 multiple 29.2x\n- Driver: **Positive free cash flow** \u2014 FCF $1.53B (yield 14.9%)\n- Driver: **Street target implies upside** \u2014 Mean target $66.61 vs spot $49.56\n- Driver: **Product / pricing power** \u2014 ### Item 1A \u2014 Risk Factors - Set forth below are certain risks and uncertainties that could adversely affect our results of operations or financial condition an\n- Driver: **Contract / backlog wins** \u2014 ### Item 7 \u2014 MD&A - AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS The following management\u2019s discussion and analysis of financial condition and \n- Driver: **Growth / execution upside** \u2014 Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets \n\n### Method notes\n\n- Item 1A risks weighted toward headwinds.\n- Peer EV/EBITDA band 4.7x\u201330.8x (median 17.5x) informs multiple ranges.\n- Mapping follows Gemini/Perplexity-style scenario memos: qualitative drivers \u2192 operating metric & multiple paths \u2192 share-price ranges over a medium-term horizon.\n\n## Altman Z-score (medium-term bankruptcy risk) [S40]\n\n**Ticker:** APTV\n**Primary model:** `classic`\n**Z-score:** **2.06** \u2014 Grey zone\n\n### Medium-term read (18\u201336 months)\n\nElevated distress risk over a medium-term window \u2014 neither clearly safe nor clearly bankrupt. Stress cash, refinancing, and earnings durability.\n\n### Model scores\n\n| Model | Score | Zone guide |\n| --- | ---: | --- |\n| Classic public Z | 2.06 | >2.99 safe \u00b7 1.81\u20132.99 grey \u00b7 <1.81 distress |\n| Non-manufacturer Z'' | 2.97 | >2.60 safe \u00b7 1.10\u20132.60 grey \u00b7 <1.10 distress |\n\n### Inputs (latest statements / market)\n\n| Item | Value |\n| --- | ---: |\n| Total assets | $23.41B |\n| Total liabilities | $13.91B |\n| Working capital | $3.71B |\n| Current assets | $8.74B |\n| Current liabilities | $5.04B |\n| Retained earnings | $6.23B |\n| EBIT / operating income | $1.28B |\n| Sales / revenue | $20.40B |\n| Market value of equity | $10.29B |\n| Book equity | $9.21B |\n\n### Ratio components\n\n| Component | Definition | Value |\n| --- | --- | ---: |\n| X1 | Working capital / Total assets | 0.158 |\n| X2 | Retained earnings / Total assets | 0.266 |\n| X3 | EBIT / Total assets | 0.055 |\n| X4 | Market equity / Total liabilities | 0.740 |\n| X4b | Book equity / Total liabilities (Z'') | 0.662 |\n| X5 | Sales / Total assets | 0.871 |\n\n### Formulas\n\n- Classic Z = `1.2\u00b7X1 + 1.4\u00b7X2 + 3.3\u00b7X3 + 0.6\u00b7X4 + 1.0\u00b7X5`\n- Z'' = `6.56\u00b7X1 + 3.26\u00b7X2 + 6.72\u00b7X3 + 1.05\u00b7X4b`\n\n- _Altman Z is a statistical screen from historical samples \u2014 not a forecast or credit rating._\n- _Use alongside liquidity, covenants, and refinancing calendar over an 18\u201336 month horizon._\n- _Primary screen uses classic public Altman Z (manufacturing-oriented sample)._\n\n_Not investment advice. Altman thresholds are historical; banks/REITs/financials are poorly suited to these models._\n\n## Peer & factor comps\n\n- Sector / industry: Consumer Cyclical / Auto Parts\n- Peers: AMZN, WMT, TGT, COST, HD\n\n| Ticker | Company | EV/EBITDA | P/E | FCF yield | ND/EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| APTV | Aptiv PLC | 4.7x | 7.6x | 15.7% | 1.5x | 5.2% |\n| AMZN | Amazon.com, Inc. | 17.5x | 25.3x | 0.1% | 0.8x | 30.6% |\n| WMT | Walmart Inc. | 22.1x | 35.1x | 0.7% | 1.4x | 24.1% |\n| TGT | Target Corporation | 10.3x | 17.1x | \u2014 | 1.9x | 22.0% |\n| COST | Costco Wholesale Corporation | 30.8x | 42.4x | 1.6% | -0.1x | 29.2% |\n| HD | Home Depot, Inc. (The) | 16.0x | 21.0x | \u2014 | 2.5x | 128.4% |\n| **Peer median** | | 17.5x | 25.3x | 0.7% | 1.4x | 29.2% |\n\n- Peer set (heuristic sector/industry): AMZN, WMT, TGT, COST, HD\n- Beta vs AMZN (daily, ~5y overlap): 0.46\n\n_Price returns are price-only (dividends ignored). Peer set is heuristic, not a formal comps universe._\n\n## Earnings, guidance & revision catalysts\n\n- Next earnings (calendar): 2026-10-29\n\n| Date | EPS est | EPS actual | Surprise | 1-day move |\n|---|---:|---:|---:|---:|\n| 2026-10-29 | 1.33 | \u2014 | \u2014 | \u2014 |\n| 2026-08-04 | 1.43 | 1.63 | 0.20 | -1.5% |\n| 2026-05-05 | 1.58 | 1.71 | 0.13 | 3.6% |\n| 2026-02-02 | 1.86 | 1.86 | 0.00 | 0.3% |\n| 2025-10-30 | 1.83 | 2.17 | 0.34 | -1.2% |\n| 2025-07-31 | 1.83 | 2.12 | 0.29 | -4.4% |\n| 2025-05-01 | 1.53 | 1.69 | 0.16 | 3.5% |\n| 2025-02-06 | 1.65 | 1.75 | 0.10 | 1.0% |\n| 2024-10-31 | 1.66 | 1.83 | 0.17 | -0.8% |\n| 2024-08-01 | 1.42 | 1.58 | 0.16 | -4.8% |\n| 2024-05-02 | 1.00 | 1.16 | 0.16 | 3.9% |\n| 2024-01-31 | 1.33 | 1.40 | 0.07 | 2.7% |\n\n_EPS surprise vs 1-day move Pearson r=-0.452 (n=11, p\u22480.128); treat as suggestive only._\n\n_Guidance vs Street and adjusted EBITDA are often missing from free feeds; use web/SEC sections for narrative guidance._\n\n## Recent SEC filings (10-Q / 8-K)\n\n| Date | Form | Description |\n|---|---|---|\n| 2026-08-04 | 10-Q | [10-Q](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000061/aptv-20260630.htm) |\n| 2026-08-04 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000057/aptv-20260804.htm) |\n| 2026-05-05 | 10-Q | [10-Q](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000048/aptv-20260331.htm) |\n| 2026-05-05 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000044/aptv-20260505.htm) |\n| 2026-04-30 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000039/aptv-20260429.htm) |\n| 2026-04-06 | 8-K | [FORM 8-K](https://www.sec.gov/Archives/edgar/data/1521332/000095010326005345/dp244900_8k.htm) |\n| 2026-04-01 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1521332/000119312526138225/d110967d8k.htm) |\n| 2026-03-20 | 8-K | [FORM 8-K](https://www.sec.gov/Archives/edgar/data/1521332/000095010326004474/dp243887_8k.htm) |\n| 2026-03-16 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000032/aptv-20260313.htm) |\n| 2026-03-06 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000024/aptv-20260306.htm) |\n| 2026-03-06 | 8-K | [FORM 8-K](https://www.sec.gov/Archives/edgar/data/1521332/000095010326003376/dp242855_8k.htm) |\n| 2026-03-05 | 8-K | [8-K](https://www.sec.gov/Archives/edgar/data/1521332/000152133226000022/aptv-20260305.htm) |\n\n_Headlines/meta only \u2014 documents not fully parsed in this pass._\n\n## Key driver analysis (quarterly)\n\nPearson / Spearman correlations of quarterly stock returns with fundamentals.\n\n| Driver | Pearson r | p | n | Spearman \u03c1 | p |\n|---|---:|---:|---:|---:|---:|\n| Revenue growth (YoY) | \u2014 | \u2014 | 1 | \u2014 | \u2014 |\n| Free cash flow | 0.326 | 0.550 | 5 | -0.200 | 0.724 |\n| FCF margin | 0.390 | 0.464 | 5 | 0.100 | 0.862 |\n| Operating cash flow | 0.369 | 0.492 | 5 | -0.100 | 0.862 |\n| Long-term debt level | 0.174 | 0.760 | 5 | 0.500 | 0.317 |\n| EBITDA | -0.882 | 0.001 | 5 | -0.900 | 0.000 |\n| Capex (abs) | 0.180 | 0.751 | 5 | 0.500 | 0.317 |\n\n### Regime check (FCF)\n\n- later: r=0.326 (n=5, p\u22480.55)\n\n- Correlations describe association, not causation.\n- Small samples (especially regime splits) are directional only.\n- Regime split at 2023-12-31 (sample midpoint); directional only.\n\n## 1. Executive Summary & Investment Recommendation\n\n**Recommendation**: OVERWEIGHT\n**12-Month Target Price**: $96.61 (Methodology: Blended weighting of DCF, Multiple Comps, and Asset/Run-Rate Multiples)\n**Target Price Spread**: Base 73.3%, Bull 235.9%, Bear -58.2% vs. Spot ($49.56)\n\n- **Pillar 1 \u2014 cash generation:** revenue $20.40B, FCF $1.53B, FCF yield 14.9%, ROIC 8.3%.\n- **Pillar 2 \u2014 leverage mix:** funded ND $5.70B (2.51x EBITDA) vs reported ND $6.24B (2.75x) with leases $543.00M.\n- **Pillar 3 \u2014 operating trajectory:** Rev YoY 3.5%, op. margin 9.9%.\n\n## 2. Variant Perception & Street Consensus Debate\n\n- **Street Consensus View:** rec=buy, mean target=$66.61. Sparse targets are not a full Street model.\n- **Variant Thesis:** (1) funded-vs-lease split can re-rate equity if the market capitalizes ASC 842 as funded debt; (2) UFCF DCF vs levered FCF; (3) peer-median EV/EBITDA vs the name's print.\n- **The Inflection Trigger:** funded ND/EBITDA path and whether FCF covers capex plus funded-debt service.\n\n## 3. Segment Operating Teardown & Revenue Forensics\n\n| Segment / Business Line | Key Revenue Engines / Products | Revenue Share (%) | Operating Margin (%) | Core Operational Drivers |\n| :--- | :--- | :--- | :--- | :--- |\n| Advanced Safety | \u2014 | \u2014 | \u2014 | \u2014 |\n| User Experience | \u2014 | \u2014 | \u2014 | \u2014 |\n| Engineered Components Group | \u2014 | \u2014 | \u2014 | \u2014 |\n| Electrical Distribution Systems | \u2014 | \u2014 | \u2014 | \u2014 |\n| **Total / Consolidated** | \u2014 | **100.0%** | **9.9%** | \u2014 |\n\n## Segment breakdown & revenue mix\n\n- In connection with the Separation, in the first quarter of 2025, Aptiv realigned its business into three reportable operating segments: Advanced Safety and User Experience, Engineered Components Group and Electrical Distribution Systems.\n- Prior period amounts have been adjusted retrospectively to reflect the change in reportable operating segments, consistent with the current year presentation, throughout the audited consolidated financial statements contained herein.\n- Commencing with the first Quarterly Report on Form 10-Q of 2026, Aptiv will rename its Advanced Safety and User Experience segment to Intelligent Systems, and will rename its Engineered Components Group segment to Engineered Components.\n- There is no impact to the composition of either segment.\n\n## Recent operational dynamics\n\n- Commencing with the first Quarterly Report on Form 10-Q of 2026, Aptiv will rename its Advanced Safety and User Experience segment to Intelligent Systems, and will rename its Engineered Components Group segment to Engineered Components.\n- There is no impact to the composition of either segment.\n- Our Advanced Safety and User Experience segment provides advanced software and services, intelligent sensors and high-performaeach from sensor to cloud, including the hardware and software necessary to support automotive and other industries on a global basis.\n- Our Advanced Safety and User Experience segment provides advanced software and services, intelligent sensors and high-performance compute platforms; our Engineered Components Group segment provides connection systems, high-performance interconnects, and cable management and protection solutions; and our Electrical Distribution Systems segment provides low voltage and high voltage power, signal and data distribution.\n\n## Balance sheet forensics & refinancing\n\n- We have organized our business into three distinct segments, which enable us to develop technology solutions and manufacture highly-engineered products that enable our customers to best address these secular trends:  \u2022Advanced Safety and User Experience - This segment, which includes our Active Safety, User Experience and Smart Vehicle Compute and Software product lines, provides critical technologies and services to enhance vehicle safety, security, comfort and convenience, including intelligent sensors, high-performance compute platforms, and advanced software tools and services.\n- \u2022Engineered Components Group - This segment provides connection systems, high-performance interconnects, and cable management and protection solutions that optimp technology solutions and manufacture highly-engineered products that enable our customers to best address these secular trends:  \u2022Advanced Safety and User Experience - This segment, which includes our Active Safety, User Experience and Smart Vehicle Compute and Software product lines, provides critical technologies and services to enhance vehicle safety, security, comfort and convenience, including intelligent sensors, high-performance compute platforms, and advanced software tools and services.\n- \u2022Engineered Components Group - This segment provides connection systems, high-performance interconnects, and cable management and protection solutions that optimize the distribution of power, signal, and data for next-generation applications across multiple end markets.\n- \u2022Electrical Distribution Systems - This segment provides a full range of low voltage and high voltaion solutions that optimize the distribution of power, signal, and data for next-generation applications across multiple end markets.\n\n## Guidance evolution & sentiment\n\n- Not disclosed in extracts at a period-by-period level; use earnings calendar and MD&A.\n\n- **Margin mechanics / channel mix:** Not disclosed in structured feed unless MD&A extract below states it. Company-level ROIC 8.3%.\n\n## 4. Balance Sheet, Credit Durability & Capital Allocation\n\n| Capital Structure Element | Amount ($M / $B) | % of Total EV | Notes & Interest Profile |\n| :--- | :--- | :--- | :--- |\n| Cash & Cash Equivalents | $1.85B | 12.2% | Unrestricted liquidity |\n| Funded Financial Debt | $7.55B | 49.6% | Senior notes & credit facilities |\n| ASC 842 Lease Liabilities | $543.00M | 3.6% | Capitalized operating leases |\n| **Total Debt Stack** | **$8.09B** | **53.2%** | \u2014 |\n| **Funded Net Debt / Reported Net Debt** | **$5.70B / $6.24B** | \u2014 | **2.5x / 2.7x EBITDA** |\n\n- Cash & Equivalents: $1.85B\n- Funded Financial Debt (senior notes / credit facilities): $7.55B\n- ASC 842 Lease Liabilities: $543.00M\n- Net Debt / EBITDA (Reported vs Funded): 2.75x vs 2.51x\n- Interest coverage (EBIT / interest): 3.5x\n- Liquidity runway: Trailing FCF is not a burn \u2014 runway not applicable\n- Cash-burn / adaptive note: Trailing EBITDA/FCF not flagged as cash-burning on this pass.\n- Debt maturity wall (1\u20135 years): Not disclosed in structured feed.\n- Dividend yield: \u2014; buybacks: Not disclosed.\n- Altman Z: 2.057773967436754 (grey; classic). Elevated distress risk over a medium-term window \u2014 neither clearly safe nor clearly bankrupt. Stress cash, refinancing, and earnings durability.\n\n## 5. Integrated Valuation & Scenario Blueprint\n\n- **Cost of capital:** Rf 4.2%, beta 1.36x, ERP 5.0% \u2192 r_e 11.1%; r_d 4.8%, tax 21.0% \u2192 after-tax 3.8%; E/V 57.7% vs D/V 42.3% \u2192 WACC 8.0%\n- **EV \u2192 equity (base):** PV UFCF $5.88B + PV TV $17.65B = EV $23.53B; less funded ND $5.70B \u2192 raw equity $17.83B \u2192 published $17.83B / $85.87.\n\n| Metric | Bear Case | Base Case | Bull Case |\n| :--- | :--- | :--- | :--- |\n| Operating Metric Anchor | Fade: -3.5% \u2192 1.5% | Fade: 3.5% \u2192 2.5% | Fade: 10.5% \u2192 3.0% |\n| Target Multiple / WACC | 10.0% / 1.5% | 8.0% / 2.5% | 7.0% / 3.0% |\n| Implied Enterprise Value | $10.00B | $23.53B | $40.27B |\n| Less: Net Debt & Leases | $5.70B | $5.70B | $5.70B |\n| **Target Share Price** | **$20.73** | **$85.87** | **$166.47** |\n| **Implied Upside / Downside** | **-58.2%** | **73.3%** | **235.9%** |\n\n\n**Institutional Peer Comps Matrix**\n\n| Ticker | Company Name | EV / Sales | EV / EBITDA | P / E | ND / EBITDA | ROIC |\n|---|---|---:|---:|---:|---:|---:|\n| APTV | Aptiv PLC | 0.7x | 4.7x | 7.6x | 1.5x | 5.2% |\n| AMZN | Amazon.com, Inc. | 3.8x | 17.5x | 25.3x | 0.8x | 30.6% |\n| WMT | Walmart Inc. | 1.4x | 22.1x | 35.1x | 1.4x | 24.1% |\n| TGT | Target Corporation | 0.8x | 10.3x | 17.1x | 1.9x | 22.0% |\n| COST | Costco Wholesale Corporation | 1.4x | 30.8x | 42.4x | -0.1x | 29.2% |\n| HD | Home Depot, Inc. (The) | 2.4x | 16.0x | 21.0x | 2.5x | N/M (Capital Base Distortion) |\n| Peer Median | \u2014 | 1.4x | 17.5x | 25.3x | 1.4x | 29.2% |\n\n| Top-Line Growth \\ UFCF Margin | Margin -150 bps | Base Margin | Margin +150 bps |\n| :--- | :--- | :--- | :--- |\n| **Lower Growth Path** | $58.96 (19.0%) | $84.38 (70.3%) | $109.80 (121.6%) |\n| **Base Growth Path** | $60.12 (21.3%) | **$85.87 (73.3%)** | $111.63 (125.2%) |\n| **Higher Growth Path** | $61.28 (23.6%) | $87.38 (76.3%) | $113.48 (129.0%) |\n\n## 6. Catalyst Roadmap & Thesis Falsification Criteria\n\n| Date / Window | Event / Filing | Expected Focus & Key Metric to Monitor |\n| :--- | :--- | :--- |\n| 2026-10-29 | Earnings | Next print from calendar |\n| 2026-08-04 | 10-Q | 10-Q |\n| 2026-08-04 | 8-K | 8-K |\n| 2026-05-05 | 10-Q | 10-Q |\n| 2026-05-05 | 8-K | 8-K |\n| 2026-04-30 | 8-K | 8-K |\n\n- Peer tape: AMZN, WMT, TGT, COST, HD.\n\n**Thesis Falsifiers (Kill Switches)**\n\n- *Kill Switch 1 (Liquidity / Cash Burn)*: Cash runway below six months at trailing FCF burn, or a primary raise that dilutes shares >15% without a contracted capacity offset. Current cash $1.85B.\n- *Kill Switch 2 (Execution / Contract Failure)*: Contracted pipeline, lease, or MW energization slips more than two quarters vs the last disclosed timetable.\n- *Kill Switch 3 (Unit Cost / Margin Break)*: Company-level operating margin break vs last reported print (9.9%) without a disclosed price/mix or unit-cost offset.\n- *Credit overlay*: Funded ND/EBITDA sustained above 2.51x without EBITDA growth (or >4.0x if funded print was lower).\n\n_Source limits: yfinance + SEC extracts + public web. Heuristic peers. Local draft \u2014 not investment advice._\n\n## Early proxy tracker\n\n| Proxy | Why it matters | Current signal | Source |\n| --- | --- | --- | --- |\n| Guidance / outlook | Forward cash/earnings path | Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What | Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target / Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target |\n| Margin / EBITDA | Mix and operating leverage | Aptiv PLC Research & Ratings / APTV / Barron'sAPTV Stock Price / Aptiv PLC Stock Quote (U.S.: NYSE ...Aptiv (APTV) Stock Price & OverviewAPTV Stock Price Quote / Morningstar 1 day | Aptiv PLC Research & Ratings / APTV / Barron'sAPTV Stock Price / Aptiv PLC Stock Quote (U.S.: NYSE ...Aptiv (APTV) Stock Price & OverviewAPTV Stock Price Quote / Morningstar |\n| Contract / backlog | Demand durability | Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus Aug 2, 2024 \u00b7 APTV exhibits a strong competitive position with a focus on innovation and strategic partnerships that | Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus |\n\n_Proxies are heuristic extractions from public web/SEC context; verify against primary filings._\n\n## Catalyst calendar\n\n| Window | Catalyst | Notes |\n|---|---|---|\n| 2026-10-29 | Earnings | Next report date from yfinance calendar |\n| 2026-08-04 | 10-Q | 10-Q |\n| 2026-08-04 | 8-K | 8-K |\n| 2026-05-05 | 10-Q | 10-Q |\n| 2026-05-05 | 8-K | 8-K |\n| 2026-04-30 | 8-K | 8-K |\n| 2026-04-06 | 8-K | FORM 8-K |\n| 2026-04-01 | 8-K | 8-K |\n| 2026-03-20 | 8-K | FORM 8-K |\n| 2026-03-16 | 8-K | 8-K |\n| 2026-03-06 | 8-K | 8-K |\n| 2026-03-06 | 8-K | FORM 8-K |\n| 2026-03-05 | 8-K | 8-K |\n| Sep 25, 2023 | Web event | Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Fore |\n| Sep 25, 2023 | Web event | Aptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Tar |\n| Feb 2, 2026 | Web event | Aptiv Reports Fourth Quarter 2025 Financial Results |\n| Feb 2, 2026 | Web event | Aptiv Reports Fourth Quarter 2025 Financial Results |\n| Nov 1, 2025 | Web event | Aptiv: Business Model, SWOT Analysis, and Competitors 2026 |\n| Aug 2, 2024 | Web event | Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus |\n\n## Web research \u2014 web_analysts\n\n- Queries: Aptiv PLC (APTV) stock analyst price target OR consensus, Aptiv PLC (APTV) stock rating OR upgrade OR downgrade OR wall street, Aptiv PLC (APTV) guidance OR investor day OR catalyst\n- Unique hits: 13\n- Pages fetched: 2/3\n\n### Web synthesis \u2014 web_analysts\n- [HIT] Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target | Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target | www.marketbeat.com | https://www.marketbeat.com/stocks/NYSE/APTV/forecast/ MarketBeat's consensus price targets are a mean average of the most recent available price targets set by each analyst that has set a price target for the stock in the last twelve months.\n- MarketBeat's consensus ratings and consensus price targets may differ from those calculated by other firms due to differences in methodology and available data.\n- Stock forecasts and analyst price target predictions for Aptiv PLC (APTV) stock, with detailed revenue and earnings estimates.\n\n### Sources found\n- [Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target | Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target](https://www.marketbeat.com/stocks/NYSE/APTV/forecast/)\n  - MarketBeat's consensus price targets are a mean average of the most recent available price targets set by each analyst that has set a price target for the st\u2026\n- [Aptiv (APTV) Stock Forecast & Analyst Price Targets](https://stockanalysis.com/stocks/aptv/forecast/)\n  - Stock forecasts and analyst price target predictions for Aptiv PLC (APTV) stock, with detailed revenue and earnings estimates.\n- [Aptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target | Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target](https://www.tipranks.com/stocks/aptv/forecast)\n  - Aptiv PLC (APTV) Stock forecast & analyst price target predictions based on 16 analysts offering 12-months price targets for APTV in the last 3 months. 1 day\u2026\n- [What is the current Price Target and Forecast for APTIV PLC ...](https://www.zacks.com/stock/research/APTV/price-target-stock-forecast)\n  - 1 day ago \u00b7 Price Target Based on short-term price targets offered by 21 analysts, the average price target for Aptiv PLC comes to $69.33. The forecasts rang\u2026\n- [Is Wall Street bullish or bearish on Aptiv stock?](https://www.msn.com/en-us/money/top-stocks/is-wall-street-bullish-or-bearish-on-aptiv-stock/ar-AA29nZGA)\n  - Schaffhausen, Switzerland-based Aptiv PLC (APTV) is a global automotive technology company that develops advanced software, electrical architecture, and conn\u2026\n- [Aptiv PLC (APTV) is attracting investor attention: Here is what you should know](https://www.msn.com/en-us/money/topstocks/aptiv-plc-aptv-is-attracting-investor-attention-here-is-what-you-should-know/ar-AA299bD6)\n  - Aptiv PLC (APTV) has been one of the most searched-for stocks on Zacks.com lately. So, you might want to look at some of the facts that could shape the stock\u2026\n- [Analysts Are Bullish on These Consumer Cyclical Stocks: DraftKings (DKNG), Aptiv (APTV)](https://www.theglobeandmail.com/investing/markets/stocks/APTV/pressreleases/3776255/analysts-are-bullish-on-these-consumer-cyclical-stocks-draftkings-dkng-aptiv-aptv/)\n  - There's a lot to be optimistic about in the Consumer Cyclical sector as 3 analysts just weighed in on DraftKings , Aptiv and Kontoor Brands with bullish sent\u2026\n- [Aptiv: Q2 Highlights My Forecasted Risks, Still A Buy](https://seekingalpha.com/article/4930622-aptiv-stock-q2-highlights-my-forecasted-risks-still-buy)\n  - It's also why, despite my \"BUY\" rating did not buy into the company, and highlighted the significant risks of the spin-off and the cyclicality of automotive \u2026\n- [Aptiv PLC (APTV) Analyst Ratings, Estimates & Forecasts ...](https://finance.yahoo.com/quote/APTV/analysis/?fr=sycsrp_catchall)\n  - See Aptiv PLC (APTV) stock analyst estimates, including earnings and revenue, EPS, upgrades and downgrades.\n- [Aptiv PLC: Fundamental Analysis and Financial Ratings | APTV ...](https://www.marketscreener.com/quote/stock/APTIV-PLC-9428309/ratings/)\n  - 3 days ago \u00b7 Aptiv PLC: Trading strategies, financial analysis, commentaries and investment guidance for Aptiv PLC Stock | NYSE: APTV | NYSE\n- [Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo ...](https://finance.yahoo.com/quote/APTV/?fr=sycsrp_catchall)\n  - Find the latest Aptiv PLC (APTV) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- [Aptiv PLC Research & Ratings | APTV | Barron'sAPTV Stock Price | Aptiv PLC Stock Quote (U.S.: NYSE ...Aptiv (APTV) Stock Price & OverviewAPTV Stock Price Quote | Morningstar](https://www.barrons.com/market-data/stocks/aptv/research-ratings)\n  - 1 day ago \u00b7 Aptiv PLC research and ratings by Barron's. View APTV revenue estimates and earnings estimates, as well as in-depth analyst breakdowns. 1 day ago\u2026\n\n### Search warnings\n- news:Aptiv PLC (APTV) stock rating OR upgrade OR downgrade OR wall street: No results found.\n- news:Aptiv PLC (APTV) guidance OR investor day OR catalyst: No results found.\n\n## Web research \u2014 web_drivers\n\n- Queries: Aptiv PLC (APTV) outlook OR catalyst OR commodity OR demand drivers, Aptiv PLC (APTV) sector drivers OR market demand OR competitive position, Aptiv PLC (APTV) backlog OR contract OR refinancing OR leverage\n- Unique hits: 16\n- Pages fetched: 2/3\n\n### Web synthesis \u2014 web_drivers\n- [HIT] Aptiv Reports Fourth Quarter 2025 Financial Results | ir.aptiv.com | https://ir.aptiv.com/news/news-details/2026/Aptiv-Reports-Fourth-Quarter-2025-Financial-Results/default.aspx Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter.\n- [HIT] APTV Stock Quote Price and Forecast | CNN | www.cnn.com | https://www.cnn.com/markets/stocks/APTV View Aptiv PLC APTV stock quote prices, financial information, real-time forecasts, and company news from CNN.\n- [HIT] Aptiv Reports Fourth Quarter 2025 Financial Results | www.aptiv.com | https://www.aptiv.com/en/newsroom/article/aptiv-reports-fourth-quarter-2025-financial-results Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter.\n\n### Sources found\n- [Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo ...](https://finance.yahoo.com/quote/APTV/?fr=sycsrp_catchall)\n  - Find the latest Aptiv PLC (APTV) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- [Aptiv Reports Fourth Quarter 2025 Financial Results](https://ir.aptiv.com/news/news-details/2026/Aptiv-Reports-Fourth-Quarter-2025-Financial-Results/default.aspx)\n  - Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter. This reflects growth of 8% in North Amer\u2026\n- [APTV Stock Quote Price and Forecast | CNN](https://www.cnn.com/markets/stocks/APTV)\n  - View Aptiv PLC APTV stock quote prices, financial information, real-time forecasts, and company news from CNN.\n- [Aptiv Reports Fourth Quarter 2025 Financial Results](https://www.aptiv.com/en/newsroom/article/aptiv-reports-fourth-quarter-2025-financial-results)\n  - Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter. This reflects growth of 8% in North Amer\u2026\n- [Aptiv: Business Model, SWOT Analysis, and Competitors 2026](https://pitchgrade.com/companies/aptiv)\n  - Nov 1, 2025 \u00b7 These advantages contribute to the company's durable competitive position in the Auto Parts sector. 4. 4. Who are Aptiv's main competitors? Apt\u2026\n- [Aptiv PLC: Business Segments and Geographical Breakdown of ...](https://uk.marketscreener.com/quote/stock/APTIV-PLC-9428309/finances-segments/)\n  - 3 days ago \u00b7 Understand how activity and revenue gets distributed for Aptiv PLC (APTV). Ten-year segmentation history. The entire stock market is on MarketSc\u2026\n- [Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus](https://www.gurufocus.com/news/2491524/decoding-aptiv-plc-aptv-a-strategic-swot-insight)\n  - Aug 2, 2024 \u00b7 APTV exhibits a strong competitive position with a focus on innovation and strategic partnerships that drive its market leadership. However, th\u2026\n- [Aptiv Plc (APTV) Quarterly and Annual Segment Results by ...](https://csimarket.com/stocks/APTV-Business-Segments)\n  - Description of Aptiv Plc's Business Segments Aptiv Plc is a prominent global technology company that specializes in designing and manufacturing advanced elec\u2026\n- [Aptiv PLC (APTV): A Bull Case Theory](https://finance.yahoo.com/news/aptiv-plc-aptv-bull-case-153500513.html)\n  - We came across a bullish thesis on Aptiv PLC (APTV) on Rock and Turner Investment Analysis\u2019 Substack by James Emanuel. In this article, we will summarize...\n- [Multiple Acquisitions Benefit Aptiv Despite Escalating Costs](https://finance.yahoo.com/news/multiple-acquisitions-benefit-aptiv-despite-152900888.html)\n  - Aptiv PLC APTV finds a competitive edge in the market, driven by its smart architecture. It is...\n- [Technological Investments & Acquisitions Aid Aptiv Amid Low Liquidity](https://finance.yahoo.com/news/technological-investments-acquisitions-aid-aptiv-152500374.html)\n  - APTV's strong Q4 results and push into electrification, connectivity and autonomy drive growth....\n- [Is Aptiv (APTV) the Best High Short Interest Stock to Invest In Now?](https://finance.yahoo.com/news/aptiv-aptv-best-high-short-102500707.html)\n  - We recently compiled a list of the 7 Best High Short Interest Stocks To Invest In. In this article,...\n\n### Search warnings\n- news:Aptiv PLC (APTV) outlook OR catalyst OR commodity OR demand drivers: No results found.\n- news:Aptiv PLC (APTV) backlog OR contract OR refinancing OR leverage: No results found.\n\n## SEC filing [S26]\n- Filing: 10-K dated 2026-02-06 for \u2014\n- Accession: 0001521332-26-000009\n- Local extraction: succeeded (Item 1: 49,199 chars; Item 1A: 49,791 chars; Item 7: 49,939 chars)\n\n## Research loop (think \u2192 act)\n\n1. _heuristic_ \u2014 Coverage looks adequate for this pass; stopping iterative loop.\n\n## Sources\n\n- **[S1]** APTV fundamentals (yfinance)\n  - Aptiv PLC: price=49.56, rev=20398000000.0, fcf=1529000000.0, shares=207633331.0, rev_cagr=0.052626267311163044, ROIC=0.08284789644012945, FCF yield=0.14858641604660464\n- **[S2]** APTV EV/EBITDA valuation (multiples)\n  - Base implied price=43.20263929108761, multiple=6.698946677234698\n- **[S3]** APTV DCF valuation (dcf)\n  - Base share price=85.87407659587876, bull=166.47223337254448, bear=20.727600558194684\n- **[S4]** APTV peer comps (peers)\n  - Peers: AMZN, WMT, TGT, COST, HD; rows=6\n- **[S5]** APTV earnings history (earnings)\n  - rows=12; next=2026-10-29\n- **[S6]** Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target | Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target (web) \u2014 https://www.marketbeat.com/stocks/NYSE/APTV/forecast/\n  - MarketBeat's consensus price targets are a mean average of the most recent available price targets set by each analyst that has set a price target for the stock in the last twel\u2026\n- **[S7]** Aptiv (APTV) Stock Forecast & Analyst Price Targets (web) \u2014 https://stockanalysis.com/stocks/aptv/forecast/\n  - Stock forecasts and analyst price target predictions for Aptiv PLC (APTV) stock, with detailed revenue and earnings estimates.\n- **[S8]** Aptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target | Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target (web) \u2014 https://www.tipranks.com/stocks/aptv/forecast\n  - Aptiv PLC (APTV) Stock forecast & analyst price target predictions based on 16 analysts offering 12-months price targets for APTV in the last 3 months. 1 day ago \u00b7 Price Target \u2026\n- **[S9]** What is the current Price Target and Forecast for APTIV PLC ... (web) \u2014 https://www.zacks.com/stock/research/APTV/price-target-stock-forecast\n  - 1 day ago \u00b7 Price Target Based on short-term price targets offered by 21 analysts, the average price target for Aptiv PLC comes to $69.33. The forecasts range from a low of $55.\u2026\n- **[S10]** Is Wall Street bullish or bearish on Aptiv stock? (web) \u2014 https://www.msn.com/en-us/money/top-stocks/is-wall-street-bullish-or-bearish-on-aptiv-stock/ar-AA29nZGA\n  - Schaffhausen, Switzerland-based Aptiv PLC (APTV) is a global automotive technology company that develops advanced software, electrical architecture, and connectivity solutions f\u2026\n- **[S11]** Aptiv PLC (APTV) is attracting investor attention: Here is what you should know (web) \u2014 https://www.msn.com/en-us/money/topstocks/aptiv-plc-aptv-is-attracting-investor-attention-here-is-what-you-should-know/ar-AA299bD6\n  - Aptiv PLC (APTV) has been one of the most searched-for stocks on Zacks.com lately. So, you might want to look at some of the facts that could shape the stock's performance in th\u2026\n- **[S12]** Analysts Are Bullish on These Consumer Cyclical Stocks: DraftKings (DKNG), Aptiv (APTV) (web) \u2014 https://www.theglobeandmail.com/investing/markets/stocks/APTV/pressreleases/3776255/analysts-are-bullish-on-these-consumer-cyclical-stocks-draftkings-dkng-aptiv-aptv/\n  - There's a lot to be optimistic about in the Consumer Cyclical sector as 3 analysts just weighed in on DraftKings , Aptiv and Kontoor Brands with bullish sentiments. Claim 55% Of\n- **[S13]** Aptiv: Q2 Highlights My Forecasted Risks, Still A Buy (web) \u2014 https://seekingalpha.com/article/4930622-aptiv-stock-q2-highlights-my-forecasted-risks-still-buy\n  - It's also why, despite my \"BUY\" rating did not buy into the company, and highlighted the significant risks of the spin-off and the cyclicality of automotive end markets. What I \u2026\n- **[S14]** Aptiv (APTV) Stock Forecast and Price Target 2026 (web_page) \u2014 https://www.marketbeat.com/stocks/NYSE/APTV/forecast/\n  - Aptiv (APTV) Stock Forecast and Price Target 2026 Skip to main content \u2192 Here\u2019s the stock symbol I\u2019ve promised (From Stansberry Research) (Ad) Free APTV Stock Alerts Aptiv (APTV\u2026\n- **[S15]** Aptiv (APTV) Stock Forecast & Analyst Price Targets (web_page) \u2014 https://stockanalysis.com/stocks/aptv/forecast/\n  - Aptiv (APTV) Stock Forecast & Analyst Price Targets Collapse Aptiv PLC (APTV) NYSE: APTV \u00b7 Real-Time Price \u00b7 USD Full Chart Watchlist Alerts Compare 49.56 +0.39 (0.79%) At close\u2026\n- **[S16]** Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo ... (web) \u2014 https://finance.yahoo.com/quote/APTV/?fr=sycsrp_catchall\n  - Find the latest Aptiv PLC (APTV) stock quote, history, news and other vital information to help you with your stock trading and investing.\n- **[S17]** Aptiv Reports Fourth Quarter 2025 Financial Results (web) \u2014 https://ir.aptiv.com/news/news-details/2026/Aptiv-Reports-Fourth-Quarter-2025-Financial-Results/default.aspx\n  - Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter. This reflects growth of 8% in North America and 12% in South\u2026\n- **[S18]** APTV Stock Quote Price and Forecast | CNN (web) \u2014 https://www.cnn.com/markets/stocks/APTV\n  - View Aptiv PLC APTV stock quote prices, financial information, real-time forecasts, and company news from CNN.\n- **[S19]** Aptiv Reports Fourth Quarter 2025 Financial Results (web) \u2014 https://www.aptiv.com/en/newsroom/article/aptiv-reports-fourth-quarter-2025-financial-results\n  - Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter. This reflects growth of 8% in North America and 12% in South\u2026\n- **[S20]** Aptiv: Business Model, SWOT Analysis, and Competitors 2026 (web) \u2014 https://pitchgrade.com/companies/aptiv\n  - Nov 1, 2025 \u00b7 These advantages contribute to the company's durable competitive position in the Auto Parts sector. 4. 4. Who are Aptiv's main competitors? Aptiv PLC competes in t\u2026\n- **[S21]** Aptiv PLC: Business Segments and Geographical Breakdown of ... (web) \u2014 https://uk.marketscreener.com/quote/stock/APTIV-PLC-9428309/finances-segments/\n  - 3 days ago \u00b7 Understand how activity and revenue gets distributed for Aptiv PLC (APTV). Ten-year segmentation history. The entire stock market is on MarketScreener UK.\n- **[S22]** Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus (web) \u2014 https://www.gurufocus.com/news/2491524/decoding-aptiv-plc-aptv-a-strategic-swot-insight\n  - Aug 2, 2024 \u00b7 APTV exhibits a strong competitive position with a focus on innovation and strategic partnerships that drive its market leadership. However, the company must addre\u2026\n- **[S23]** Aptiv Plc (APTV) Quarterly and Annual Segment Results by ... (web) \u2014 https://csimarket.com/stocks/APTV-Business-Segments\n  - Description of Aptiv Plc's Business Segments Aptiv Plc is a prominent global technology company that specializes in designing and manufacturing advanced electronic components, s\u2026\n- **[S24]** Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo Finance (web_page) \u2014 https://finance.yahoo.com/quote/APTV/?fr=sycsrp_catchall\n  - Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to right column NYSE - Delayed Quote \u2026\n- **[S25]** APTV Stock Quote Price and Forecast | CNN (web_page) \u2014 https://www.cnn.com/markets/stocks/APTV\n  - APTV Stock Quote Price and Forecast | CNN APTV Aptiv PLC Aptiv PLC APTV Facts Insights Learn 1d 5d 1m 6m YTD 1y 5y Price Momentum APTV is trading near the bottom of its 52-week \u2026\n- **[S26]** APTV 10-K (sec)\n  - Item 1 chars=49199, Item 1A chars=49791, Item 7 chars=49939, ok=True, source=edgartools\n- **[S27]** APTV 10-Q 2026-08-04 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000152133226000061/aptv-20260630.htm\n  - 10-Q\n- **[S28]** APTV 8-K 2026-08-04 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000152133226000057/aptv-20260804.htm\n  - 8-K\n- **[S29]** APTV 10-Q 2026-05-05 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000152133226000048/aptv-20260331.htm\n  - 10-Q\n- **[S30]** APTV 8-K 2026-05-05 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000152133226000044/aptv-20260505.htm\n  - 8-K\n- **[S31]** APTV 8-K 2026-04-30 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000152133226000039/aptv-20260429.htm\n  - 8-K\n- **[S32]** APTV 8-K 2026-04-06 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000095010326005345/dp244900_8k.htm\n  - FORM 8-K\n- **[S33]** APTV 8-K 2026-04-01 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000119312526138225/d110967d8k.htm\n  - 8-K\n- **[S34]** APTV 8-K 2026-03-20 (sec) \u2014 https://www.sec.gov/Archives/edgar/data/1521332/000095010326004474/dp243887_8k.htm\n  - FORM 8-K\n- **[S35]** Item 1 Business summary (nlp)\n  - ### Item 1 \u2014 Business - Following consummation of the Transaction, holders of Old Aptiv shares became ordinary shareholders of New Aptiv, Old Aptiv became a wholly-owned subsidi\u2026\n- **[S36]** Item 1A summary (nlp)\n  - ### Item 1A \u2014 Risk Factors - Set forth below are certain risks and uncertainties that could adversely affect our results of operations or financial condition and cause our actua\u2026\n- **[S37]** Item 7 summary (nlp)\n  - ### Item 7 \u2014 MD&A - AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS  The following management\u2019s discussion and analysis of financial condition and results of opera\u2026\n- **[S38]** APTV associate forensics (associate)\n  - mode=rules\n- **[S39]** APTV scenario price ranges (scenarios)\n  - ok=True; base mid=47.59884326201943; headwinds=4; tailwinds=7\n- **[S40]** APTV Altman Z-score (altman)\n  - ok=True; model=classic; Z=2.057773967436754; zone=grey\n- **[S41]** APTV driver analysis (drivers)\n  - ok=True; drivers=7\n- **[S42]** APTV equity-analyst note (memo)\n  - mode=rules; proxies=3\n\n## Self-critique\n\n_Automated review (heuristic)._\n\n### Strengths\n- Combines local fundamentals, optional DCF scenarios, and cited sources where available.\n- Keeps a non-advisory framing for local research drafts.\n\n### Issues & gaps\n- No major structural issues flagged by heuristics.\n\n### Caution for readers\n- Treat scenario prices as sensitivity output, not a forecast.\n- Re-check primary filings and fresh market data before any decision.\n",
+      "sections": {
+        "meta": {
+          "accession_number": "0001521332-26-000009",
+          "filing_date": "2026-02-06",
+          "source": "edgartools",
+          "path": "C:\\DevWork\\equity_research_agent\\data\\filings\\APTV_10k.txt"
+        },
+        "item_1_chars": 49199,
+        "item_1a_chars": 49791,
+        "item_7_chars": 49939,
+        "extraction_ok": true,
+        "error": null
+      },
+      "nlp": {
+        "business_mode": "rule_based",
+        "item_1a_mode": "rule_based",
+        "item_7_mode": "rule_based",
+        "ollama_up": true,
+        "provider": "google"
+      },
+      "plan": {
+        "ticker": "APTV",
+        "goal": "MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches",
+        "mode": "deep",
+        "template": "equity",
+        "sections": [
+          {
+            "id": "fundamentals",
+            "title": "(1) Snapshot, KPIs & capital structure",
+            "enabled": true,
+            "tools": [
+              "get_fundamentals"
+            ],
+            "notes": "Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers",
+            "queries": []
+          },
+          {
+            "id": "multiples",
+            "title": "(2) EV/EBITDA priced-in scenarios",
+            "enabled": true,
+            "tools": [
+              "run_ev_ebitda"
+            ],
+            "notes": "Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value",
+            "queries": []
+          },
+          {
+            "id": "valuation",
+            "title": "(3) DCF cross-check",
+            "enabled": true,
+            "tools": [
+              "run_dcf"
+            ],
+            "notes": "FCF DCF as second valuation lens vs multiples",
+            "queries": []
+          },
+          {
+            "id": "peers",
+            "title": "(4) Peer & factor comps",
+            "enabled": true,
+            "tools": [
+              "get_peer_comps"
+            ],
+            "notes": "Heuristic sector peers: returns, EV/EBITDA, leverage, volatility",
+            "queries": []
+          },
+          {
+            "id": "earnings",
+            "title": "(5) Earnings & surprise history",
+            "enabled": true,
+            "tools": [
+              "get_earnings"
+            ],
+            "notes": "EPS estimate vs actual vs 1-day move when available",
+            "queries": []
+          },
+          {
+            "id": "web_analysts",
+            "title": "(6a) Street / narrative web",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Analyst targets, thesis debates, guidance headlines",
+            "queries": [
+              "stock analyst price target OR consensus",
+              "stock rating OR upgrade OR downgrade OR wall street",
+              "guidance OR investor day OR catalyst"
+            ]
+          },
+          {
+            "id": "web_drivers",
+            "title": "(6b) Drivers & proxies",
+            "enabled": true,
+            "tools": [
+              "search_web"
+            ],
+            "notes": "Operating KPIs, contracts, refinancing, sector drivers",
+            "queries": [
+              "outlook OR catalyst OR commodity OR demand drivers",
+              "sector drivers OR market demand OR competitive position",
+              "backlog OR contract OR refinancing OR leverage"
+            ]
+          },
+          {
+            "id": "sec_fetch",
+            "title": "(7a) SEC 10-K intake",
+            "enabled": true,
+            "tools": [
+              "fetch_10k"
+            ],
+            "notes": "Latest 10-K for business, risks, and MD&A",
+            "queries": []
+          },
+          {
+            "id": "recent_filings",
+            "title": "(7b) Recent 10-Q / 8-K headlines",
+            "enabled": true,
+            "tools": [
+              "fetch_recent_filings"
+            ],
+            "notes": "Catalyst calendar inputs \u2014 meta only, not full parse",
+            "queries": []
+          },
+          {
+            "id": "business",
+            "title": "(7c) Business overview (Item 1)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1"
+            ],
+            "notes": "Company setup & business model from 10-K Item 1",
+            "queries": []
+          },
+          {
+            "id": "risks",
+            "title": "(7d) Risk factors (Item 1A)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_1a"
+            ],
+            "notes": "Falsification inputs from filing risks",
+            "queries": []
+          },
+          {
+            "id": "mda",
+            "title": "(7e) MD&A (Item 7)",
+            "enabled": true,
+            "tools": [
+              "summarize_item_7"
+            ],
+            "notes": "Guidance cues and operating commentary",
+            "queries": []
+          },
+          {
+            "id": "associate",
+            "title": "(7e2) Associate forensics \u2014 segments, ops, credit, guidance",
+            "enabled": true,
+            "tools": [
+              "analyze_associate"
+            ],
+            "notes": "Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance",
+            "queries": []
+          },
+          {
+            "id": "scenario_ranges",
+            "title": "(7f) Headwind / tailwind price ranges",
+            "enabled": true,
+            "tools": [
+              "build_scenario_ranges"
+            ],
+            "notes": "Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute",
+            "queries": []
+          },
+          {
+            "id": "altman",
+            "title": "(7g) Altman Z \u2014 medium-term bankruptcy risk",
+            "enabled": true,
+            "tools": [
+              "run_altman_z"
+            ],
+            "notes": "Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges",
+            "queries": []
+          },
+          {
+            "id": "drivers",
+            "title": "(8) Quarterly driver correlations",
+            "enabled": true,
+            "tools": [
+              "analyze_drivers"
+            ],
+            "notes": "Suggestive FCF/revenue/debt vs return correlations (small-n caveats)",
+            "queries": []
+          },
+          {
+            "id": "memo",
+            "title": "(9) MD equity-analyst note",
+            "enabled": true,
+            "tools": [
+              "draft_memo_sections"
+            ],
+            "notes": "Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches",
+            "queries": []
+          }
+        ],
+        "constraints": {
+          "max_steps": 12,
+          "max_sources": 40,
+          "mode": "deep"
+        },
+        "planner_mode": "template",
+        "summary_markdown": "# Research plan \u2014 APTV\n\n**Goal:** MD equity-analyst note: table-first segments, WACC, DCF, peer comps, kill switches\n**Mode:** deep\n**Template:** equity\n**Planner:** template\n\n## Sections\n\n1. **\u2713 (1) Snapshot, KPIs & capital structure** (`fundamentals`)\n   - Tools: get_fundamentals\n   - Notes: Multi-year KPI table, leverage, EV/EBITDA snapshot. Focus: institutional deep-dive: thesis, priced-in scenarios, catalysts, falsifiers\n\n2. **\u2713 (2) EV/EBITDA priced-in scenarios** (`multiples`)\n   - Tools: run_ev_ebitda\n   - Notes: Bear/base/bull EBITDA \u00d7 multiple \u2192 implied equity value\n\n3. **\u2713 (3) DCF cross-check** (`valuation`)\n   - Tools: run_dcf\n   - Notes: FCF DCF as second valuation lens vs multiples\n\n4. **\u2713 (4) Peer & factor comps** (`peers`)\n   - Tools: get_peer_comps\n   - Notes: Heuristic sector peers: returns, EV/EBITDA, leverage, volatility\n\n5. **\u2713 (5) Earnings & surprise history** (`earnings`)\n   - Tools: get_earnings\n   - Notes: EPS estimate vs actual vs 1-day move when available\n\n6. **\u2713 (6a) Street / narrative web** (`web_analysts`)\n   - Tools: search_web\n   - Notes: Analyst targets, thesis debates, guidance headlines\n   - Queries: stock analyst price target OR consensus; stock rating OR upgrade OR downgrade OR wall street; guidance OR investor day OR catalyst\n\n7. **\u2713 (6b) Drivers & proxies** (`web_drivers`)\n   - Tools: search_web\n   - Notes: Operating KPIs, contracts, refinancing, sector drivers\n   - Queries: outlook OR catalyst OR commodity OR demand drivers; sector drivers OR market demand OR competitive position; backlog OR contract OR refinancing OR leverage\n\n8. **\u2713 (7a) SEC 10-K intake** (`sec_fetch`)\n   - Tools: fetch_10k\n   - Notes: Latest 10-K for business, risks, and MD&A\n\n9. **\u2713 (7b) Recent 10-Q / 8-K headlines** (`recent_filings`)\n   - Tools: fetch_recent_filings\n   - Notes: Catalyst calendar inputs \u2014 meta only, not full parse\n\n10. **\u2713 (7c) Business overview (Item 1)** (`business`)\n   - Tools: summarize_item_1\n   - Notes: Company setup & business model from 10-K Item 1\n\n11. **\u2713 (7d) Risk factors (Item 1A)** (`risks`)\n   - Tools: summarize_item_1a\n   - Notes: Falsification inputs from filing risks\n\n12. **\u2713 (7e) MD&A (Item 7)** (`mda`)\n   - Tools: summarize_item_7\n   - Notes: Guidance cues and operating commentary\n\n13. **\u2713 (7e2) Associate forensics \u2014 segments, ops, credit, guidance** (`associate`)\n   - Tools: analyze_associate\n   - Notes: Strip boilerplate; extract quantified segment mix, price/volume, debt schedule, guidance\n\n14. **\u2713 (7f) Headwind / tailwind price ranges** (`scenario_ranges`)\n   - Tools: build_scenario_ranges\n   - Notes: Medium-term (18\u201336m) bear/base/bull price bands from catalysts & risks \u2014 complements DCF, not a substitute\n\n15. **\u2713 (7g) Altman Z \u2014 medium-term bankruptcy risk** (`altman`)\n   - Tools: run_altman_z\n   - Notes: Altman Z / Z'' distress screen from balance sheet + market equity; medium-term insolvency risk alongside scenario ranges\n\n16. **\u2713 (8) Quarterly driver correlations** (`drivers`)\n   - Tools: analyze_drivers\n   - Notes: Suggestive FCF/revenue/debt vs return correlations (small-n caveats)\n\n17. **\u2713 (9) MD equity-analyst note** (`memo`)\n   - Tools: draft_memo_sections\n   - Notes: Single-pass MD note: table-first segments, debt stack, WACC, DCF matrix, peer comps, 3x3 grid, catalyst kill switches\n\n## Valuation assumptions (DCF)\n- Explicit years: 5\n- Base: growth 3.5%, FCF margin 6.6%, WACC 8.0%\n- Bull: growth 10.5%, FCF margin 9.6%, WACC 7.0%\n- Bear: growth -3.5%, FCF margin 4.6%, WACC 10.0%\n\n## EV/EBITDA assumptions\n- Base: EBITDA 2271000000.0, multiple 6.7x\n- Bull: EBITDA 2725200000.0, multiple 8.4x\n- Bear: EBITDA 1589700000.0, multiple 5.0x\n\n## Constraints\n- Max steps: 12\n- Max sources: 40\n\n_Edit or disable sections / assumptions, then approve to run._\n",
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.03474864302744382,
+            "fcf_margin": 0.06599666633983724,
+            "wacc": 0.07971775594900865,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.10474864302744383,
+            "fcf_margin": 0.09599666633983724,
+            "wacc": 0.06971775594900866,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": -0.035251356972556186,
+            "fcf_margin": 0.04599666633983723,
+            "wacc": 0.09971775594900865,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "Retail/lease-heavy issuer: DCF equity bridge uses Funded Net Debt (bonds + bank debt \u2212 cash), excluding ASC 842 / capital lease liabilities.",
+            "Base revenue growth seeded from historical rate (3.5%).",
+            "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+            "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $1.01B, D&A $991.00M, implied UFCF $1.35B.",
+            "Reported FCF (OCF \u2212 |capex|) is $1.53B; DCF projects unlevered FCF, not levered FCF.",
+            "Rf 4.25% (10y heuristic) + beta 1.36 \u00d7 ERP 5.0% \u2192 r_e 11.05%.",
+            "r_d 4.78% pretax, tax 21.0% \u2192 after-tax 3.78%.",
+            "Weights E/V 57.7% / D/V 42.3% \u2192 WACC 7.97%."
+          ],
+          "seed_revenue": 20398000000.0,
+          "seed_fcf": 1529000000.0,
+          "seed_shares": 207633331.0,
+          "seed_net_debt": 5700000000.0,
+          "user_edited": false
+        },
+        "multiples": {
+          "method": "ev_ebitda",
+          "metric_label": "EBITDA",
+          "base": {
+            "label": "base",
+            "ebitda": 2271000000.0,
+            "multiple": 6.698946677234698
+          },
+          "bull": {
+            "label": "bull",
+            "ebitda": 2725200000.0,
+            "multiple": 8.373683346543373
+          },
+          "bear": {
+            "label": "bear",
+            "ebitda": 1589700000.0,
+            "multiple": 5.0242100079260235
+          },
+          "notes": [
+            "Base EBITDA seeded from latest reported/TTM figure (2,271,000,000).",
+            "Base multiple seeded from current EV/EBITDA (6.7x)."
+          ],
+          "seed_ebitda": 2271000000.0,
+          "seed_multiple": 6.698946677234698,
+          "seed_net_debt": 6243000000.0,
+          "seed_shares": 207633331.0,
+          "user_edited": false
+        }
+      },
+      "evidence": [
+        {
+          "id": "S1",
+          "source": "yfinance",
+          "title": "APTV fundamentals",
+          "summary": "Aptiv PLC: price=49.56, rev=20398000000.0, fcf=1529000000.0, shares=207633331.0, rev_cagr=0.052626267311163044, ROIC=0.08284789644012945, FCF yield=0.14858641604660464",
+          "url": null,
+          "meta": {
+            "ratios": {
+              "roic": 0.08284789644012945,
+              "fcf_yield": 0.14858641604660464,
+              "debt_to_equity": 0.8791137178233952,
+              "operating_margin": 0.09888224335719188,
+              "fcf_per_share": 7.3639429307233915,
+              "revenue_per_share": 98.2404891438167,
+              "ev_to_ebitda": 6.698946677234698,
+              "ev_to_sales": 0.7458235074026865,
+              "net_debt_to_ebitda": 2.749009247027741,
+              "funded_net_debt_to_ebitda": 2.509907529722589,
+              "interest_coverage": 3.5457063711911356,
+              "effective_tax_rate": null,
+              "dividend_yield": null
+            },
+            "growth": {
+              "revenue_cagr": 0.052626267311163044,
+              "fcf_cagr": 0.539564260512271,
+              "revenue_yoy": [
+                {
+                  "from_period": "2024-12-31",
+                  "to_period": "2025-12-31",
+                  "rate": 0.03474864302744382
+                },
+                {
+                  "from_period": "2023-12-31",
+                  "to_period": "2024-12-31",
+                  "rate": -0.01685701461273752
+                },
+                {
+                  "from_period": "2022-12-31",
+                  "to_period": "2023-12-31",
+                  "rate": 0.14649208073646292
+                }
+              ],
+              "fcf_yoy": [
+                {
+                  "from_period": "2024-12-31",
+                  "to_period": "2025-12-31",
+                  "rate": -0.053836633663366336
+                },
+                {
+                  "from_period": "2023-12-31",
+                  "to_period": "2024-12-31",
+                  "rate": 0.6323232323232323
+                },
+                {
+                  "from_period": "2022-12-31",
+                  "to_period": "2023-12-31",
+                  "rate": 1.3627684964200477
+                }
+              ],
+              "latest_revenue_yoy": 0.03474864302744382,
+              "latest_fcf_yoy": -0.053836633663366336
+            },
+            "revenue": 20398000000.0,
+            "free_cash_flow": 1529000000.0,
+            "shares_outstanding": 207633331.0
+          }
+        },
+        {
+          "id": "S2",
+          "source": "multiples",
+          "title": "APTV EV/EBITDA valuation",
+          "summary": "Base implied price=43.20263929108761, multiple=6.698946677234698",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "base_share_price": 43.20263929108761
+          }
+        },
+        {
+          "id": "S3",
+          "source": "dcf",
+          "title": "APTV DCF valuation",
+          "summary": "Base share price=85.87407659587876, bull=166.47223337254448, bear=20.727600558194684",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "base_share_price": 85.87407659587876
+          }
+        },
+        {
+          "id": "S4",
+          "source": "peers",
+          "title": "APTV peer comps",
+          "summary": "Peers: AMZN, WMT, TGT, COST, HD; rows=6",
+          "url": null,
+          "meta": {
+            "peers": [
+              "AMZN",
+              "WMT",
+              "TGT",
+              "COST",
+              "HD"
+            ]
+          }
+        },
+        {
+          "id": "S5",
+          "source": "earnings",
+          "title": "APTV earnings history",
+          "summary": "rows=12; next=2026-10-29",
+          "url": null,
+          "meta": {
+            "ok": true
+          }
+        },
+        {
+          "id": "S6",
+          "source": "web",
+          "title": "Aptiv (APTV) Stock Forecast and Price Target 2026 - MarketBeatAptiv (APTV) Stock Forecast & Analyst Price TargetsAptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target | Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target",
+          "summary": "MarketBeat's consensus price targets are a mean average of the most recent available price targets set by each analyst that has set a price target for the stock in the last twelve months. MarketBeat's consensus ratings and consensus price targets may differ from those calculated by other firms due to differences in methodology and available data. Stock forecasts and analyst price target prediction",
+          "url": "https://www.marketbeat.com/stocks/NYSE/APTV/forecast/",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S7",
+          "source": "web",
+          "title": "Aptiv (APTV) Stock Forecast & Analyst Price Targets",
+          "summary": "Stock forecasts and analyst price target predictions for Aptiv PLC (APTV) stock, with detailed revenue and earnings estimates.",
+          "url": "https://stockanalysis.com/stocks/aptv/forecast/",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S8",
+          "source": "web",
+          "title": "Aptiv PLC (APTV) Stock Forecast, Price Targets and Analysts ...What is the current Price Target and Forecast for APTIV PLC ...Aptiv PLC: Target Price Consensus and Analysts ...Aptiv Stock Forecast & Price Target | Aptiv PLC (APTV)Aptiv PLC APTV Stock Forecast & Price Target",
+          "summary": "Aptiv PLC (APTV) Stock forecast & analyst price target predictions based on 16 analysts offering 12-months price targets for APTV in the last 3 months. 1 day ago \u00b7 Price Target Based on short-term price targets offered by 21 analysts, the average price target for Aptiv PLC comes to $69.33. The forecasts range from a low of $55.00 to a high of $95.00. The ... 3 days ago \u00b7 Aptiv PLC analysts consens",
+          "url": "https://www.tipranks.com/stocks/aptv/forecast",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S9",
+          "source": "web",
+          "title": "What is the current Price Target and Forecast for APTIV PLC ...",
+          "summary": "1 day ago \u00b7 Price Target Based on short-term price targets offered by 21 analysts, the average price target for Aptiv PLC comes to $69.33. The forecasts range from a low of $55.00 to a high of $95.00. The ...",
+          "url": "https://www.zacks.com/stock/research/APTV/price-target-stock-forecast",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S10",
+          "source": "web",
+          "title": "Is Wall Street bullish or bearish on Aptiv stock?",
+          "summary": "Schaffhausen, Switzerland-based Aptiv PLC (APTV) is a global automotive technology company that develops advanced software, electrical architecture, and connectivity solutions for the transportation industry.",
+          "url": "https://www.msn.com/en-us/money/top-stocks/is-wall-street-bullish-or-bearish-on-aptiv-stock/ar-AA29nZGA",
+          "meta": {
+            "kind": "news",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S11",
+          "source": "web",
+          "title": "Aptiv PLC (APTV) is attracting investor attention: Here is what you should know",
+          "summary": "Aptiv PLC (APTV) has been one of the most searched-for stocks on Zacks.com lately. So, you might want to look at some of the facts that could shape the stock's performance in the near term. Over the past month,",
+          "url": "https://www.msn.com/en-us/money/topstocks/aptiv-plc-aptv-is-attracting-investor-attention-here-is-what-you-should-know/ar-AA299bD6",
+          "meta": {
+            "kind": "news",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S12",
+          "source": "web",
+          "title": "Analysts Are Bullish on These Consumer Cyclical Stocks: DraftKings (DKNG), Aptiv (APTV)",
+          "summary": "There's a lot to be optimistic about in the Consumer Cyclical sector as 3 analysts just weighed in on DraftKings , Aptiv and Kontoor Brands with bullish sentiments. Claim 55% Of",
+          "url": "https://www.theglobeandmail.com/investing/markets/stocks/APTV/pressreleases/3776255/analysts-are-bullish-on-these-consumer-cyclical-stocks-draftkings-dkng-aptiv-aptv/",
+          "meta": {
+            "kind": "news",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S13",
+          "source": "web",
+          "title": "Aptiv: Q2 Highlights My Forecasted Risks, Still A Buy",
+          "summary": "It's also why, despite my \"BUY\" rating did not buy into the company, and highlighted the significant risks of the spin-off and the cyclicality of automotive end markets. What I said exactly (in the article linked above) was: \" My \"Buy\" rating comes with the risks of Aptiv's spin-off not going as planned,",
+          "url": "https://seekingalpha.com/article/4930622-aptiv-stock-q2-highlights-my-forecasted-risks-still-buy",
+          "meta": {
+            "kind": "news",
+            "query": "Aptiv PLC (APTV) stock analyst price target OR consensus",
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S14",
+          "source": "web_page",
+          "title": "Aptiv (APTV) Stock Forecast and Price Target 2026",
+          "summary": "Aptiv (APTV) Stock Forecast and Price Target 2026\nSkip to main content\n\u2192 Here\u2019s the stock symbol I\u2019ve promised\n(From Stansberry Research)\n(Ad)\nFree APTV Stock Alerts\nAptiv (APTV)  Stock Forecast & Price Target\n$49.53\n+0.36\u00a0(+0.72%)\nClosing price 03:59 PM Eastern\nExtended Trading\n$49.58\n+0.05\u00a0(+0.11%)\nAs of 07:43 PM Eastern\nExtended trading is trading that happens on electronic markets outside of r",
+          "url": "https://www.marketbeat.com/stocks/NYSE/APTV/forecast/",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S15",
+          "source": "web_page",
+          "title": "Aptiv (APTV) Stock Forecast & Analyst Price Targets",
+          "summary": "Aptiv (APTV) Stock Forecast & Analyst Price Targets\nCollapse\nAptiv PLC (APTV)\nNYSE: APTV \u00b7 Real-Time Price \u00b7 USD\nFull Chart\nWatchlist\nAlerts\nCompare\n49.56\n+0.39 (0.79%)\nAt close:\nAug 14, 2026, 4:00 PM EDT\n50.00\n+0.44 (0.89%)\nAfter-hours:\nAug 14, 2026, 7:43 PM EDT\nAptiv Stock Forecast\nAll Analysts\nTop Analysts\nStock Price Forecast\nAccording to 20 analysts polled by S&P Global, Aptiv stock has a con",
+          "url": "https://stockanalysis.com/stocks/aptv/forecast/",
+          "meta": {
+            "section": "web_analysts"
+          }
+        },
+        {
+          "id": "S16",
+          "source": "web",
+          "title": "Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo ...",
+          "summary": "Find the latest Aptiv PLC (APTV) stock quote, history, news and other vital information to help you with your stock trading and investing.",
+          "url": "https://finance.yahoo.com/quote/APTV/?fr=sycsrp_catchall",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S17",
+          "source": "web",
+          "title": "Aptiv Reports Fourth Quarter 2025 Financial Results",
+          "summary": "Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter. This reflects growth of 8% in North America and 12% in South America, our smallest region, partially offset by declines of 1% in Europe and 1% in Asia.",
+          "url": "https://ir.aptiv.com/news/news-details/2026/Aptiv-Reports-Fourth-Quarter-2025-Financial-Results/default.aspx",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S18",
+          "source": "web",
+          "title": "APTV Stock Quote Price and Forecast | CNN",
+          "summary": "View Aptiv PLC APTV stock quote prices, financial information, real-time forecasts, and company news from CNN.",
+          "url": "https://www.cnn.com/markets/stocks/APTV",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S19",
+          "source": "web",
+          "title": "Aptiv Reports Fourth Quarter 2025 Financial Results",
+          "summary": "Feb 2, 2026 \u00b7 Adjusted for currency exchange and commodity movements, revenue increased by 3% in the fourth quarter. This reflects growth of 8% in North America and 12% in South America, our smallest region, partially offset by declines of 1% in Europe and 1% in Asia.",
+          "url": "https://www.aptiv.com/en/newsroom/article/aptiv-reports-fourth-quarter-2025-financial-results",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) outlook OR catalyst OR commodity OR demand drivers",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S20",
+          "source": "web",
+          "title": "Aptiv: Business Model, SWOT Analysis, and Competitors 2026",
+          "summary": "Nov 1, 2025 \u00b7 These advantages contribute to the company's durable competitive position in the Auto Parts sector. 4. 4. Who are Aptiv's main competitors? Aptiv PLC competes in the Auto Parts segment of the Consumer Cyclical sector. The competitor comparison table in this article outlines key peers by market cap, revenue, and margins.",
+          "url": "https://pitchgrade.com/companies/aptiv",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S21",
+          "source": "web",
+          "title": "Aptiv PLC: Business Segments and Geographical Breakdown of ...",
+          "summary": "3 days ago \u00b7 Understand how activity and revenue gets distributed for Aptiv PLC (APTV). Ten-year segmentation history. The entire stock market is on MarketScreener UK.",
+          "url": "https://uk.marketscreener.com/quote/stock/APTIV-PLC-9428309/finances-segments/",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S22",
+          "source": "web",
+          "title": "Decoding Aptiv PLC (APTV): A Strategic SWOT Insight - GuruFocus",
+          "summary": "Aug 2, 2024 \u00b7 APTV exhibits a strong competitive position with a focus on innovation and strategic partnerships that drive its market leadership. However, the company must address operational cost management and supply chain complexities This article, generated by GuruFocus, is designed to provide general insights and is not tailored financial advice.",
+          "url": "https://www.gurufocus.com/news/2491524/decoding-aptiv-plc-aptv-a-strategic-swot-insight",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S23",
+          "source": "web",
+          "title": "Aptiv Plc (APTV) Quarterly and Annual Segment Results by ...",
+          "summary": "Description of Aptiv Plc's Business Segments Aptiv Plc is a prominent global technology company that specializes in designing and manufacturing advanced electronic components, systems, and software tailored for the automotive industry. Their comprehensive suite of offerings is structured into several key segments, each focusing on distinct areas of automotive innovation. This extensive ...",
+          "url": "https://csimarket.com/stocks/APTV-Business-Segments",
+          "meta": {
+            "kind": "text",
+            "query": "Aptiv PLC (APTV) sector drivers OR market demand OR competitive position",
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S24",
+          "source": "web_page",
+          "title": "Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo Finance",
+          "summary": "Aptiv PLC (APTV) Stock Price, News, Quote & History - Yahoo Finance\nOops, something went wrong\nSkip to navigation\nSkip to main content\nSkip to right column\nNYSE - Delayed Quote\n\u2022\nUSD\nAptiv PLC (APTV)\n49.56\n+0.39\n(+0.79%)\nAt close: August 14 at 4:00:03 PM EDT\n50.00\n+0.44\n(+0.89%)\nAfter hours: August 14 at 7:53:44 PM EDT\nTrade Aptiv on Coinbase\nTrading disclosure\nTrading disclosure\nThe above button ",
+          "url": "https://finance.yahoo.com/quote/APTV/?fr=sycsrp_catchall",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S25",
+          "source": "web_page",
+          "title": "APTV Stock Quote Price and Forecast | CNN",
+          "summary": "APTV Stock Quote Price and Forecast | CNN\nAPTV\nAptiv PLC\nAptiv PLC\nAPTV\nFacts\nInsights\nLearn\n1d\n5d\n1m\n6m\nYTD\n1y\n5y\nPrice Momentum\nAPTV is trading\nnear the bottom\nof its 52-week range\nand below\nits 200-day simple moving average.\nPrice change\nThe price of APTV shares has\nincreased $0.39\nsince the market last closed. This is a\n0.79% rise.\nClosed at $49.56.\nThe stock has since\nrisen $0.44\nin after-hou",
+          "url": "https://www.cnn.com/markets/stocks/APTV",
+          "meta": {
+            "section": "web_drivers"
+          }
+        },
+        {
+          "id": "S26",
+          "source": "sec",
+          "title": "APTV 10-K",
+          "summary": "Item 1 chars=49199, Item 1A chars=49791, Item 7 chars=49939, ok=True, source=edgartools",
+          "url": null,
+          "meta": {
+            "filing_date": "2026-02-06",
+            "accession": "0001521332-26-000009"
+          }
+        },
+        {
+          "id": "S27",
+          "source": "sec",
+          "title": "APTV 10-Q 2026-08-04",
+          "summary": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000061/aptv-20260630.htm",
+          "meta": {
+            "form": "10-Q",
+            "accession": "0001521332-26-000061"
+          }
+        },
+        {
+          "id": "S28",
+          "source": "sec",
+          "title": "APTV 8-K 2026-08-04",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000057/aptv-20260804.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001521332-26-000057"
+          }
+        },
+        {
+          "id": "S29",
+          "source": "sec",
+          "title": "APTV 10-Q 2026-05-05",
+          "summary": "10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000048/aptv-20260331.htm",
+          "meta": {
+            "form": "10-Q",
+            "accession": "0001521332-26-000048"
+          }
+        },
+        {
+          "id": "S30",
+          "source": "sec",
+          "title": "APTV 8-K 2026-05-05",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000044/aptv-20260505.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001521332-26-000044"
+          }
+        },
+        {
+          "id": "S31",
+          "source": "sec",
+          "title": "APTV 8-K 2026-04-30",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000039/aptv-20260429.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001521332-26-000039"
+          }
+        },
+        {
+          "id": "S32",
+          "source": "sec",
+          "title": "APTV 8-K 2026-04-06",
+          "summary": "FORM 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000095010326005345/dp244900_8k.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000950103-26-005345"
+          }
+        },
+        {
+          "id": "S33",
+          "source": "sec",
+          "title": "APTV 8-K 2026-04-01",
+          "summary": "8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000119312526138225/d110967d8k.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0001193125-26-138225"
+          }
+        },
+        {
+          "id": "S34",
+          "source": "sec",
+          "title": "APTV 8-K 2026-03-20",
+          "summary": "FORM 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1521332/000095010326004474/dp243887_8k.htm",
+          "meta": {
+            "form": "8-K",
+            "accession": "0000950103-26-004474"
+          }
+        },
+        {
+          "id": "S35",
+          "source": "nlp",
+          "title": "Item 1 Business summary",
+          "summary": "### Item 1 \u2014 Business\n- Following consummation of the Transaction, holders of Old Aptiv shares became ordinary shareholders of New Aptiv, Old Aptiv became a wholly-owned subsidiary of New Aptiv and New Aptiv was renamed \u201cAptiv PLC.\u201d The previous publicly-listed Jersey parent company, which was an Irish tax resident, is referred to as \u201cOld Aptiv\u201d throughout this Annual Report on Form 10-K.\n- In December 2024, following the completion of the Transaction, Old Aptiv merged with and into Aptiv Swiss ",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S36",
+          "source": "nlp",
+          "title": "Item 1A summary",
+          "summary": "### Item 1A \u2014 Risk Factors\n- Set forth below are certain risks and uncertainties that could adversely affect our results of operations or financial condition and cause our actual results to differ materially from those expressed in  Risks Related to Business Environment and Economic Conditions  Disruptions in the supply of raw materials and other supplies that we and our customers use in our products may adversely affect our profitability.\n- We and our customers use a broad range of materials an",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S37",
+          "source": "nlp",
+          "title": "Item 7 summary",
+          "summary": "### Item 7 \u2014 MD&A\n- AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS  The following management\u2019s discussion and analysis of financial condition and results of operations (\u201cMD&A\u201d) is intended to help you understand the business operations and financial condition of the Company for the year ended December 31, 2025.\n- Our MD&A is presented in seven sections:  \u2022 Executive Overview  \u2022 Consolidated Results of Operations  \u2022 Results of Operations by Segment  \u2022 Liquidity and Capital Resource",
+          "url": null,
+          "meta": {
+            "mode": "rule_based",
+            "fallback": false
+          }
+        },
+        {
+          "id": "S38",
+          "source": "associate",
+          "title": "APTV associate forensics",
+          "summary": "mode=rules",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        },
+        {
+          "id": "S39",
+          "source": "scenarios",
+          "title": "APTV scenario price ranges",
+          "summary": "ok=True; base mid=47.59884326201943; headwinds=4; tailwinds=7",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "expected_mid": 160.30168571532332,
+            "driver_mode": "rules"
+          }
+        },
+        {
+          "id": "S40",
+          "source": "altman",
+          "title": "APTV Altman Z-score",
+          "summary": "ok=True; model=classic; Z=2.057773967436754; zone=grey",
+          "url": null,
+          "meta": {
+            "ok": true,
+            "z": 2.057773967436754,
+            "zone": "grey",
+            "primary_model": "classic"
+          }
+        },
+        {
+          "id": "S41",
+          "source": "drivers",
+          "title": "APTV driver analysis",
+          "summary": "ok=True; drivers=7",
+          "url": null,
+          "meta": {
+            "ok": true
+          }
+        },
+        {
+          "id": "S42",
+          "source": "memo",
+          "title": "APTV equity-analyst note",
+          "summary": "mode=rules; proxies=3",
+          "url": null,
+          "meta": {
+            "mode": "rules"
+          }
+        }
+      ],
+      "valuation": {
+        "ok": true,
+        "method": "ufcf_dcf",
+        "spot_price": 49.56,
+        "base_revenue": 20398000000.0,
+        "shares": 207633331.0,
+        "net_debt": 5700000000.0,
+        "net_debt_basis": "funded",
+        "reported_net_debt": 6243000000.0,
+        "lease_liabilities": 543000000.0,
+        "assumptions": {
+          "method": "revenue_fcf_dcf",
+          "explicit_years": 5,
+          "base": {
+            "label": "base",
+            "revenue_growth": 0.03474864302744382,
+            "fcf_margin": 0.06599666633983724,
+            "wacc": 0.07971775594900865,
+            "terminal_growth": 0.025,
+            "explicit_years": 5
+          },
+          "bull": {
+            "label": "bull",
+            "revenue_growth": 0.10474864302744383,
+            "fcf_margin": 0.09599666633983724,
+            "wacc": 0.06971775594900866,
+            "terminal_growth": 0.03,
+            "explicit_years": 5
+          },
+          "bear": {
+            "label": "bear",
+            "revenue_growth": -0.035251356972556186,
+            "fcf_margin": 0.04599666633983723,
+            "wacc": 0.09971775594900865,
+            "terminal_growth": 0.015,
+            "explicit_years": 5
+          },
+          "notes": [
+            "Retail/lease-heavy issuer: DCF equity bridge uses Funded Net Debt (bonds + bank debt \u2212 cash), excluding ASC 842 / capital lease liabilities.",
+            "Base revenue growth seeded from historical rate (3.5%).",
+            "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+            "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $1.01B, D&A $991.00M, implied UFCF $1.35B.",
+            "Reported FCF (OCF \u2212 |capex|) is $1.53B; DCF projects unlevered FCF, not levered FCF.",
+            "Rf 4.25% (10y heuristic) + beta 1.36 \u00d7 ERP 5.0% \u2192 r_e 11.05%.",
+            "r_d 4.78% pretax, tax 21.0% \u2192 after-tax 3.78%.",
+            "Weights E/V 57.7% / D/V 42.3% \u2192 WACC 7.97%."
+          ],
+          "seed_revenue": 20398000000.0,
+          "seed_fcf": 1529000000.0,
+          "seed_shares": 207633331.0,
+          "seed_net_debt": 5700000000.0,
+          "user_edited": false
+        },
+        "scenarios": {
+          "base": {
+            "label": "base",
+            "params": {
+              "label": "base",
+              "revenue_growth": 0.03474864302744382,
+              "fcf_margin": 0.06599666633983724,
+              "wacc": 0.07971775594900865,
+              "terminal_growth": 0.025,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 21106802820.473797,
+                "fcf": 1392978623.2435446,
+                "pv_fcf": 1290132180.9042566,
+                "growth": 0.03474864302744382
+              },
+              {
+                "year": 2,
+                "revenue": 21788794905.596222,
+                "fcf": 1437987827.3317792,
+                "pv_fcf": 1233487415.2585018,
+                "growth": 0.032311482270582864
+              },
+              {
+                "year": 3,
+                "revenue": 22439720370.00255,
+                "fcf": 1480946738.0183072,
+                "pv_fcf": 1176545451.703267,
+                "growth": 0.02987432151372191
+              },
+              {
+                "year": 4,
+                "revenue": 23055402585.133312,
+                "fcf": 1521579711.7416642,
+                "pv_fcf": 1119576400.164796,
+                "growth": 0.027437160756860958
+              },
+              {
+                "year": 5,
+                "revenue": 23631787649.761642,
+                "fcf": 1559619204.5352056,
+                "pv_fcf": 1062838694.5070404,
+                "growth": 0.025
+              }
+            ],
+            "growth_path": [
+              0.03474864302744382,
+              0.032311482270582864,
+              0.02987432151372191,
+              0.027437160756860958,
+              0.025
+            ],
+            "revenue_cagr": 0.02986855402117694,
+            "terminal_value": 25896455435.62412,
+            "pv_terminal_value": 17647740427.613586,
+            "tv_share_of_ev": 0.75,
+            "tv_capped_at_75pct": true,
+            "enterprise_value": 23530320570.151447,
+            "equity_value": 17830320570.151447,
+            "equity_value_raw": 17830320570.151447,
+            "share_price": 85.87407659587876,
+            "upside_vs_price": 0.7327295519749548,
+            "bridge": {
+              "pv_explicit_ufcf": 5882580142.537862,
+              "pv_terminal_value": 17647740427.613586,
+              "tv_share_of_ev": 0.75,
+              "tv_capped_at_75pct": true,
+              "enterprise_value": 23530320570.151447,
+              "less_net_debt": 5700000000.0,
+              "equity_value_raw": 17830320570.151447,
+              "equity_value_published": 17830320570.151447,
+              "option_floor_applied": false,
+              "implied_debt_recovery": 4.128126415816044,
+              "diluted_shares": 207633331.0,
+              "share_price": 85.87407659587876
+            },
+            "implied_exit_multiple": 18.732493360202767,
+            "warnings": [
+              "**Terminal-value cap (base):** PV(TV) reduced so it does not exceed 75% of enterprise value (explicit UFCF remains at least 25% of EV)."
+            ],
+            "anomaly_flags": []
+          },
+          "bull": {
+            "label": "bull",
+            "params": {
+              "label": "bull",
+              "revenue_growth": 0.10474864302744383,
+              "fcf_margin": 0.09599666633983724,
+              "wacc": 0.06971775594900866,
+              "terminal_growth": 0.03,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 22534662820.473797,
+                "fcf": 2163252507.8577585,
+                "pv_fcf": 2022264747.7124577,
+                "growth": 0.10474864302744383
+              },
+              {
+                "year": 2,
+                "revenue": 24474029305.27157,
+                "fcf": 2349425225.2095532,
+                "pv_fcf": 2053162002.0606928,
+                "growth": 0.08606148227058287
+              },
+              {
+                "year": 3,
+                "revenue": 26122950424.42119,
+                "fcf": 2507716155.7052703,
+                "pv_fcf": 2048664132.8703446,
+                "growth": 0.06737432151372191
+              },
+              {
+                "year": 4,
+                "revenue": 27394802711.17849,
+                "fcf": 2629809735.31067,
+                "pv_fcf": 2008387503.055178,
+                "growth": 0.048687160756860956
+              },
+              {
+                "year": 5,
+                "revenue": 28216646792.513844,
+                "fcf": 2708704027.36999,
+                "pv_fcf": 1933817697.8390188,
+                "growth": 0.03
+              }
+            ],
+            "growth_path": [
+              0.10474864302744383,
+              0.08606148227058287,
+              0.06737432151372191,
+              0.048687160756860956,
+              0.03
+            ],
+            "revenue_cagr": 0.06704703378701882,
+            "terminal_value": 42299669879.917175,
+            "pv_terminal_value": 30198888250.61308,
+            "tv_share_of_ev": 0.75,
+            "tv_capped_at_75pct": true,
+            "enterprise_value": 40265184334.15077,
+            "equity_value": 34565184334.15077,
+            "equity_value_raw": 34565184334.15077,
+            "share_price": 166.47223337254448,
+            "upside_vs_price": 2.3590039017866116,
+            "bridge": {
+              "pv_explicit_ufcf": 10066296083.537693,
+              "pv_terminal_value": 30198888250.61308,
+              "tv_share_of_ev": 0.75,
+              "tv_capped_at_75pct": true,
+              "enterprise_value": 40265184334.15077,
+              "less_net_debt": 5700000000.0,
+              "equity_value_raw": 34565184334.15077,
+              "equity_value_published": 34565184334.15077,
+              "option_floor_applied": false,
+              "implied_debt_recovery": 7.064067427043995,
+              "diluted_shares": 207633331.0,
+              "share_price": 166.47223337254448
+            },
+            "implied_exit_multiple": 25.932985773978718,
+            "warnings": [
+              "**Terminal-value cap (bull):** PV(TV) reduced so it does not exceed 75% of enterprise value (explicit UFCF remains at least 25% of EV)."
+            ],
+            "anomaly_flags": []
+          },
+          "bear": {
+            "label": "bear",
+            "params": {
+              "label": "bear",
+              "revenue_growth": -0.035251356972556186,
+              "fcf_margin": 0.04599666633983723,
+              "wacc": 0.09971775594900865,
+              "terminal_growth": 0.015,
+              "explicit_years": 5
+            },
+            "cashflows": [
+              {
+                "year": 1,
+                "revenue": 19678942820.473797,
+                "fcf": 905165766.8340687,
+                "pv_fcf": 823089162.594224,
+                "growth": -0.035251356972556186
+              },
+              {
+                "year": 2,
+                "revenue": 19232456777.39529,
+                "fcf": 884628897.2851924,
+                "pv_fcf": 731473585.0942401,
+                "growth": -0.02268851772941714
+              },
+              {
+                "year": 3,
+                "revenue": 19037715103.566147,
+                "fcf": 875671429.4916118,
+                "pv_fcf": 658411592.2776316,
+                "growth": -0.010125678486278093
+              },
+              {
+                "year": 4,
+                "revenue": 19084113075.716858,
+                "fcf": 877805581.5354732,
+                "pv_fcf": 600168764.7596704,
+                "growth": 0.0024371607568609566
+              },
+              {
+                "year": 5,
+                "revenue": 19370374771.852608,
+                "fcf": 890972665.2585052,
+                "pv_fcf": 553934218.9718279,
+                "growth": 0.015
+              }
+            ],
+            "growth_path": [
+              -0.035251356972556186,
+              -0.02268851772941714,
+              -0.010125678486278093,
+              0.0024371607568609566,
+              0.015
+            ],
+            "revenue_cagr": -0.010285148676564049,
+            "terminal_value": 10674707386.981548,
+            "pv_terminal_value": 6636663423.837828,
+            "tv_share_of_ev": 0.6634181743937011,
+            "tv_capped_at_75pct": false,
+            "enterprise_value": 10003740747.535421,
+            "equity_value": 4303740747.535421,
+            "equity_value_raw": 4303740747.535421,
+            "share_price": 20.727600558194684,
+            "upside_vs_price": -0.5817675432164108,
+            "bridge": {
+              "pv_explicit_ufcf": 3367077323.697594,
+              "pv_terminal_value": 6636663423.837828,
+              "tv_share_of_ev": 0.6634181743937011,
+              "tv_capped_at_75pct": false,
+              "enterprise_value": 10003740747.535421,
+              "less_net_debt": 5700000000.0,
+              "equity_value_raw": 4303740747.535421,
+              "equity_value_published": 4303740747.535421,
+              "option_floor_applied": false,
+              "implied_debt_recovery": 1.7550422364097231,
+              "diluted_shares": 207633331.0,
+              "share_price": 20.727600558194684
+            },
+            "implied_exit_multiple": 11.980959465108178,
+            "warnings": [],
+            "anomaly_flags": []
+          }
+        },
+        "notes": [
+          "Retail/lease-heavy issuer: DCF equity bridge uses Funded Net Debt (bonds + bank debt \u2212 cash), excluding ASC 842 / capital lease liabilities.",
+          "Base revenue growth seeded from historical rate (3.5%).",
+          "Explicit-period revenue growth fades linearly toward terminal g (year-1 positive growth capped at 15% to avoid terminal over-inflation).",
+          "UFCF margin seeded from NOPAT + D&A \u2212 Capex (\u0394NWC not observed \u2192 treated as 0). NOPAT $1.01B, D&A $991.00M, implied UFCF $1.35B.",
+          "Reported FCF (OCF \u2212 |capex|) is $1.53B; DCF projects unlevered FCF, not levered FCF.",
+          "Rf 4.25% (10y heuristic) + beta 1.36 \u00d7 ERP 5.0% \u2192 r_e 11.05%.",
+          "r_d 4.78% pretax, tax 21.0% \u2192 after-tax 3.78%.",
+          "Weights E/V 57.7% / D/V 42.3% \u2192 WACC 7.97%.",
+          "DCF net debt basis: Funded Net Debt (ex-leases).",
+          "Cash flows labeled UFCF: projected as revenue \u00d7 UFCF margin (NOPAT+D&A\u2212Capex\u2212\u0394NWC identity)."
+        ],
+        "lease_notes": [],
+        "anomaly_warnings": [
+          "**Terminal-value cap (base):** PV(TV) reduced so it does not exceed 75% of enterprise value (explicit UFCF remains at least 25% of EV).",
+          "**Terminal-value cap (bull):** PV(TV) reduced so it does not exceed 75% of enterprise value (explicit UFCF remains at least 25% of EV)."
+        ],
+        "sensitivity": [
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "margin-150bps",
+            "share_price": 58.964948170546535,
+            "upside_vs_spot": 0.1897689299948857
+          },
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "base margin",
+            "share_price": 84.38342967323194,
+            "upside_vs_spot": 0.702651930452622
+          },
+          {
+            "growth_case": "growth-20%",
+            "margin_case": "margin+150bps",
+            "share_price": 109.80191117591734,
+            "upside_vs_spot": 1.215534930910358
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "margin-150bps",
+            "share_price": 60.11679458886839,
+            "upside_vs_spot": 0.2130103831490795
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "base margin",
+            "share_price": 85.87407659587876,
+            "upside_vs_spot": 0.7327295519749548
+          },
+          {
+            "growth_case": "base growth",
+            "margin_case": "margin+150bps",
+            "share_price": 111.63135860288914,
+            "upside_vs_spot": 1.25244872080083
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "margin-150bps",
+            "share_price": 61.27891110309899,
+            "upside_vs_spot": 0.2364590618058715
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "base margin",
+            "share_price": 87.37801442833621,
+            "upside_vs_spot": 0.763075351661344
+          },
+          {
+            "growth_case": "growth+20%",
+            "margin_case": "margin+150bps",
+            "share_price": 113.47711775357344,
+            "upside_vs_spot": 1.2896916415168165
+          }
+        ],
+        "wacc_build": {
+          "rf": 0.0425,
+          "erp": 0.05,
+          "beta": 1.36,
+          "cost_of_equity": 0.11050000000000001,
+          "pre_tax_cost_of_debt": 0.047808237319560326,
+          "effective_tax_rate": 0.21,
+          "after_tax_cost_of_debt": 0.03776850748245266,
+          "equity_weight": 0.5767687010745067,
+          "debt_weight": 0.4232312989254933,
+          "wacc": 0.07971775594900865,
+          "wacc_raw": 0.07971775594900865,
+          "notes": [
+            "Rf 4.25% (10y heuristic) + beta 1.36 \u00d7 ERP 5.0% \u2192 r_e 11.05%.",
+            "r_d 4.78% pretax, tax 21.0% \u2192 after-tax 3.78%.",
+            "Weights E/V 57.7% / D/V 42.3% \u2192 WACC 7.97%."
+          ]
+        }
+      },
+      "multiples": {
+        "scenarios": {
+          "bear": {
+            "share_price": 8.399357854544073
+          },
+          "base": {
+            "share_price": 43.20263929108761
+          },
+          "bull": {
+            "share_price": 79.83767238218607
+          }
+        },
+        "ok": true
+      },
+      "price_ranges": {
+        "company_name": "Aptiv PLC",
+        "spot_price": 49.56,
+        "dcf": {
+          "scenarios": {
+            "bear": {
+              "share_price": 20.727600558194684
+            },
+            "base": {
+              "share_price": 85.87407659587876
+            },
+            "bull": {
+              "share_price": 166.47223337254448
+            }
+          },
+          "spot_price": 49.56,
+          "ok": true,
+          "method": "ufcf_dcf"
+        },
+        "multiples": {
+          "scenarios": {
+            "bear": {
+              "share_price": 8.399357854544073
+            },
+            "base": {
+              "share_price": 43.20263929108761
+            },
+            "bull": {
+              "share_price": 79.83767238218607
+            }
+          },
+          "ok": true,
+          "method": "ev_ebitda"
+        }
+      },
+      "web": {
+        "queries": [
+          "Aptiv PLC (APTV) stock analyst price target OR consensus",
+          "Aptiv PLC (APTV) stock rating OR upgrade OR downgrade OR wall street",
+          "Aptiv PLC (APTV) guidance OR investor day OR catalyst",
+          "Aptiv PLC (APTV) outlook OR catalyst OR commodity OR demand drivers",
+          "Aptiv PLC (APTV) sector drivers OR market demand OR competitive position",
+          "Aptiv PLC (APTV) backlog OR contract OR refinancing OR leverage"
+        ],
+        "hit_count": 27,
+        "fetched_ok": 4,
+        "summary_mode": "rule_based"
+      },
+      "loop": {
+        "steps": [
+          {
+            "thought": "Coverage looks adequate for this pass; stopping iterative loop.",
+            "done": true,
+            "actions": [],
+            "mode": "heuristic"
+          }
+        ],
+        "max_steps": 3
+      },
+      "critique": {
+        "mode": "heuristic",
+        "issues": [],
+        "issue_count": 0
+      },
+      "charts": {
+        "ticker": "APTV",
+        "charts": [
+          {
+            "id": "revenue_fcf",
+            "title": "Revenue & FCF history",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\APTV_equity_revenue_fcf.png",
+            "filename": "APTV_equity_revenue_fcf.png",
+            "url": "/charts/APTV_equity_revenue_fcf.png"
+          },
+          {
+            "id": "dcf_scenarios",
+            "title": "DCF scenario prices",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\APTV_equity_dcf_scenarios.png",
+            "filename": "APTV_equity_dcf_scenarios.png",
+            "url": "/charts/APTV_equity_dcf_scenarios.png"
+          },
+          {
+            "id": "base_fcf_path",
+            "title": "Base-case FCF path",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\APTV_equity_base_fcf_path.png",
+            "filename": "APTV_equity_base_fcf_path.png",
+            "url": "/charts/APTV_equity_base_fcf_path.png"
+          },
+          {
+            "id": "ev_ebitda_scenarios",
+            "title": "EV/EBITDA scenario prices",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\APTV_equity_ev_ebitda_scenarios.png",
+            "filename": "APTV_equity_ev_ebitda_scenarios.png",
+            "url": "/charts/APTV_equity_ev_ebitda_scenarios.png"
+          },
+          {
+            "id": "scenario_ranges",
+            "title": "Headwind/tailwind price ranges",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\APTV_equity_scenario_ranges.png",
+            "filename": "APTV_equity_scenario_ranges.png",
+            "url": "/charts/APTV_equity_scenario_ranges.png"
+          },
+          {
+            "id": "peers_normalized",
+            "title": "Normalized price vs peers",
+            "path": "C:\\DevWork\\equity_research_agent\\output\\charts\\APTV_equity_peers_normalized.png",
+            "filename": "APTV_equity_peers_normalized.png",
+            "url": "/charts/APTV_equity_peers_normalized.png"
+          }
+        ],
+        "name_tag": "equity"
+      },
+      "quant_summary": {
+        "company_name": "Aptiv PLC",
+        "price": 49.56,
+        "ratios": {
+          "roic": 0.08284789644012945,
+          "fcf_yield": 0.14858641604660464,
+          "debt_to_equity": 0.8791137178233952,
+          "operating_margin": 0.09888224335719188,
+          "fcf_per_share": 7.3639429307233915,
+          "revenue_per_share": 98.2404891438167,
+          "ev_to_ebitda": 6.698946677234698,
+          "ev_to_sales": 0.7458235074026865,
+          "net_debt_to_ebitda": 2.749009247027741,
+          "funded_net_debt_to_ebitda": 2.509907529722589,
+          "interest_coverage": 3.5457063711911356,
+          "effective_tax_rate": null,
+          "dividend_yield": null
+        },
+        "options_candidates": 0
+      }
+    },
+    "error": null,
+    "thoughts": [
+      {
+        "ts": "2026-08-15T03:46:50.521903+00:00",
+        "kind": "think",
+        "message": "Job started for APTV (equity)."
+      }
+    ]
+  },
+  "charts": [
+    "APTV_equity_revenue_fcf.png",
+    "APTV_equity_dcf_scenarios.png",
+    "APTV_equity_base_fcf_path.png",
+    "APTV_equity_ev_ebitda_scenarios.png",
+    "APTV_equity_scenario_ranges.png",
+    "APTV_equity_peers_normalized.png"
+  ],
+  "report_file": "APTV_081a09dd_equity.md"
+}

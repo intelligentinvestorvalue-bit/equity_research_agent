@@ -25,6 +25,7 @@ ToolName = Literal[
     "get_earnings",
     "fetch_recent_filings",
     "analyze_drivers",
+    "analyze_associate",
     "draft_memo_sections",
     "search_web",
 ]
@@ -120,6 +121,12 @@ def default_deep_sections() -> list[PlanSection]:
             title="MD&A (Item 7)",
             tools=["summarize_item_7"],
             notes="Management discussion, tone, guidance cues",
+        ),
+        PlanSection(
+            id="associate",
+            title="Associate forensics",
+            tools=["analyze_associate"],
+            notes="Quantified segments, ops, credit, and guidance from filings/transcripts",
         ),
         PlanSection(
             id="altman",

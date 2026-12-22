@@ -38,7 +38,7 @@
       <label for="status">Status</label>
       <select id="status" name="status">
         <option value="" {% if not status_q %}selected{% endif %}>All</option>
-        {% for s in ["completed", "running", "awaiting_approval", "planning", "failed", "queued"] %}
+        {% for s in ["completed", "running", "awaiting_approval", "planning", "failed", "cancelled", "queued"] %}
         <option value="{{ s }}" {% if status_q == s %}selected{% endif %}>{{ s }}</option>
         {% endfor %}
       </select>
@@ -71,16 +71,37 @@
               {% if j.goal %}<div class="fine dash-goal">{{ j.goal[:80] }}{% if j.goal|length > 80 %}…{% endif %}</div>{% endif %}
             </td>
             <td><span class="badge status-{{ j.status }}">{{ j.status }}</span></td>
-            <td class="muted">{{ j.template }} · {{ j.mode }}</td>
+            <td class="muted">{{ j.template_label or j.template }} · {{ j.mode }}</td>
             <td class="muted">{{ j.created_at[:16].replace('T', ' ') }}</td>
             <td class="dash-actions">
               {% if j.status == 'completed' %}
               <a class="btn secondary compact" href="{{ j.href }}">Open</a>
+              <a class="btn compact" href="/jobs/{{ j.id }}/report.pdf?disposition=inline" target="_blank" title="View PDF in browser">View PDF</a>
+              <a class="btn secondary compact" href="/jobs/{{ j.id }}/report.pdf" title="Download PDF report">PDF</a>
+              <a class="btn secondary compact" href="/jobs/{{ j.id }}/report.docx">Word</a>
               <a class="btn secondary compact" href="/?ticker={{ j.ticker }}&amp;from_scratch=1">Re-run</a>
+              <form method="post" action="/jobs/{{ j.id }}/delete" style="display:inline"
+                    onsubmit="return confirm('Delete this research job and all related files?');">
+                <button type="submit" class="btn danger compact" title="Delete job">Delete</button>
+              </form>
               {% elif j.status in ['planning', 'awaiting_approval'] %}
               <a class="btn secondary compact" href="{{ j.href }}">Review plan</a>
+              <form method="post" action="/jobs/{{ j.id }}/cancel" style="display:inline"
+                    onsubmit="return confirm('Cancel this job and free Ollama / the LLM?');">
+                <button type="submit" class="btn danger compact">Cancel</button>
+              </form>
+              {% elif j.status in ['running', 'queued'] %}
+              <a class="btn secondary compact" href="{{ j.href }}">View job</a>
+              <form method="post" action="/jobs/{{ j.id }}/cancel" style="display:inline"
+                    onsubmit="return confirm('Cancel this deep dive and free Ollama / the LLM?');">
+                <button type="submit" class="btn danger compact">Cancel</button>
+              </form>
               {% else %}
               <a class="btn secondary compact" href="{{ j.href }}">View job</a>
+              <form method="post" action="/jobs/{{ j.id }}/delete" style="display:inline"
+                    onsubmit="return confirm('Delete this job?');">
+                <button type="submit" class="btn danger compact" title="Delete job">Delete</button>
+              </form>
               {% endif %}
             </td>
           </tr>

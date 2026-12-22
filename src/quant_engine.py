@@ -12,6 +12,32 @@ import yfinance as yf
 logger = logging.getLogger(__name__)
 
 
+def _is_retail_heavy_lease_ticker(
+    sector: str | None,
+    industry: str | None,
+    ticker: str = "",
+) -> bool:
+    """True when ASC 842 lease liabilities commonly dominate reported total debt."""
+    blob = f"{sector or ''} {industry or ''} {ticker or ''}".lower()
+    needles = (
+        "retail",
+        "grocery",
+        "supermarket",
+        "consumer defensive",
+        "consumer cyclical",
+        "department store",
+        "discount store",
+        "apparel",
+        "restaurant",
+        "hotel",
+        "lodging",
+        "drugstore",
+        "convenience",
+        "home improvement",
+    )
+    return any(n in blob for n in needles)
+
+
 def _safe_get(series_or_df: Any, *keys: str) -> float | None:
     """Pull first available numeric field from a yfinance statement frame (latest col)."""
     history = _row_history(series_or_df, *keys, max_periods=1)
@@ -196,18 +222,95 @@ def fetch_fundamentals(ticker: str) -> dict[str, Any]:
     if ebitda is None:
         ebitda = _to_float(info.get("ebitda"))
     operating_income = _safe_get(income, "Operating Income", "EBIT")
-    total_debt = _safe_get(balance, "Total Debt", "Long Term Debt")
-    lt_debt = _safe_get(balance, "Long Term Debt", "LongTermDebt")
-    st_debt = _safe_get(
+    interest_expense = _safe_get(
+        income,
+        "Interest Expense",
+        "Interest Expense Non Operating",
+        "Net Interest Income",
+    )
+    if interest_expense is not None:
+        interest_expense = abs(float(interest_expense))
+    pretax = _safe_get(income, "Pretax Income", "Income Before Tax")
+    tax_prov = _safe_get(income, "Tax Provision", "Income Tax Expense")
+    effective_tax_rate = None
+    if pretax not in (None, 0) and tax_prov is not None:
+        effective_tax_rate = abs(float(tax_prov)) / abs(float(pretax))
+        if effective_tax_rate > 0.60:
+            effective_tax_rate = None
+    interest_coverage = None
+    ebit_for_cover = ebit if ebit is not None else operating_income
+    if ebit_for_cover is not None and interest_expense not in (None, 0):
+        interest_coverage = float(ebit_for_cover) / float(interest_expense)
+    # Lease liabilities (ASC 842 / capital leases) — separate from funded financial debt
+    lt_lease = _safe_get(
+        balance,
+        "Long Term Capital Lease Obligation",
+        "LongTermCapitalLeaseObligation",
+        "Capital Lease Obligations",
+    )
+    st_lease = _safe_get(
+        balance,
+        "Current Capital Lease Obligation",
+        "CurrentCapitalLeaseObligation",
+    )
+    lease_liabilities = None
+    if lt_lease is not None or st_lease is not None:
+        lease_liabilities = (lt_lease or 0.0) + (st_lease or 0.0)
+
+    # Prefer debt lines that already combine leases with funded debt when present
+    total_debt_and_leases = _safe_get(
+        balance,
+        "Long Term Debt And Capital Lease Obligation",
+        "LongTermDebtAndCapitalLeaseObligation",
+    )
+    current_debt_and_leases = _safe_get(
+        balance,
+        "Current Debt And Capital Lease Obligation",
+        "CurrentDebtAndCapitalLeaseObligation",
+    )
+
+    lt_debt_raw = _safe_get(balance, "Long Term Debt", "LongTermDebt")
+    st_debt_raw = _safe_get(
         balance,
         "Current Debt",
-        "Current Debt And Capital Lease Obligation",
         "Short Long Term Debt",
+        "ShortLongTermDebt",
     )
-    if total_debt is None and (lt_debt is not None or st_debt is not None):
-        total_debt = (lt_debt or 0.0) + (st_debt or 0.0)
+    total_debt_yahoo = _safe_get(balance, "Total Debt")
+
+    # Funded financial debt = bonds/bank lines excluding identifiable leases
+    funded_lt = lt_debt_raw
+    funded_st = st_debt_raw
+    if funded_lt is None and total_debt_and_leases is not None:
+        funded_lt = total_debt_and_leases - (lt_lease or 0.0)
+    if funded_st is None and current_debt_and_leases is not None:
+        funded_st = current_debt_and_leases - (st_lease or 0.0)
+        if funded_st is not None and funded_st < 0:
+            funded_st = 0.0
+
+    funded_debt = None
+    if funded_lt is not None or funded_st is not None:
+        funded_debt = (funded_lt or 0.0) + (funded_st or 0.0)
+    elif total_debt_yahoo is not None and lease_liabilities is not None:
+        # Yahoo Total Debt often includes leases — back out when lease lines exist
+        funded_debt = max(0.0, total_debt_yahoo - lease_liabilities)
+    elif total_debt_yahoo is not None:
+        funded_debt = total_debt_yahoo
+
+    # Reported total debt (may include leases) — prefer Yahoo Total Debt
+    total_debt = total_debt_yahoo
+    if total_debt is None:
+        if funded_debt is not None or lease_liabilities is not None:
+            total_debt = (funded_debt or 0.0) + (lease_liabilities or 0.0)
+        elif funded_lt is not None or funded_st is not None:
+            total_debt = (funded_lt or 0.0) + (funded_st or 0.0)
+
+    lt_debt = funded_lt if funded_lt is not None else lt_debt_raw
+    st_debt = funded_st if funded_st is not None else st_debt_raw
     if lt_debt is None and total_debt is not None:
-        lt_debt = total_debt - (st_debt or 0.0)
+        lt_debt = total_debt - (st_debt or 0.0) - (lease_liabilities or 0.0)
+        if lt_debt is not None and lt_debt < 0:
+            lt_debt = 0.0
     equity = _safe_get(balance, "Stockholders Equity", "Total Stockholder Equity", "Common Stock Equity")
     cash = _safe_get(balance, "Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments")
     current_assets = _safe_get(balance, "Current Assets", "Total Current Assets")
@@ -301,18 +404,40 @@ def fetch_fundamentals(ticker: str) -> dict[str, Any]:
     net_debt = None
     if total_debt is not None or cash is not None:
         net_debt = (total_debt or 0.0) - (cash or 0.0)
+    funded_net_debt = None
+    if funded_debt is not None or cash is not None:
+        funded_net_debt = (funded_debt or 0.0) - (cash or 0.0)
     if enterprise_value is None and market_cap is not None and net_debt is not None:
         enterprise_value = market_cap + net_debt
 
     ev_ebitda = None
     if enterprise_value is not None and ebitda not in (None, 0):
         ev_ebitda = enterprise_value / ebitda
+    ev_sales = None
+    if enterprise_value is not None and revenue not in (None, 0):
+        ev_sales = enterprise_value / revenue
     net_debt_ebitda = None
     if net_debt is not None and ebitda not in (None, 0):
         net_debt_ebitda = net_debt / ebitda
+    funded_net_debt_ebitda = None
+    if funded_net_debt is not None and ebitda not in (None, 0):
+        funded_net_debt_ebitda = funded_net_debt / ebitda
     book_equity = equity
     if book_equity is None and book_value is not None and shares not in (None, 0):
         book_equity = book_value * shares
+
+    sector = info.get("sector")
+    industry = info.get("industry")
+    use_funded_net_debt_for_dcf = _is_retail_heavy_lease_ticker(sector, industry, ticker)
+    # If leases push reported ND/EBITDA above 4x, prefer funded bridge even outside retail labels
+    if (
+        not use_funded_net_debt_for_dcf
+        and lease_liabilities
+        and net_debt_ebitda is not None
+        and net_debt_ebitda > 4.0
+        and funded_net_debt is not None
+    ):
+        use_funded_net_debt_for_dcf = True
 
     revenue_yoy = _yoy_growth(revenue_hist)
     fcf_yoy = _yoy_growth(fcf_hist)
@@ -329,12 +454,13 @@ def fetch_fundamentals(ticker: str) -> dict[str, Any]:
         "book_value_per_share": book_value,
         "ebitda": ebitda,
         "ev_to_ebitda": ev_ebitda,
+        "ev_to_sales": ev_sales,
         "target_mean_price": target_mean,
         "target_high_price": target_high,
         "target_low_price": target_low,
         "recommendation": recommendation,
-        "sector": info.get("sector"),
-        "industry": info.get("industry"),
+        "sector": sector,
+        "industry": industry,
     }
 
     capital_structure = {
@@ -342,10 +468,15 @@ def fetch_fundamentals(ticker: str) -> dict[str, Any]:
         "short_term_debt": st_debt,
         "long_term_debt": lt_debt,
         "total_debt": total_debt,
+        "funded_debt": funded_debt,
+        "lease_liabilities": lease_liabilities,
         "net_debt": net_debt,
+        "funded_net_debt": funded_net_debt,
         "book_equity": book_equity,
         "ebitda": ebitda,
         "net_debt_to_ebitda": net_debt_ebitda,
+        "funded_net_debt_to_ebitda": funded_net_debt_ebitda,
+        "use_funded_net_debt_for_dcf": use_funded_net_debt_for_dcf,
         "debt_to_equity": compute_debt_to_equity(total_debt, equity),
         "current_assets": current_assets,
         "current_liabilities": current_liabilities,
@@ -358,6 +489,9 @@ def fetch_fundamentals(ticker: str) -> dict[str, Any]:
             if current_assets is not None and current_liabilities not in (None, 0)
             else None
         ),
+        "interest_expense": interest_expense,
+        "interest_coverage": interest_coverage,
+        "effective_tax_rate": effective_tax_rate,
     }
 
     profile = {
@@ -402,17 +536,26 @@ def fetch_fundamentals(ticker: str) -> dict[str, Any]:
             "fcf_per_share": (fcf / shares) if fcf is not None and shares not in (None, 0) else None,
             "revenue_per_share": (revenue / shares) if revenue is not None and shares not in (None, 0) else None,
             "ev_to_ebitda": ev_ebitda,
+            "ev_to_sales": ev_sales,
             "net_debt_to_ebitda": net_debt_ebitda,
+            "funded_net_debt_to_ebitda": funded_net_debt_ebitda,
+            "interest_coverage": interest_coverage,
+            "effective_tax_rate": effective_tax_rate,
+            "dividend_yield": _to_float(info.get("dividendYield")),
         },
         "raw_inputs": {
             "ebit": ebit,
             "ebitda": ebitda,
             "total_debt": total_debt,
+            "funded_debt": funded_debt,
+            "lease_liabilities": lease_liabilities,
             "long_term_debt": lt_debt,
             "short_term_debt": st_debt,
             "equity": equity,
             "cash": cash,
             "net_debt": net_debt,
+            "funded_net_debt": funded_net_debt,
+            "use_funded_net_debt_for_dcf": use_funded_net_debt_for_dcf,
             "operating_cf": operating_cf,
             "capex": capex,
             "enterprise_value": enterprise_value,
@@ -614,9 +757,13 @@ def format_fundamentals_markdown(fund: dict[str, Any], heading: str = "## Fundam
         f"- Cash: {_fmt_money(_to_float(cap.get('cash')))}",
         f"- Short-term debt: {_fmt_money(_to_float(cap.get('short_term_debt')))}",
         f"- Long-term debt: {_fmt_money(_to_float(cap.get('long_term_debt')))}",
-        f"- Total debt: {_fmt_money(_to_float(cap.get('total_debt')))}",
-        f"- Net debt: {_fmt_money(_to_float(cap.get('net_debt')))}",
-        f"- Net debt / EBITDA: {_fmt_multiple(_to_float(cap.get('net_debt_to_ebitda')))}",
+        f"- Total debt (reported, may include leases): {_fmt_money(_to_float(cap.get('total_debt')))}",
+        f"- Funded financial debt (bonds/bank): {_fmt_money(_to_float(cap.get('funded_debt')))}",
+        f"- Lease liabilities (ASC 842 / capital leases): {_fmt_money(_to_float(cap.get('lease_liabilities')))}",
+        f"- Net debt (total − cash): {_fmt_money(_to_float(cap.get('net_debt')))}",
+        f"- Funded net debt (funded − cash): {_fmt_money(_to_float(cap.get('funded_net_debt')))}",
+        f"- Net debt / EBITDA (reported): {_fmt_multiple(_to_float(cap.get('net_debt_to_ebitda')))}",
+        f"- Funded net debt / EBITDA: {_fmt_multiple(_to_float(cap.get('funded_net_debt_to_ebitda')))}",
         f"- Working capital: {_fmt_money(_to_float(cap.get('working_capital')))}",
         f"- Total assets: {_fmt_money(_to_float(cap.get('total_assets')))}",
         f"- Total liabilities: {_fmt_money(_to_float(cap.get('total_liabilities')))}",

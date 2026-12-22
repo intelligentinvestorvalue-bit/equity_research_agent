@@ -25,6 +25,7 @@ class ToolContext:
         plan_goal: str = "",
         plan_queries: list[str] | None = None,
         plan_multiples: dict[str, Any] | None = None,
+        llm_provider: str = "ollama",
     ) -> None:
         self.ticker = ticker.upper()
         self.evidence = evidence
@@ -33,6 +34,9 @@ class ToolContext:
         self.plan_multiples = plan_multiples
         self.plan_goal = plan_goal or ""
         self.plan_queries = list(plan_queries or [])
+        from src.llm_providers import normalize_provider
+
+        self.llm_provider = normalize_provider(llm_provider)
         self.fundamentals: dict[str, Any] | None = None
         self.options: dict[str, Any] | None = None
         self.sections: dict[str, Any] | None = None
@@ -48,12 +52,15 @@ class ToolContext:
         self.filings_extra: dict[str, Any] | None = None
         self.drivers: dict[str, Any] | None = None
         self.memo: dict[str, Any] | None = None
+        self.associate: dict[str, Any] | None = None
         self.web: dict[str, Any] | None = None
         self.web_summary: dict[str, Any] | None = None
         self.web_reports: list[dict[str, Any]] = []
         self.active_section_id: str | None = None
         self.active_section_queries: list[str] = []
         self.errors: list[str] = []
+        self.single_pass_memo: bool = False
+        self.plan_template: str = ""
 
 
 def tool_get_fundamentals(ctx: ToolContext) -> dict[str, Any]:
@@ -162,49 +169,105 @@ def tool_fetch_10k(ctx: ToolContext) -> dict[str, Any]:
 
 
 def tool_summarize_item_1(ctx: ToolContext) -> dict[str, Any]:
+    from src.sec_fallback import section_is_empty, synthesize_sec_web_fallback
+
     if ctx.sections is None:
         tool_fetch_10k(ctx)
     ctx.progress("nlp", "Summarizing Item 1 Business")
     text = (ctx.sections or {}).get("item_1")
-    result = nlp_engine.summarize_business(text)
+    if section_is_empty(ctx.sections, "item_1"):
+        company = (ctx.fundamentals or {}).get("company_name") if ctx.fundamentals else None
+        if company is None and ctx.fundamentals is None:
+            try:
+                tool_get_fundamentals(ctx)
+                company = (ctx.fundamentals or {}).get("company_name")
+            except Exception:  # noqa: BLE001
+                company = None
+        ctx.progress("nlp", "Item 1 empty — running [Web SEC Fallback]")
+        result = synthesize_sec_web_fallback(
+            ticker=ctx.ticker,
+            company_name=company,
+            item_key="item_1",
+            provider=ctx.llm_provider,
+        )
+    else:
+        result = nlp_engine.summarize_business(
+            text,
+            provider=ctx.llm_provider,
+            use_llm=not getattr(ctx, "single_pass_memo", False),
+        )
     ctx.nlp_business = result
     ctx.evidence.add(
         source="nlp",
         title="Item 1 Business summary",
         summary=(result.get("markdown") or "")[:500],
-        meta={"mode": result.get("mode")},
+        meta={"mode": result.get("mode"), "fallback": bool(result.get("fallback"))},
     )
     return result
 
 
 def tool_summarize_item_1a(ctx: ToolContext) -> dict[str, Any]:
+    from src.sec_fallback import section_is_empty, synthesize_sec_web_fallback
+
     if ctx.sections is None:
         tool_fetch_10k(ctx)
     ctx.progress("nlp", "Summarizing Item 1A")
     text = (ctx.sections or {}).get("item_1a")
-    result = nlp_engine.summarize_section(text, "Item 1A — Risk Factors")
+    if section_is_empty(ctx.sections, "item_1a"):
+        company = (ctx.fundamentals or {}).get("company_name") if ctx.fundamentals else None
+        ctx.progress("nlp", "Item 1A empty — running [Web SEC Fallback]")
+        result = synthesize_sec_web_fallback(
+            ticker=ctx.ticker,
+            company_name=company,
+            item_key="item_1a",
+            provider=ctx.llm_provider,
+        )
+    else:
+        result = nlp_engine.summarize_section(
+            text,
+            "Item 1A — Risk Factors",
+            provider=ctx.llm_provider,
+            use_llm=not getattr(ctx, "single_pass_memo", False),
+        )
     ctx.nlp_1a = result
     ctx.evidence.add(
         source="nlp",
         title="Item 1A summary",
         summary=(result.get("markdown") or "")[:500],
-        meta={"mode": result.get("mode")},
+        meta={"mode": result.get("mode"), "fallback": bool(result.get("fallback"))},
     )
     return result
 
 
 def tool_summarize_item_7(ctx: ToolContext) -> dict[str, Any]:
+    from src.sec_fallback import section_is_empty, synthesize_sec_web_fallback
+
     if ctx.sections is None:
         tool_fetch_10k(ctx)
     ctx.progress("nlp", "Summarizing Item 7")
     text = (ctx.sections or {}).get("item_7")
-    result = nlp_engine.summarize_section(text, "Item 7 — MD&A")
+    if section_is_empty(ctx.sections, "item_7"):
+        company = (ctx.fundamentals or {}).get("company_name") if ctx.fundamentals else None
+        ctx.progress("nlp", "Item 7 empty — running [Web SEC Fallback]")
+        result = synthesize_sec_web_fallback(
+            ticker=ctx.ticker,
+            company_name=company,
+            item_key="item_7",
+            provider=ctx.llm_provider,
+        )
+    else:
+        result = nlp_engine.summarize_section(
+            text,
+            "Item 7 — MD&A",
+            provider=ctx.llm_provider,
+            use_llm=not getattr(ctx, "single_pass_memo", False),
+        )
     ctx.nlp_7 = result
     ctx.evidence.add(
         source="nlp",
         title="Item 7 summary",
         summary=(result.get("markdown") or "")[:500],
-        meta={"mode": result.get("mode")},
+        meta={"mode": result.get("mode"), "fallback": bool(result.get("fallback"))},
     )
     return result
 
@@ -420,13 +483,64 @@ def tool_analyze_drivers(ctx: ToolContext) -> dict[str, Any]:
     return result
 
 
+def tool_analyze_associate(ctx: ToolContext) -> dict[str, Any]:
+    from src.associate_engine import analyze_associate, format_associate_markdown
+    from src.web_engine import disambiguate_queries, search_and_read
+
+    if ctx.fundamentals is None:
+        tool_get_fundamentals(ctx)
+    if ctx.sections is None:
+        tool_fetch_10k(ctx)
+    ctx.progress("memo", f"Associate forensics (segments, ops, credit, guidance) for {ctx.ticker}")
+    company = (ctx.fundamentals or {}).get("company_name")
+    web = ctx.web
+    if web is None:
+        queries = disambiguate_queries(
+            ["earnings call transcript", "quarterly earnings guidance outlook"],
+            ctx.ticker,
+            company,
+            limit=4,
+        )
+        try:
+            web = search_and_read(
+                queries,
+                max_results_per_query=3,
+                max_pages_to_fetch=2,
+                ticker=ctx.ticker,
+                company_name=company,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("associate transcript search failed: %s", exc)
+            web = {"hits": [], "pages": []}
+    result = analyze_associate(
+        ctx.ticker,
+        fund=ctx.fundamentals,
+        sections=ctx.sections,
+        web=web,
+        nlp_1=ctx.nlp_business,
+        nlp_7=ctx.nlp_7,
+        llm_provider=ctx.llm_provider,
+        use_llm=not getattr(ctx, "single_pass_memo", False),
+    )
+    result["report_markdown"] = format_associate_markdown(result)
+    ctx.associate = result
+    ctx.evidence.add(
+        source="associate",
+        title=f"{ctx.ticker} associate forensics",
+        summary=f"mode={result.get('mode')}",
+        meta={"mode": result.get("mode")},
+    )
+    return result
+
+
 def tool_draft_memo_sections(ctx: ToolContext) -> dict[str, Any]:
     from src.memo_engine import draft_memo_sections
 
     # Ensure inputs that memo benefits from
     if ctx.fundamentals is None:
         tool_get_fundamentals(ctx)
-    ctx.progress("memo", f"Drafting memo thesis sections for {ctx.ticker}")
+    note = "MD equity-analyst note" if getattr(ctx, "plan_template", "") == "equity" else "memo thesis sections"
+    ctx.progress("memo", f"Drafting {note} for {ctx.ticker}")
     result = draft_memo_sections(
         ctx.ticker,
         fund=ctx.fundamentals,
@@ -440,12 +554,17 @@ def tool_draft_memo_sections(ctx: ToolContext) -> dict[str, Any]:
         earnings=ctx.earnings,
         filings_extra=ctx.filings_extra,
         scenario_ranges=ctx.scenario_ranges,
+        altman=ctx.altman,
+        associate=getattr(ctx, "associate", None),
+        sections=ctx.sections,
         goal=ctx.plan_goal,
+        llm_provider=ctx.llm_provider,
+        prompt_id="equity" if getattr(ctx, "plan_template", "") == "equity" else "memo",
     )
     ctx.memo = result
     ctx.evidence.add(
         source="memo",
-        title=f"{ctx.ticker} memo sections",
+        title=f"{ctx.ticker} {'equity-analyst note' if getattr(ctx, 'plan_template', '') == 'equity' else 'memo sections'}",
         summary=f"mode={result.get('mode')}; proxies={len(result.get('proxy_rows') or [])}",
         meta={"mode": result.get("mode")},
     )
@@ -457,6 +576,7 @@ def tool_search_web(ctx: ToolContext) -> dict[str, Any]:
         WEB_SUMMARY_PROMPT,
         build_research_queries,
         corpus_from_web,
+        disambiguate_queries,
         format_web_markdown,
         search_and_read,
     )
@@ -475,7 +595,8 @@ def tool_search_web(ctx: ToolContext) -> dict[str, Any]:
 
     section_queries = list(ctx.active_section_queries or [])
     if section_queries:
-        queries = section_queries
+        # Always wrap planned queries with company name to avoid ticker collisions (e.g. COE)
+        queries = disambiguate_queries(section_queries, ctx.ticker, company, limit=6)
     else:
         queries = build_research_queries(
             ctx.ticker,
@@ -484,7 +605,13 @@ def tool_search_web(ctx: ToolContext) -> dict[str, Any]:
             extra_queries=ctx.plan_queries,
         )
     try:
-        web = search_and_read(queries, max_results_per_query=4, max_pages_to_fetch=3)
+        web = search_and_read(
+            queries,
+            max_results_per_query=4,
+            max_pages_to_fetch=3,
+            ticker=ctx.ticker,
+            company_name=company,
+        )
     except Exception as exc:  # noqa: BLE001
         logger.exception("web search failed")
         web = {
@@ -504,6 +631,7 @@ def tool_search_web(ctx: ToolContext) -> dict[str, Any]:
         corpus or None,
         f"Web synthesis — {label}",
         prompt_template=WEB_SUMMARY_PROMPT,
+        provider=ctx.llm_provider,
     )
     web["summary_markdown"] = summary.get("markdown") or ""
     web["report_markdown"] = format_web_markdown(web, web["summary_markdown"])
@@ -566,6 +694,7 @@ TOOL_REGISTRY: dict[str, Callable[[ToolContext], Any]] = {
     "get_earnings": tool_get_earnings,
     "fetch_recent_filings": tool_fetch_recent_filings,
     "analyze_drivers": tool_analyze_drivers,
+    "analyze_associate": tool_analyze_associate,
     "draft_memo_sections": tool_draft_memo_sections,
     "search_web": tool_search_web,
 }

@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-10-03T22:45:12.575414+00:00",
+  "job": {
+    "id": "15db4627-f70d-471a-b2e1-96a7ae38e3c8",
+    "ticker": "GTLB",
+    "mode": "gems",
+    "goal": "",
+    "template": "gems",
+    "collaborative": false,
+    "llm_provider": "gemini_web",
+    "status": "completed",
+    "stage": "done",
+    "message": "Completed 11 Gem reports via gemini-web-pro",
+    "created_at": "2026-10-03T22:44:54.056579+00:00",
+    "finished_at": "2026-10-03T22:44:56.038470+00:00",
+    "plan": null,
+    "result": {
+      "kind": "gems",
+      "ticker": "GTLB",
+      "company_name": "Gitlab Inc",
+      "job_id": "15db4627-f70d-471a-b2e1-96a7ae38e3c8",
+      "llm_provider": "gemini_web",
+      "model": "gemini-web-pro",
+      "created_at": "2026-10-03T22:45:12.561452+00:00",
+      "goal": "",
+      "gem_reports": [
+        {
+          "id": "fundamental_deep_dive",
+          "name": "Fundamental Deep Dive & Sell-Side Analyst",
+          "short_title": "Fundamental Sell-Side",
+          "icon": "\ud83d\udcca",
+          "tagline": "Wall Street consensus variance, revenue segment models, earnings quality, and DCF triangulation.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Fundamental Deep Dive & Sell-Side Analyst\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/fundamental_deep_dive.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/fundamental_deep_dive.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/fundamental_deep_dive.md",
+          "pdf_bytes_len": 2562,
+          "docx_bytes_len": 36809,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "growth_tech_investor",
+          "name": "High-Growth & Tech Equity Investor",
+          "short_title": "Growth & Tech Investor",
+          "icon": "\ud83d\ude80",
+          "tagline": "TAM/SAM expansion, unit economics, Rule of 40, platform moats, and growth multiples.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# High-Growth & Tech Equity Investor\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/growth_tech_investor.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/growth_tech_investor.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/growth_tech_investor.md",
+          "pdf_bytes_len": 2531,
+          "docx_bytes_len": 36808,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "quality_compounder",
+          "name": "Quality & Value Compounder",
+          "short_title": "Quality Compounder",
+          "icon": "\ud83d\udc8e",
+          "tagline": "ROIC durability, economic moats, capital allocation discipline, and margin of safety.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Quality & Value Compounder\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/quality_compounder.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/quality_compounder.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/quality_compounder.md",
+          "pdf_bytes_len": 2511,
+          "docx_bytes_len": 36804,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "forensic_accounting_bear",
+          "name": "Forensic Accounting & Red-Team Bear Case",
+          "short_title": "Forensic & Red-Team Bear",
+          "icon": "\ud83d\udd0d",
+          "tagline": "Accounting red flags, working capital anomalies, Altman Z-Score, and short-seller thesis.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Forensic Accounting & Red-Team Bear Case\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/forensic_accounting_bear.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/forensic_accounting_bear.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/forensic_accounting_bear.md",
+          "pdf_bytes_len": 2563,
+          "docx_bytes_len": 36812,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "management_catalyst",
+          "name": "Management Governance & Catalyst Engine",
+          "short_title": "Governance & Catalysts",
+          "icon": "\ud83c\udfaf",
+          "tagline": "Executive compensation alignment, insider ownership, operational milestones, and catalyst calendar.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Management Governance & Catalyst Engine\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/management_catalyst.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/management_catalyst.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/management_catalyst.md",
+          "pdf_bytes_len": 2553,
+          "docx_bytes_len": 36809,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "options_flows_execution",
+          "name": "Institutional Flows & Options Execution",
+          "short_title": "Options & Institutional Flows",
+          "icon": "\ud83d\udcc8",
+          "tagline": "13F institutional accumulation, short interest, options volatility skew, and structured trade ideas.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Institutional Flows & Options Execution\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/options_flows_execution.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/options_flows_execution.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/options_flows_execution.md",
+          "pdf_bytes_len": 2542,
+          "docx_bytes_len": 36809,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "competitive_peer_benchmarking",
+          "name": "Industry Structure, Porter's 5 Forces & Peer Benchmarking",
+          "short_title": "Competitive & Peers",
+          "icon": "\u2694\ufe0f",
+          "tagline": "Porter's 5 forces, direct peer matrix, unit economics, market share trends, and economic moat depth.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Industry Structure, Porter's 5 Forces & Peer Benchmarking\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/competitive_peer_benchmarking.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/competitive_peer_benchmarking.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/competitive_peer_benchmarking.md",
+          "pdf_bytes_len": 2624,
+          "docx_bytes_len": 36825,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "macro_geopolitical_cycle",
+          "name": "Macroeconomic, Interest Rates & Geopolitical Strategist",
+          "short_title": "Macro & Geopolitics",
+          "icon": "\ud83c\udf10",
+          "tagline": "Fed interest rate path, business cycle regime, inflation pass-through, FX exposure, and geopolitical supply chain risks.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Macroeconomic, Interest Rates & Geopolitical Strategist\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/macro_geopolitical_cycle.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/macro_geopolitical_cycle.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/macro_geopolitical_cycle.md",
+          "pdf_bytes_len": 2606,
+          "docx_bytes_len": 36821,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "dividend_capital_return",
+          "name": "Dividend Safety & Total Shareholder Yield Specialist",
+          "short_title": "Dividends & Capital Return",
+          "icon": "\ud83d\udcb0",
+          "tagline": "FCF dividend coverage, payout safety score, buyback cannibalization vs SBC dilution, and recession stress tests.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Dividend Safety & Total Shareholder Yield Specialist\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/dividend_capital_return.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/dividend_capital_return.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/dividend_capital_return.md",
+          "pdf_bytes_len": 2595,
+          "docx_bytes_len": 36818,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "technical_quant_momentum",
+          "name": "Technical Analysis & Quantitative Factor Desk",
+          "short_title": "Technicals & Quant Momentum",
+          "icon": "\ud83d\udcc9",
+          "tagline": "Multi-timeframe price action, Volume Profile (POC/VAH/VAL), moving average confluence, and Fama-French factor deciles.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Technical Analysis & Quantitative Factor Desk\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/technical_quant_momentum.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/technical_quant_momentum.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/technical_quant_momentum.md",
+          "pdf_bytes_len": 2573,
+          "docx_bytes_len": 36811,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        },
+        {
+          "id": "regulatory_legal_antitrust",
+          "name": "Regulatory, Legal, Antitrust & ESG Risk Auditor",
+          "short_title": "Regulatory & Legal Auditor",
+          "icon": "\u2696\ufe0f",
+          "tagline": "DOJ/FTC antitrust scrutiny, material litigation, patent cliff defense, labor/union exposure, and compliance audits.",
+          "model": "gemini-web-pro",
+          "report_markdown": "# Regulatory, Legal, Antitrust & ESG Risk Auditor\n\n*Analysis failed: keyword argument repeated: has_text (gemini_web_engine.py, line 312)*",
+          "pdf_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/regulatory_legal_antitrust.pdf",
+          "docx_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/regulatory_legal_antitrust.docx",
+          "md_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/results/regulatory_legal_antitrust.md",
+          "pdf_bytes_len": 2585,
+          "docx_bytes_len": 36819,
+          "error": "keyword argument repeated: has_text (gemini_web_engine.py, line 312)",
+          "status": "failed"
+        }
+      ],
+      "all_zip_url": "/gems/15db4627-f70d-471a-b2e1-96a7ae38e3c8/all-reports.zip",
+      "report_count": 11,
+      "email_status": {
+        "sent": true,
+        "message": "Successfully emailed 11 individual PDF(s) to intelligentinvestorvalue@gmail.com",
+        "recipient": "intelligentinvestorvalue@gmail.com",
+        "pdf_count": 11,
+        "attached_files": [
+          "GTLB_fundamental_deep_dive.pdf",
+          "GTLB_growth_tech_investor.pdf",
+          "GTLB_quality_compounder.pdf",
+          "GTLB_forensic_accounting_bear.pdf",
+          "GTLB_management_catalyst.pdf",
+          "GTLB_options_flows_execution.pdf",
+          "GTLB_competitive_peer_benchmarking.pdf",
+          "GTLB_macro_geopolitical_cycle.pdf",
+          "GTLB_dividend_capital_return.pdf",
+          "GTLB_technical_quant_momentum.pdf",
+          "GTLB_regulatory_legal_antitrust.pdf"
+        ]
+      }
+    },
+    "error": null,
+    "thoughts": [
+      {
+        "ts": "2026-10-03T22:44:56.055425+00:00",
+        "kind": "think",
+        "message": "Initializing multi-Gem research for GTLB across 11 specialized Gem(s) using gemini-web-pro."
+      },
+      {
+        "ts": "2026-10-03T22:45:09.070733+00:00",
+        "kind": "act",
+        "message": "[1/11] Running Fundamental Deep Dive & Sell-Side Analyst (Fundamental Sell-Side) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.227666+00:00",
+        "kind": "act",
+        "message": "[2/11] Running High-Growth & Tech Equity Investor (Growth & Tech Investor) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.357934+00:00",
+        "kind": "act",
+        "message": "[3/11] Running Quality & Value Compounder (Quality Compounder) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.457709+00:00",
+        "kind": "act",
+        "message": "[4/11] Running Forensic Accounting & Red-Team Bear Case (Forensic & Red-Team Bear) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.553851+00:00",
+        "kind": "act",
+        "message": "[5/11] Running Management Governance & Catalyst Engine (Governance & Catalysts) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.664782+00:00",
+        "kind": "act",
+        "message": "[6/11] Running Institutional Flows & Options Execution (Options & Institutional Flows) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.760081+00:00",
+        "kind": "act",
+        "message": "[7/11] Running Industry Structure, Porter's 5 Forces & Peer Benchmarking (Competitive & Peers) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.858257+00:00",
+        "kind": "act",
+        "message": "[8/11] Running Macroeconomic, Interest Rates & Geopolitical Strategist (Macro & Geopolitics) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:09.950708+00:00",
+        "kind": "act",
+        "message": "[9/11] Running Dividend Safety & Total Shareholder Yield Specialist (Dividends & Capital Return) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:10.053916+00:00",
+        "kind": "act",
+        "message": "[10/11] Running Technical Analysis & Quantitative Factor Desk (Technicals & Quant Momentum) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:10.156613+00:00",
+        "kind": "act",
+        "message": "[11/11] Running Regulatory, Legal, Antitrust & ESG Risk Auditor (Regulatory & Legal Auditor) via gemini-web-pro\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:10.313522+00:00",
+        "kind": "act",
+        "message": "Dispatching 11 individual PDF report(s) to intelligentinvestorvalue@gmail.com\u2026"
+      },
+      {
+        "ts": "2026-10-03T22:45:12.523040+00:00",
+        "kind": "think",
+        "message": "Email successfully sent with 11 individual PDF attachment(s) to intelligentinvestorvalue@gmail.com."
+      },
+      {
+        "ts": "2026-10-03T22:45:12.539995+00:00",
+        "kind": "think",
+        "message": "Completed research for 11 Gem(s). Individual PDFs and Word files ready."
+      }
+    ]
+  },
+  "charts": []
+}

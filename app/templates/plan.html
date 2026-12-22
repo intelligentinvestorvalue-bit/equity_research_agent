@@ -23,6 +23,12 @@
       <p id="state" class="status">{{ status }} — drafting plan…</p>
       <p class="fine">Template-driven sections (valuation / deep / income). Review before research runs.</p>
       <div class="bar"><div id="fill" style="width:25%"></div></div>
+      <div class="actions" style="margin-top:0.75rem">
+        <form method="post" action="/jobs/{{ job_id }}/cancel"
+              onsubmit="return confirm('Cancel planning and free Ollama / the LLM?');">
+          <button type="submit" class="btn danger compact">Cancel</button>
+        </form>
+      </div>
     </div>
 
     <form id="plan-form" class="card-form plan-form" method="post" action="/jobs/{{ job_id }}/approve"
@@ -39,11 +45,18 @@
       <input id="pin" name="pin" type="password" inputmode="numeric" />
       {% endif %}
 
-      <button type="submit">Approve &amp; run</button>
+      <div class="actions" style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center">
+        <button type="submit">Approve &amp; run</button>
+        <button type="submit" class="btn danger compact" form="cancel-plan-form"
+                onclick="return confirm('Cancel this plan and free Ollama / the LLM?');">
+          Cancel job
+        </button>
+      </div>
       <p class="fine">Rates are in percent (e.g. 8 = 8%). Uncheck a section to skip it. If you leave defaults, live fundamentals will re-seed growth/margins at run time.</p>
     </form>
+    <form id="cancel-plan-form" method="post" action="/jobs/{{ job_id }}/cancel" hidden></form>
 
-    <p><a class="link" href="/">← Cancel / new</a></p>
+    <p><a class="link" href="/">← New research</a></p>
   </main>
 
   <script>
@@ -151,9 +164,9 @@
         const res = await fetch(`/api/jobs/${jobId}`);
         const data = await res.json();
         stateEl.textContent = `${data.status} · ${data.stage || ""}`;
-        if (data.status === "failed") {
+        if (data.status === "failed" || data.status === "cancelled") {
           stateEl.className = "status warn";
-          stateEl.textContent = data.error || data.message || "Failed";
+          stateEl.textContent = data.error || data.message || data.status;
           return;
         }
         if (data.status === "running" || data.status === "completed") {

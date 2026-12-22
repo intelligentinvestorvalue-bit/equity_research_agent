@@ -175,6 +175,12 @@ def fetch_10k_sections(ticker: str) -> dict[str, Any]:
     item_1a = _extract_section(text, SECTION_PATTERNS["item_1a"], max_chars=50_000)
     item_7 = _extract_section(text, SECTION_PATTERNS["item_7"], max_chars=50_000)
 
+    from src.sec_clean import clean_sec_text
+
+    item_1 = clean_sec_text(item_1 or "") or item_1
+    item_1a = clean_sec_text(item_1a or "") or item_1a
+    item_7 = clean_sec_text(item_7 or "") or item_7
+
     return {
         "ticker": ticker.upper(),
         "meta": meta,
