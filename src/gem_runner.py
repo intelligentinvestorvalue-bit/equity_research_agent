@@ -138,6 +138,27 @@ Please generate your complete, institutional-grade research report now following
     return prompt
 
 
+def _cancellable_sleep(seconds: int) -> None:
+    for _ in range(max(0, seconds)):
+        check_cancelled()
+        time.sleep(1)
+
+
+def _write_reports_zip(job_output_dir: Path, ticker: str, reports: list[dict[str, Any]]) -> None:
+    """Build or refresh the combined ZIP archive for all generated reports."""
+    zip_buffer = io.BytesIO()
+    with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as zf:
+        for r in reports:
+            for ext in ["md", "pdf", "docx"]:
+                fname = f"{ticker}_{r['id']}.{ext}"
+                fpath = job_output_dir / fname
+                if fpath.is_file():
+                    zf.write(fpath, arcname=fname)
+
+    zip_path = job_output_dir / f"{ticker}_all_gem_reports.zip"
+    zip_path.write_bytes(zip_buffer.getvalue())
+
+
 def run_gem_research(
     ticker: str,
     *,
@@ -150,10 +171,15 @@ def run_gem_research(
     progress: ProgressCb | None = None,
     think: ThinkCb | None = None,
     on_partial_result: Callable[[dict[str, Any]], None] | None = None,
+    max_rounds: int = 10,
+    existing_completed_reports: dict[str, dict[str, Any]] | None = None,
+    already_emailed_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     """
-    Executes deep research for each selected Gem.
-    Saves individual markdown, PDF, and Word documents for each Gem, plus a combined ZIP.
+    Executes deep research for each selected Gem using a single reusable browser
+    session per round (fresh isolated tab per Gem). After each round, emails all
+    newly completed PDFs immediately and retries any failed Gems in a brand-new
+    fresh session until all selected Gems are solved (or cancelled / max_rounds).
     """
     progress = progress or _noop_progress
     think = think or _noop_think
@@ -192,32 +218,67 @@ def run_gem_research(
     if not active_gems:
         raise ValueError("No valid Gems selected for research run.")
 
-    think("think", f"Initializing multi-Gem research for {ticker} across {len(active_gems)} specialized Gem(s) using {chosen_model or 'default models'}.")
+    job_output_dir = OUTPUT_DIR / "gems" / job_id
+    job_output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Seed any already-completed reports (when retrying only failed Gems on an existing job)
+    completed_reports: dict[str, dict[str, Any]] = {}
+    for gid, rep in (existing_completed_reports or {}).items():
+        if isinstance(rep, dict) and rep.get("status") == "completed":
+            completed_reports[gid] = dict(rep)
+
+    emailed_gem_ids: set[str] = set(already_emailed_ids or set())
+    pending_gems = [g for g in active_gems if g.id not in completed_reports]
+
+    think(
+        "think",
+        f"Initializing multi-Gem research for {ticker}: {len(pending_gems)} Gem(s) to solve "
+        f"({len(completed_reports)}/{len(active_gems)} already complete) using {chosen_model or 'default models'}.",
+    )
     progress("starting", f"Collecting financial data & SEC filings for {ticker}…")
 
     context = _collect_context_for_gems(ticker, company_name)
     resolved_company = context["company_name"]
     user_prompt = _build_gem_user_prompt(context, goal)
 
-    job_output_dir = OUTPUT_DIR / "gems" / job_id
-    job_output_dir.mkdir(parents=True, exist_ok=True)
-
-    MAX_ATTEMPTS = 3
     attempts: dict[str, int] = {gem.id: 0 for gem in active_gems}
-    completed_reports: dict[str, dict[str, Any]] = {}
-    queue = list(active_gems)
+    last_errors: dict[str, str] = {}
+    last_models: dict[str, str] = {}
+    email_batches_sent = 0
+    total_emailed_files: list[str] = []
+    email_status: dict[str, Any] = {
+        "sent": bool(emailed_gem_ids),
+        "pdf_count": len(emailed_gem_ids),
+        "batches_sent": 0,
+        "emailed_gem_ids": sorted(emailed_gem_ids),
+        "attached_files": [],
+        "recipient": "",
+        "reason": "Pending completion",
+    }
 
-    def _emit_partial() -> None:
+    def _ordered_reports() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        succ = [
+            completed_reports[g.id]
+            for g in active_gems
+            if g.id in completed_reports and completed_reports[g.id]["status"] == "completed"
+        ]
+        fail = [
+            completed_reports[g.id]
+            for g in active_gems
+            if g.id in completed_reports and completed_reports[g.id]["status"] != "completed"
+        ]
+        return succ, fail, succ + fail
+
+    def _resolved_model() -> str:
+        _, _, ordered = _ordered_reports()
+        if ordered and ordered[0].get("model"):
+            return str(ordered[0]["model"])
+        return chosen_model or effective_model_default
+
+    def _emit_partial(current_round: int = 0) -> None:
         if not on_partial_result:
             return
-        succ = [completed_reports[g.id] for g in active_gems if g.id in completed_reports and completed_reports[g.id]["status"] == "completed"]
-        fail = [completed_reports[g.id] for g in active_gems if g.id in completed_reports and completed_reports[g.id]["status"] != "completed"]
-        ordered = succ + fail
-        resolved_m = (
-            ordered[0]["model"]
-            if ordered and ordered[0].get("model")
-            else (chosen_model or effective_model_default)
-        )
+        succ, _, ordered = _ordered_reports()
         try:
             on_partial_result(
                 {
@@ -226,237 +287,340 @@ def run_gem_research(
                     "company_name": resolved_company,
                     "job_id": job_id,
                     "llm_provider": provider,
-                    "model": resolved_m,
+                    "model": _resolved_model(),
                     "goal": goal,
                     "gem_reports": ordered,
                     "all_zip_url": f"/gems/{job_id}/all-reports.zip",
                     "report_count": len(ordered),
                     "completed_count": len(succ),
                     "total_gems": len(active_gems),
+                    "current_round": current_round,
+                    "emailed_gem_ids": sorted(emailed_gem_ids),
+                    "email_status": email_status,
                 }
             )
         except Exception as exc:  # noqa: BLE001
             logger.debug("Partial result callback failed: %s", exc)
 
-    _emit_partial()
+    def _dispatch_newly_completed_emails(round_num: int, newly_completed_ids: list[str], remaining_count: int) -> None:
+        nonlocal email_batches_sent, email_status
+        to_send_reports: list[dict[str, Any]] = []
+        pdf_files_batch: list[tuple[str, bytes]] = []
+        for gid in newly_completed_ids:
+            if gid in emailed_gem_ids:
+                continue
+            rep = completed_reports.get(gid)
+            if not rep or rep.get("status") != "completed":
+                continue
+            p_path = job_output_dir / f"{ticker}_{gid}.pdf"
+            if p_path.is_file():
+                to_send_reports.append(rep)
+                pdf_files_batch.append((f"{ticker}_{gid}.pdf", p_path.read_bytes()))
 
-    while queue:
-        check_cancelled()
-        gem = queue.pop(0)
-        attempts[gem.id] += 1
-        curr_attempt = attempts[gem.id]
+        if not pdf_files_batch:
+            return
 
-        if is_web:
-            effective_model = "gemini-web-pro"
-        elif provider == "ollama":
-            effective_model = "llama3"
-        else:
-            gem_model = gem.default_model if gem.default_model != "gemini-web-pro" else ""
-            effective_model = chosen_model or gem_model or effective_model_default
-
-        attempt_str = f"Attempt {curr_attempt}/{MAX_ATTEMPTS}" if curr_attempt > 1 else "Starting"
-        think("act", f"[{attempt_str}] Running {gem.name} ({gem.short_title}) via {effective_model}…")
-        progress("gem", f"Running {gem.name} ({effective_model}) [{attempt_str}]…")
-
-        report_md = ""
-        error_msg: str | None = None
-        selected_web_model: list[str] = []
-        try:
-            if effective_model == "gemini-web-pro" or provider == "gemini_web":
-                from src.gemini_web_engine import run_gem_on_web
-
-                report_md = run_gem_on_web(
-                    prompt=user_prompt,
-                    system_instruction=gem.system_instruction,
-                    gem_id=gem.id,
-                    gem_name=gem.name,
-                    progress=progress,
-                    think=think,
-                    on_model_selected=lambda lbl: selected_web_model.append(lbl),
-                )
-            else:
-                report_md = generate(
-                    prompt=user_prompt,
-                    provider=provider,
-                    system_instruction=gem.system_instruction,
-                    model=effective_model,
-                )
-        except Exception as exc:  # noqa: BLE001
-            from src.job_control import JobCancelled
-
-            if isinstance(exc, JobCancelled):
-                raise
-            logger.exception("Gem %s failed on attempt %s/%s for %s", gem.id, curr_attempt, MAX_ATTEMPTS, ticker)
-            error_msg = str(exc)
-
-        display_model = (
-            f"gemini-web-pro ({selected_web_model[-1]})"
-            if selected_web_model
-            else effective_model
-        )
-
-        # Check if research succeeded with real substantive content
-        if not error_msg and report_md and len(report_md.strip()) > 500:
-            doc_title = f"{ticker} — {gem.name}"
-            doc_sub = f"Specialized Gem Report · {resolved_company} · {display_model}"
-
-            # 1. Save Markdown
-            md_filename = f"{ticker}_{gem.id}.md"
-            md_path = job_output_dir / md_filename
-            md_path.write_text(report_md, encoding="utf-8")
-
-            # 2. Generate PDF
-            pdf_bytes = b""
-            pdf_filename = f"{ticker}_{gem.id}.pdf"
-            try:
-                pdf_bytes = markdown_to_pdf_bytes(report_md, title=doc_title, subtitle=doc_sub)
-                (job_output_dir / pdf_filename).write_bytes(pdf_bytes)
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("PDF generation failed for %s: %s", gem.id, exc)
-
-            # 3. Generate Word Document
-            docx_bytes = b""
-            docx_filename = f"{ticker}_{gem.id}.docx"
-            try:
-                docx_bytes = markdown_to_docx_bytes(report_md, title=doc_title, subtitle=doc_sub)
-                (job_output_dir / docx_filename).write_bytes(docx_bytes)
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("Word generation failed for %s: %s", gem.id, exc)
-
-            completed_reports[gem.id] = {
-                "id": gem.id,
-                "name": gem.name,
-                "short_title": gem.short_title,
-                "icon": gem.icon,
-                "tagline": gem.tagline,
-                "model": display_model,
-                "report_markdown": report_md,
-                "pdf_url": f"/gems/{job_id}/results/{gem.id}.pdf",
-                "docx_url": f"/gems/{job_id}/results/{gem.id}.docx",
-                "md_url": f"/gems/{job_id}/results/{gem.id}.md",
-                "pdf_bytes_len": len(pdf_bytes),
-                "docx_bytes_len": len(docx_bytes),
-                "error": None,
-                "status": "completed",
-                "attempts": curr_attempt,
-            }
-            think("think", f"[OK] {gem.name} successfully completed on attempt {curr_attempt}/{MAX_ATTEMPTS} via {display_model}.")
-            _emit_partial()
-        else:
-            # Handle failure with retry deferral (cancellable cooldown)
-            if curr_attempt < MAX_ATTEMPTS:
-                queue.append(gem)
-                if queue and queue[0].id != gem.id:
-                    think("think", f"Gem '{gem.name}' encountered an error on attempt {curr_attempt}/{MAX_ATTEMPTS} ({error_msg}). Deferring to retry queue to try another Gem first. Cooling off 20s…")
-                    progress("retrying", f"Deferred {gem.name} to retry queue. Continuing with next Gem…")
-                    cooldown_s = 20
-                else:
-                    think("think", f"Gem '{gem.name}' failed on attempt {curr_attempt}/{MAX_ATTEMPTS} ({error_msg}). Cooling off 35s before retry attempt {curr_attempt + 1}/{MAX_ATTEMPTS}…")
-                    progress("cooling_off", f"Cooling off 35s before retrying {gem.name}…")
-                    cooldown_s = 35
-                for _ in range(cooldown_s):
-                    check_cancelled()
-                    time.sleep(1)
-            else:
-                # All 3 attempts exhausted: record as failed report
-                think("think", f"[FAILED] {gem.name} failed after {MAX_ATTEMPTS} attempts: {error_msg}. Adding failed report to results.")
-                failed_report_md = f"# {gem.name}\n\n*Analysis failed after {MAX_ATTEMPTS} attempts: {error_msg}*"
-                doc_title = f"{ticker} — {gem.name}"
-                doc_sub = f"Specialized Gem Report · {resolved_company} · {display_model}"
-
-                md_filename = f"{ticker}_{gem.id}.md"
-                md_path = job_output_dir / md_filename
-                md_path.write_text(failed_report_md, encoding="utf-8")
-
-                pdf_bytes = b""
-                pdf_filename = f"{ticker}_{gem.id}.pdf"
-                try:
-                    pdf_bytes = markdown_to_pdf_bytes(failed_report_md, title=doc_title, subtitle=doc_sub)
-                    (job_output_dir / pdf_filename).write_bytes(pdf_bytes)
-                except Exception as exc:  # noqa: BLE001
-                    logger.warning("PDF generation failed for %s: %s", gem.id, exc)
-
-                docx_bytes = b""
-                docx_filename = f"{ticker}_{gem.id}.docx"
-                try:
-                    docx_bytes = markdown_to_docx_bytes(failed_report_md, title=doc_title, subtitle=doc_sub)
-                    (job_output_dir / docx_filename).write_bytes(docx_bytes)
-                except Exception as exc:  # noqa: BLE001
-                    logger.warning("Word generation failed for %s: %s", gem.id, exc)
-
-                completed_reports[gem.id] = {
-                    "id": gem.id,
-                    "name": gem.name,
-                    "short_title": gem.short_title,
-                    "icon": gem.icon,
-                    "tagline": gem.tagline,
-                    "model": effective_model,
-                    "report_markdown": failed_report_md,
-                    "pdf_url": f"/gems/{job_id}/results/{gem.id}.pdf",
-                    "docx_url": f"/gems/{job_id}/results/{gem.id}.docx",
-                    "md_url": f"/gems/{job_id}/results/{gem.id}.md",
-                    "pdf_bytes_len": len(pdf_bytes),
-                    "docx_bytes_len": len(docx_bytes),
-                    "error": error_msg,
-                    "status": "failed",
-                    "attempts": curr_attempt,
-                }
-                _emit_partial()
-
-    # Order reports: successful reports first, followed by any failed reports added at the end
-    success_reports = [completed_reports[g.id] for g in active_gems if g.id in completed_reports and completed_reports[g.id]["status"] == "completed"]
-    failed_reports = [completed_reports[g.id] for g in active_gems if g.id in completed_reports and completed_reports[g.id]["status"] != "completed"]
-    gem_reports = success_reports + failed_reports
-
-    # Save the combined ZIP archive containing all generated reports
-    zip_buffer = io.BytesIO()
-    with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as zf:
-        for r in gem_reports:
-            for ext in ["md", "pdf", "docx"]:
-                fname = f"{ticker}_{r['id']}.{ext}"
-                fpath = job_output_dir / fname
-                if fpath.is_file():
-                    zf.write(fpath, arcname=fname)
-
-    zip_bytes = zip_buffer.getvalue()
-    zip_path = job_output_dir / f"{ticker}_all_gem_reports.zip"
-    zip_path.write_bytes(zip_bytes)
-
-    # Dispatch all successful individual PDFs to configured recipient
-    pdf_files_to_email: list[tuple[str, bytes]] = []
-    for r in success_reports:
-        p_path = job_output_dir / f"{ticker}_{r['id']}.pdf"
-        if p_path.is_file():
-            pdf_files_to_email.append((f"{ticker}_{r['id']}.pdf", p_path.read_bytes()))
-
-    resolved_model_label = (
-        gem_reports[0]["model"]
-        if gem_reports and gem_reports[0].get("model")
-        else (chosen_model or effective_model_default)
-    )
-
-    email_status: dict[str, Any] = {
-        "sent": False,
-        "reason": "No completed PDFs to email" if not success_reports else "No PDFs generated",
-    }
-    if pdf_files_to_email:
         from src.email_service import send_gem_pdf_reports
 
-        think("act", f"Dispatching {len(pdf_files_to_email)} individual PDF report(s) to intelligentinvestorvalue@gmail.com…")
-        email_status = send_gem_pdf_reports(
+        solved_total = sum(1 for r in completed_reports.values() if r.get("status") == "completed")
+        if remaining_count > 0:
+            batch_note = f"Round {round_num} · {solved_total}/{len(active_gems)} Solved · Retrying {remaining_count} Fresh"
+        elif email_batches_sent > 0 or round_num > 1:
+            batch_note = f"Final Round {round_num} · All {solved_total}/{len(active_gems)} Solved"
+        else:
+            batch_note = ""
+
+        think(
+            "act",
+            f"Emailing {len(pdf_files_batch)} newly solved PDF report(s) from Round {round_num} "
+            f"({solved_total}/{len(active_gems)} total solved)…",
+        )
+        batch_res = send_gem_pdf_reports(
             ticker=ticker,
             company_name=resolved_company,
             job_id=job_id,
-            gem_reports=success_reports,
-            pdf_files=pdf_files_to_email,
-            model_name=resolved_model_label,
+            gem_reports=to_send_reports,
+            pdf_files=pdf_files_batch,
+            model_name=_resolved_model(),
+            batch_note=batch_note,
         )
-        if email_status.get("sent"):
-            think("think", f"Email successfully sent with {len(pdf_files_to_email)} individual PDF attachment(s) to {email_status.get('recipient')}.")
+        if batch_res.get("sent"):
+            email_batches_sent += 1
+            for rep in to_send_reports:
+                emailed_gem_ids.add(rep["id"])
+            total_emailed_files.extend(batch_res.get("attached_files") or [])
+            email_status = {
+                "sent": True,
+                "recipient": batch_res.get("recipient", ""),
+                "pdf_count": len(emailed_gem_ids),
+                "batches_sent": email_batches_sent,
+                "emailed_gem_ids": sorted(emailed_gem_ids),
+                "attached_files": list(total_emailed_files),
+                "message": (
+                    f"Emailed {len(emailed_gem_ids)}/{len(active_gems)} completed PDF(s) across {email_batches_sent} batch(es)"
+                ),
+            }
+            think(
+                "think",
+                f"Email batch #{email_batches_sent} sent ({len(pdf_files_batch)} new PDF(s); "
+                f"{len(emailed_gem_ids)}/{len(active_gems)} emailed total) to {batch_res.get('recipient')}.",
+            )
         else:
-            think("think", f"Email dispatch note: {email_status.get('message') or email_status.get('reason')}")
+            # Preserve prior sent status if an earlier batch succeeded; otherwise surface failure/config note
+            if not emailed_gem_ids:
+                email_status = dict(batch_res)
+                email_status["emailed_gem_ids"] = []
+                email_status["batches_sent"] = 0
+            else:
+                email_status["last_batch_error"] = batch_res.get("error") or batch_res.get("reason")
+            think("think", f"Email dispatch note: {batch_res.get('message') or batch_res.get('reason')}")
 
-    think("think", f"Completed research for {len(success_reports)}/{len(gem_reports)} Gem(s). Individual PDFs and Word files ready.")
+    _emit_partial(current_round=0)
+
+    round_num = 0
+    max_rounds = max(1, int(max_rounds))
+    auth_error: Exception | None = None
+
+    while pending_gems and round_num < max_rounds:
+        check_cancelled()
+        round_num += 1
+        newly_completed_ids: list[str] = []
+        failed_this_round: list[Any] = []
+
+        think(
+            "act",
+            f"=== Fresh Round {round_num}/{max_rounds}: solving {len(pending_gems)} Gem(s) "
+            f"({len(completed_reports)}/{len(active_gems)} completed so far) ===",
+        )
+        progress(
+            "gem",
+            f"Round {round_num}: running {len(pending_gems)} remaining Gem(s) ({len(completed_reports)}/{len(active_gems)} solved)…",
+        )
+
+        web_session: Any = None
+        try:
+            if is_web or provider == "gemini_web":
+                from src.gemini_web_engine import GeminiWebSession
+
+                think("act", f"Opening fresh single Chrome session for Round {round_num} ({len(pending_gems)} Gem(s))…")
+                web_session = GeminiWebSession(headless=True)
+                web_session.__enter__()
+
+            for idx, gem in enumerate(pending_gems, start=1):
+                check_cancelled()
+                attempts[gem.id] += 1
+                curr_attempt = attempts[gem.id]
+
+                if is_web:
+                    effective_model = "gemini-web-pro"
+                elif provider == "ollama":
+                    effective_model = "llama3"
+                else:
+                    gem_model = gem.default_model if gem.default_model != "gemini-web-pro" else ""
+                    effective_model = chosen_model or gem_model or effective_model_default
+
+                round_tag = f"Round {round_num} · {idx}/{len(pending_gems)}"
+                think("act", f"[{round_tag}] Running {gem.name} ({gem.short_title}) via {effective_model}…")
+                progress("gem", f"[{round_tag}] Running {gem.name}…")
+
+                report_md = ""
+                error_msg: str | None = None
+                selected_web_model: list[str] = []
+                try:
+                    if effective_model == "gemini-web-pro" or provider == "gemini_web":
+                        report_md = web_session.run_gem(
+                            prompt=user_prompt,
+                            system_instruction=gem.system_instruction,
+                            gem_id=gem.id,
+                            gem_name=gem.name,
+                            progress=progress,
+                            think=think,
+                            on_model_selected=lambda lbl: selected_web_model.append(lbl),
+                        )
+                    else:
+                        report_md = generate(
+                            prompt=user_prompt,
+                            provider=provider,
+                            system_instruction=gem.system_instruction,
+                            model=effective_model,
+                        )
+                except Exception as exc:  # noqa: BLE001
+                    from src.job_control import JobCancelled
+                    from src.gemini_web_engine import GeminiWebAuthError
+
+                    if isinstance(exc, JobCancelled):
+                        raise
+                    if isinstance(exc, GeminiWebAuthError):
+                        auth_error = exc
+                        error_msg = str(exc)
+                        last_errors[gem.id] = error_msg
+                        failed_this_round.append(gem)
+                        break
+                    logger.exception("Gem %s failed on Round %s for %s", gem.id, round_num, ticker)
+                    error_msg = str(exc)
+
+                display_model = (
+                    f"gemini-web-pro ({selected_web_model[-1]})"
+                    if selected_web_model
+                    else effective_model
+                )
+                last_models[gem.id] = display_model
+
+                if not error_msg and report_md and len(report_md.strip()) > 500:
+                    doc_title = f"{ticker} — {gem.name}"
+                    doc_sub = f"Specialized Gem Report · {resolved_company} · {display_model}"
+
+                    # 1. Save Markdown
+                    (job_output_dir / f"{ticker}_{gem.id}.md").write_text(report_md, encoding="utf-8")
+
+                    # 2. Generate PDF
+                    pdf_bytes = b""
+                    try:
+                        pdf_bytes = markdown_to_pdf_bytes(report_md, title=doc_title, subtitle=doc_sub)
+                        (job_output_dir / f"{ticker}_{gem.id}.pdf").write_bytes(pdf_bytes)
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("PDF generation failed for %s: %s", gem.id, exc)
+
+                    # 3. Generate Word Document
+                    docx_bytes = b""
+                    try:
+                        docx_bytes = markdown_to_docx_bytes(report_md, title=doc_title, subtitle=doc_sub)
+                        (job_output_dir / f"{ticker}_{gem.id}.docx").write_bytes(docx_bytes)
+                    except Exception as exc:  # noqa: BLE001
+                        logger.warning("Word generation failed for %s: %s", gem.id, exc)
+
+                    completed_reports[gem.id] = {
+                        "id": gem.id,
+                        "name": gem.name,
+                        "short_title": gem.short_title,
+                        "icon": gem.icon,
+                        "tagline": gem.tagline,
+                        "model": display_model,
+                        "report_markdown": report_md,
+                        "pdf_url": f"/gems/{job_id}/results/{gem.id}.pdf",
+                        "docx_url": f"/gems/{job_id}/results/{gem.id}.docx",
+                        "md_url": f"/gems/{job_id}/results/{gem.id}.md",
+                        "pdf_bytes_len": len(pdf_bytes),
+                        "docx_bytes_len": len(docx_bytes),
+                        "error": None,
+                        "status": "completed",
+                        "attempts": curr_attempt,
+                    }
+                    newly_completed_ids.append(gem.id)
+                    think(
+                        "think",
+                        f"[OK] {gem.name} completed in Round {round_num} via {display_model} "
+                        f"({len(completed_reports)}/{len(active_gems)} solved).",
+                    )
+                    _, _, ordered_now = _ordered_reports()
+                    _write_reports_zip(job_output_dir, ticker, ordered_now)
+                    _emit_partial(current_round=round_num)
+                else:
+                    last_errors[gem.id] = error_msg or "Insufficient report content returned."
+                    failed_this_round.append(gem)
+                    think(
+                        "think",
+                        f"Gem '{gem.name}' failed in Round {round_num} ({last_errors[gem.id]}). "
+                        "Will retry in a fresh browser session after this round.",
+                    )
+                    # Brief 5s pause between Gems after an error so we don't hammer Gemini immediately
+                    if idx < len(pending_gems):
+                        _cancellable_sleep(5)
+        finally:
+            if web_session is not None:
+                try:
+                    web_session.close()
+                except Exception:
+                    pass
+                think("act", f"Closed Chrome session cleanly after Round {round_num}.")
+
+        if auth_error is not None:
+            raise auth_error
+
+        # Immediately email all newly solved Gems from this round (no duplicates!)
+        if newly_completed_ids:
+            _dispatch_newly_completed_emails(round_num, newly_completed_ids, len(failed_this_round))
+            _emit_partial(current_round=round_num)
+
+        pending_gems = failed_this_round
+        if not pending_gems:
+            think("think", f"All {len(active_gems)}/{len(active_gems)} Gem(s) solved!")
+            break
+
+        if round_num < max_rounds:
+            cooldown_s = 15 if newly_completed_ids else 30
+            think(
+                "think",
+                f"Round {round_num} complete ({len(completed_reports)}/{len(active_gems)} solved, "
+                f"{len(pending_gems)} remaining). Cooling off {cooldown_s}s before launching fresh Round {round_num + 1}…",
+            )
+            progress(
+                "retrying",
+                f"{len(completed_reports)}/{len(active_gems)} solved · Starting fresh Round {round_num + 1} for {len(pending_gems)} failed Gem(s) in {cooldown_s}s…",
+            )
+            _cancellable_sleep(cooldown_s)
+
+    # Record failure stubs only for any Gems still unsolved after all fresh rounds
+    for gem in pending_gems:
+        err_detail = last_errors.get(gem.id) or "Failed across all fresh retry rounds."
+        disp_m = last_models.get(gem.id) or (chosen_model or effective_model_default)
+        think("think", f"[FAILED] {gem.name} remained unsolved after {round_num} fresh round(s): {err_detail}")
+        failed_report_md = f"# {gem.name}\n\n*Analysis failed after {round_num} fresh round(s): {err_detail}*"
+        doc_title = f"{ticker} — {gem.name}"
+        doc_sub = f"Specialized Gem Report · {resolved_company} · {disp_m}"
+
+        (job_output_dir / f"{ticker}_{gem.id}.md").write_text(failed_report_md, encoding="utf-8")
+
+        pdf_bytes = b""
+        try:
+            pdf_bytes = markdown_to_pdf_bytes(failed_report_md, title=doc_title, subtitle=doc_sub)
+            (job_output_dir / f"{ticker}_{gem.id}.pdf").write_bytes(pdf_bytes)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("PDF generation failed for %s: %s", gem.id, exc)
+
+        docx_bytes = b""
+        try:
+            docx_bytes = markdown_to_docx_bytes(failed_report_md, title=doc_title, subtitle=doc_sub)
+            (job_output_dir / f"{ticker}_{gem.id}.docx").write_bytes(docx_bytes)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Word generation failed for %s: %s", gem.id, exc)
+
+        completed_reports[gem.id] = {
+            "id": gem.id,
+            "name": gem.name,
+            "short_title": gem.short_title,
+            "icon": gem.icon,
+            "tagline": gem.tagline,
+            "model": disp_m,
+            "report_markdown": failed_report_md,
+            "pdf_url": f"/gems/{job_id}/results/{gem.id}.pdf",
+            "docx_url": f"/gems/{job_id}/results/{gem.id}.docx",
+            "md_url": f"/gems/{job_id}/results/{gem.id}.md",
+            "pdf_bytes_len": len(pdf_bytes),
+            "docx_bytes_len": len(docx_bytes),
+            "error": err_detail,
+            "status": "failed",
+            "attempts": attempts.get(gem.id, round_num),
+        }
+
+    success_reports, failed_reports, gem_reports = _ordered_reports()
+    _write_reports_zip(job_output_dir, ticker, gem_reports)
+
+    # Final safeguard: if any completed report wasn't emailed yet, dispatch it now
+    unsent_ids = [r["id"] for r in success_reports if r["id"] not in emailed_gem_ids]
+    if unsent_ids:
+        _dispatch_newly_completed_emails(max(round_num, 1), unsent_ids, len(failed_reports))
+    elif not success_reports:
+        email_status = {
+            "sent": False,
+            "reason": "No completed PDFs to email",
+            "pdf_count": 0,
+            "batches_sent": 0,
+            "emailed_gem_ids": [],
+        }
+
+    resolved_model_label = _resolved_model()
+    think("think", f"Completed research for {len(success_reports)}/{len(gem_reports)} Gem(s) in {round_num} round(s).")
     progress("done", f"Completed {len(success_reports)}/{len(gem_reports)} Gem reports for {ticker}")
 
     now = datetime.now(timezone.utc).isoformat()
@@ -474,5 +638,7 @@ def run_gem_research(
         "report_count": len(gem_reports),
         "completed_count": len(success_reports),
         "total_gems": len(active_gems),
+        "rounds_executed": round_num,
+        "emailed_gem_ids": sorted(emailed_gem_ids),
         "email_status": email_status,
     }

@@ -23,6 +23,7 @@ def send_gem_pdf_reports(
     pdf_files: list[tuple[str, bytes]] | None = None,
     recipient: str | None = None,
     model_name: str = "",
+    batch_note: str = "",
 ) -> dict[str, Any]:
     """
     Sends all generated research Gem reports as individual PDF attachments to the designated recipient.
@@ -64,7 +65,8 @@ def send_gem_pdf_reports(
         }
 
     # Construct Multipart Email
-    subject = f"📊 Equity Research Desk: {ticker} ({resolved_company}) — {len(pdf_files)} Gem Reports [PDF]"
+    note_suffix = f" ({batch_note.strip()})" if batch_note and batch_note.strip() else ""
+    subject = f"📊 Equity Research Desk: {ticker} ({resolved_company}) — {len(pdf_files)} Gem Reports [PDF]{note_suffix}"
 
     msg = MIMEMultipart("mixed")
     msg["Subject"] = subject
@@ -93,7 +95,7 @@ def send_gem_pdf_reports(
     <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: #222; max-width: 680px; margin: 0 auto; padding: 20px;">
         <div style="background: linear-gradient(135deg, #13241b 0%, #1e3a2c 100%); color: #fff; padding: 24px; border-radius: 8px; margin-bottom: 20px;">
             <h1 style="margin: 0 0 6px 0; font-size: 22px; font-weight: 700; color: #6ee7b7;">Institutional Equity Research Desk</h1>
-            <p style="margin: 0; font-size: 15px; color: #d1fae5;">{ticker} — {resolved_company} · {len(pdf_files)} Specialized Gem Reports</p>
+            <p style="margin: 0; font-size: 15px; color: #d1fae5;">{ticker} — {resolved_company} · {len(pdf_files)} Specialized Gem Reports{f' · {batch_note.strip()}' if batch_note and batch_note.strip() else ''}</p>
             {f'<p style="margin: 6px 0 0 0; font-size: 12px; color: #a7f3d0;">Engine: {model_name}</p>' if model_name else ''}
         </div>
 

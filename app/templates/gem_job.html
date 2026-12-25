@@ -22,6 +22,11 @@
         {% if goal %}<p class="fine" style="margin-top: 0.25rem;">Focus: {{ goal }}</p>{% endif %}
       </div>
       <div class="actions">
+        {% if status not in ['queued', 'starting', 'running'] and failed_count %}
+        <form method="post" action="/gems/{{ job_id }}/retry-failed" style="margin: 0; display: inline-block;">
+          <button type="submit" class="btn" title="Retry only failed Gems in a fresh browser session and email newly solved PDFs">🔄 Retry {{ failed_count }} Failed Gem(s)</button>
+        </form>
+        {% endif %}
         {% if status == 'completed' %}
         <form method="post" action="/gems/{{ job_id }}/email" style="margin: 0; display: inline-block;">
           <button type="submit" class="btn secondary" title="Email all individual PDF reports to intelligentinvestorvalue@gmail.com">📧 Email PDFs</button>
@@ -40,7 +45,7 @@
       {% if email_status.sent %}
       <div style="background: rgba(43, 107, 79, 0.2); border: 1px solid #28543d; border-radius: 8px; padding: 0.65rem 1rem; margin-bottom: 1.25rem; font-size: 0.88rem; color: #a5d6b8; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
         <div>
-          <span>✉️ <strong>All {{ email_status.pdf_count }} individual PDF reports emailed to:</strong> <code>{{ email_status.recipient }}</code></span>
+          <span>✉️ <strong>{{ email_status.pdf_count }} completed PDF report(s) emailed to:</strong> <code>{{ email_status.recipient }}</code>{% if email_status.batches_sent and email_status.batches_sent > 1 %} ({{ email_status.batches_sent }} batches){% endif %}</span>
         </div>
         <form method="post" action="/gems/{{ job_id }}/email" style="margin: 0;">
           <button type="submit" class="btn secondary compact" style="font-size: 0.8rem;">Resend Email</button>

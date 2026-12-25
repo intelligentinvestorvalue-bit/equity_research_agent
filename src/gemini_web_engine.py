@@ -553,6 +553,367 @@ def open_login_browser() -> None:
                 pass
 
 
+class GeminiWebAuthError(RuntimeError):
+    """Raised when the Google AI Pro browser profile is not signed in."""
+
+
+def _run_gem_in_context(
+    context: Any,
+    prompt: str,
+    *,
+    system_instruction: str = "",
+    gem_id: str = "",
+    gem_name: str = "",
+    progress: ProgressCb | None = None,
+    think: ThinkCb | None = None,
+    on_model_selected: ModelCb | None = None,
+    timeout_seconds: int = 900,
+) -> str:
+    """Execute one Gem inside a brand-new isolated tab of an existing browser context."""
+    import markdownify
+    from src.job_control import check_cancelled
+
+    check_cancelled()
+    progress = progress or _noop_progress
+    think = think or _noop_think
+
+    mapping = load_web_gem_mappings()
+    target_url = mapping.get(gem_id) or "https://gemini.google.com/app"
+    is_custom_gem_url = "/gem/" in target_url
+
+    page = None
+    try:
+        page = context.new_page()
+        think("act", f"Opening fresh Gemini Web tab ({target_url}) for {gem_name or gem_id}…")
+        progress("browser", f"Opening fresh Gemini Web tab for {gem_name or gem_id}…")
+        page.goto(target_url, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(2500)
+        check_cancelled()
+
+        # Check if login is needed
+        current_url = page.url
+        if "accounts.google.com" in current_url or page.locator("a:has-text('Sign in'), button:has-text('Sign in')").first.is_visible():
+            raise GeminiWebAuthError(
+                "Google AI Pro session not logged in. Please run `python -m scripts.setup_web_gems` once to log in."
+            )
+
+        # Ensure clean fresh conversation canvas when using /app (never overwrite custom /gem/ URLs)
+        if not is_custom_gem_url and "/app/" in page.url:
+            page.goto("https://gemini.google.com/app", wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(2000)
+
+        # 1. Wait for prompt input editor
+        editor = page.locator(
+            "[data-test-id='prompt-input'], .ql-editor, [role='textbox'][contenteditable='true'], [contenteditable='true'], textarea"
+        ).first
+        editor.wait_for(state="visible", timeout=20000)
+
+        # 2. Dynamically inspect the REAL mode picker and keep the strongest unlocked finance/analysis model
+        selected_model_label = _select_best_investment_web_model(page, think)
+        if on_model_selected:
+            try:
+                on_model_selected(selected_model_label)
+            except Exception:
+                pass
+
+        # 3. Construct institutional prompt with rigorous depth directive
+        depth_directive = (
+            "### MANDATORY INSTITUTIONAL RESEARCH DIRECTIVE:\n"
+            "Conduct an exhaustive, rigorous institutional investment analysis (minimum 2,500 words).\n"
+            "Format with clean Markdown ## numbered sections and full Markdown data tables (|---|---|) for all financial metrics, segment breakdowns, valuation scenarios (bear/base/bull), and risk matrices.\n"
+            "Ground your analysis with live web search across latest 10-K, 10-Q, 8-K filings, conference calls, and current market data."
+        )
+
+        using_custom_gem = "/gem/" in page.url
+        if (not using_custom_gem) and system_instruction.strip():
+            full_input = (
+                f"# ANALYTICAL MANDATE & SPECIALIZED PERSONA:\n"
+                f"{system_instruction.strip()}\n\n---\n\n"
+                f"{depth_directive}\n\n---\n\n"
+                f"{prompt.strip()}"
+            )
+        else:
+            full_input = f"{depth_directive}\n\n---\n\n{prompt.strip()}"
+
+        # Snapshot existing response count BEFORE submitting so we only read the new reply
+        initial_resp_count = int(
+            page.evaluate(
+                "() => document.querySelectorAll('[data-test-id=\"model-response\"], model-response, message-content').length"
+            )
+            or 0
+        )
+
+        # 4. Insert prompt cleanly via synthetic paste (prevents garbled multi-line prompts)
+        _insert_prompt_cleanly(page, editor, full_input)
+        check_cancelled()
+
+        # 5. Click Send and verify submission
+        send_btn = page.locator(
+            "[data-test-id='send-button'], button[aria-label*='Send message' i], button[aria-label*='Send' i], button[aria-label*='Submit' i], button.send-button"
+        ).first
+        submitted = False
+        for _ in range(12):
+            try:
+                if send_btn.is_visible() and send_btn.is_enabled():
+                    send_btn.click()
+                    submitted = True
+                    break
+            except Exception:
+                pass
+            page.wait_for_timeout(400)
+
+        if not submitted:
+            editor.press("Enter")
+
+        think(
+            "think",
+            f"Prompt submitted to {gem_name or 'Gemini Web'} via {selected_model_label}. Waiting for generation to complete…",
+        )
+        progress(
+            "generating",
+            f"{selected_model_label} is generating institutional research for {gem_name or gem_id}…",
+        )
+
+        # 6. Poll for generation start, streaming progress, and clean completion
+        extract_fn = _extract_latest_response_js()
+        t0 = time.monotonic()
+        base_max_wait = min(timeout_seconds, 480)
+        hard_max_wait = min(timeout_seconds, 660)
+        last_text_len = 0
+        last_growth_ts = t0
+        stable_ticks = 0
+        final_html = ""
+        final_text = ""
+
+        while True:
+            check_cancelled()
+            time.sleep(2)
+            check_cancelled()
+            now_ts = time.monotonic()
+            elapsed = int(now_ts - t0)
+
+            info = page.evaluate(extract_fn, initial_resp_count)
+            has_stop = bool(info.get("hasStop"))
+            has_actions = bool(info.get("hasActions"))
+            has_new = bool(info.get("hasNewResp"))
+            text_len = int(info.get("textLen") or 0)
+            is_err = bool(info.get("isErr"))
+            snippet = str(info.get("text") or "").strip().replace("\n", " ")[:120]
+
+            if is_err and (has_actions or not has_stop):
+                raise RuntimeError(
+                    f"Google Gemini ({selected_model_label}) returned an error for {gem_name or gem_id}: {info.get('errorText')}"
+                )
+
+            if text_len > 100:
+                progress(
+                    "generating",
+                    f"{selected_model_label} streaming {gem_name or gem_id} ({text_len:,} chars, {elapsed}s elapsed)…",
+                )
+            else:
+                progress(
+                    "generating",
+                    f"{selected_model_label} reasoning & searching web for {gem_name or gem_id} ({elapsed}s elapsed)…",
+                )
+
+            # Track text growth & stabilization (independent of false-positive stop buttons)
+            if text_len > last_text_len:
+                last_text_len = text_len
+                last_growth_ts = now_ts
+                stable_ticks = 0
+            elif has_new and text_len > 0:
+                stable_ticks += 1
+            else:
+                stable_ticks = 0
+
+            idle_since_growth = now_ts - last_growth_ts
+
+            # Completion conditions:
+            # 1. Response actions toolbar appeared inside the new response AND substantive text stabilized (>=2 ticks = 4s)
+            # 2. Stop button is gone AND substantive text (>=400 chars) stabilized (>=2 ticks = 4s) after 10s
+            # 3. Large response (>=1,500 chars) stopped growing for >=24s (protects against stuck stop-button DOM)
+            if has_new and (
+                (has_actions and text_len >= 500 and stable_ticks >= 2)
+                or (not has_stop and text_len >= 400 and stable_ticks >= 2 and elapsed >= 10)
+                or (text_len >= 1500 and idle_since_growth >= 24)
+            ):
+                final_html = str(info.get("html") or "")
+                final_text = str(info.get("text") or "")
+                think(
+                    "think",
+                    f"[DONE] {selected_model_label} finished in {elapsed}s with {len(final_text):,} characters.",
+                )
+                break
+
+            # Short finished response (only after 20s so initial thinking transitions aren't cut short)
+            if has_new and has_actions and not has_stop and 0 < text_len < 500 and stable_ticks >= 4 and elapsed >= 20:
+                final_html = str(info.get("html") or "")
+                final_text = str(info.get("text") or "")
+                break
+
+            # Stall guard:
+            # - If Stop button is NOT showing (not generating) and <150 chars for >=90s -> fail fast
+            # - If Stop button IS showing (active Neon deep thinking), allow up to 360s before declaring stall
+            if text_len < 150 and (
+                (not has_stop and elapsed >= 90)
+                or (has_stop and elapsed >= 360 and idle_since_growth >= 300)
+            ):
+                raise RuntimeError(
+                    f"Gemini Web ({selected_model_label}) stalled for {elapsed}s with {text_len} chars "
+                    f"(stop={has_stop}, preview={snippet!r}) for {gem_name or gem_id}."
+                )
+
+            # Respect base_max_wait unless actively streaming new text (up to hard_max_wait)
+            if elapsed >= hard_max_wait or (elapsed >= base_max_wait and idle_since_growth >= 20):
+                final_html = str(info.get("html") or "")
+                final_text = str(info.get("text") or "")
+                break
+
+        # Final extraction pass if loop ended by timeout with partial content
+        if not final_html and not final_text:
+            info = page.evaluate(extract_fn, initial_resp_count)
+            final_html = str(info.get("html") or "")
+            final_text = str(info.get("text") or "")
+
+        report_md = ""
+        if final_html:
+            try:
+                report_md = markdownify.markdownify(final_html, heading_style="ATX", autolinks=True).strip()
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("markdownify failed (%s); falling back to raw text", exc)
+                report_md = final_text.strip()
+        else:
+            report_md = final_text.strip()
+
+        # Validate against known Gemini error strings
+        for phrase in _GEMINI_ERROR_PHRASES:
+            if phrase in report_md and len(report_md) < 800:
+                raise RuntimeError(
+                    f"Gemini Web ({selected_model_label}) returned an error instead of research for {gem_name or gem_id}: '{report_md[:160]}'"
+                )
+
+        if not report_md or len(report_md) < 800:
+            preview = report_md.replace("\n", " ")[:120]
+            raise RuntimeError(
+                f"Gemini Web ({selected_model_label}) did not return a valid report for {gem_name or gem_id} "
+                f"(extracted only {len(report_md)} chars, preview={preview!r})."
+            )
+
+        think(
+            "think",
+            f"Successfully extracted institutional report ({len(report_md):,} chars) via {selected_model_label} for {gem_name or gem_id}.",
+        )
+        return report_md
+    finally:
+        if page:
+            try:
+                page.close()
+            except Exception:
+                pass
+
+
+class GeminiWebSession:
+    """Reusable single Chrome browser session across multiple Gems.
+
+    Each Gem still runs in its own freshly opened and closed /app tab (isolated
+    conversation with zero context bleed), avoiding repeated Chrome cold starts.
+    Calling reset() or exiting the context manager closes Chrome cleanly for a fresh round.
+    """
+
+    def __init__(self, *, headless: bool = True) -> None:
+        self.headless = headless
+        self._pw_cm: Any = None
+        self._pw: Any = None
+        self._context: Any = None
+
+    def _launch(self) -> Any:
+        from playwright.sync_api import sync_playwright
+
+        GEMINI_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+        self._pw_cm = sync_playwright()
+        self._pw = self._pw_cm.__enter__()
+        launch_kwargs: dict[str, Any] = {
+            "user_data_dir": str(GEMINI_PROFILE_DIR),
+            "headless": self.headless,
+            "viewport": {"width": 1366, "height": 860},
+            "args": [
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+            ],
+        }
+        try:
+            self._context = self._pw.chromium.launch_persistent_context(
+                channel="chrome",
+                **launch_kwargs,
+            )
+        except Exception:
+            self._context = self._pw.chromium.launch_persistent_context(
+                **launch_kwargs,
+            )
+        return self._context
+
+    def __enter__(self) -> GeminiWebSession:
+        self._launch()
+        return self
+
+    def close(self) -> None:
+        if self._context is not None:
+            try:
+                self._context.close()
+            except Exception:
+                pass
+            self._context = None
+        if self._pw_cm is not None:
+            try:
+                self._pw_cm.__exit__(None, None, None)
+            except Exception:
+                pass
+            self._pw_cm = None
+            self._pw = None
+
+    def reset(self) -> None:
+        """Close and relaunch a completely fresh Chrome session."""
+        self.close()
+        self._launch()
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    def run_gem(
+        self,
+        prompt: str,
+        *,
+        system_instruction: str = "",
+        gem_id: str = "",
+        gem_name: str = "",
+        progress: ProgressCb | None = None,
+        think: ThinkCb | None = None,
+        on_model_selected: ModelCb | None = None,
+        timeout_seconds: int = 900,
+    ) -> str:
+        if self._context is None:
+            self._launch()
+        try:
+            return _run_gem_in_context(
+                self._context,
+                prompt,
+                system_instruction=system_instruction,
+                gem_id=gem_id,
+                gem_name=gem_name,
+                progress=progress,
+                think=think,
+                on_model_selected=on_model_selected,
+                timeout_seconds=timeout_seconds,
+            )
+        except Exception as exc:
+            # If the browser crashed or was closed unexpectedly, recycle cleanly for the next Gem
+            msg = str(exc).lower()
+            if any(k in msg for k in ("target closed", "browser has been closed", "context closed")):
+                logger.warning("Gemini Web browser context disconnected; recycling session cleanly.")
+                self.close()
+            raise
+
+
 def run_gem_on_web(
     prompt: str,
     *,
@@ -570,268 +931,14 @@ def run_gem_on_web(
     Dynamically selects the best unlocked reasoning/analysis model in Gemini Web
     for institutional investment analysis, extracts the full Markdown output, and returns it.
     """
-    from playwright.sync_api import sync_playwright
-    import markdownify
-    from src.job_control import check_cancelled
-
-    check_cancelled()
-    progress = progress or _noop_progress
-    think = think or _noop_think
-
-    GEMINI_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
-    mapping = load_web_gem_mappings()
-    target_url = mapping.get(gem_id) or "https://gemini.google.com/app"
-    is_custom_gem_url = "/gem/" in target_url
-
-    think("act", f"Launching Gemini Web browser automation for {gem_name or gem_id}…")
-    progress("browser", f"Opening Gemini Web session for {gem_name or gem_id}…")
-
-    with sync_playwright() as p:
-        launch_kwargs: dict[str, Any] = {
-            "user_data_dir": str(GEMINI_PROFILE_DIR),
-            "headless": headless,
-            "viewport": {"width": 1366, "height": 860},
-            "args": [
-                "--disable-blink-features=AutomationControlled",
-                "--no-sandbox",
-            ],
-        }
-
-        try:
-            context = p.chromium.launch_persistent_context(
-                channel="chrome",
-                **launch_kwargs,
-            )
-        except Exception:
-            context = p.chromium.launch_persistent_context(
-                **launch_kwargs,
-            )
-
-        page = None
-        try:
-            page = context.new_page()
-            think("act", f"Navigating to {target_url}…")
-            page.goto(target_url, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(3000)
-            check_cancelled()
-
-            # Check if login is needed
-            current_url = page.url
-            if "accounts.google.com" in current_url or page.locator("a:has-text('Sign in'), button:has-text('Sign in')").first.is_visible():
-                raise RuntimeError(
-                    "Google AI Pro session not logged in. Please run `python -m scripts.setup_web_gems` once to log in."
-                )
-
-            # Ensure clean fresh conversation canvas when using /app (never overwrite custom /gem/ URLs)
-            if not is_custom_gem_url and "/app/" in page.url:
-                page.goto("https://gemini.google.com/app", wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_timeout(2500)
-
-            # 1. Wait for prompt input editor
-            editor = page.locator(
-                "[data-test-id='prompt-input'], .ql-editor, [role='textbox'][contenteditable='true'], [contenteditable='true'], textarea"
-            ).first
-            editor.wait_for(state="visible", timeout=20000)
-
-            # 2. Dynamically inspect the REAL mode picker and choose the best unlocked investment-analysis model
-            selected_model_label = _select_best_investment_web_model(page, think)
-            if on_model_selected:
-                try:
-                    on_model_selected(selected_model_label)
-                except Exception:
-                    pass
-
-            # 3. Construct institutional prompt with rigorous depth directive
-            depth_directive = (
-                "### MANDATORY INSTITUTIONAL RESEARCH DIRECTIVE:\n"
-                "Conduct an exhaustive, rigorous institutional investment analysis (minimum 2,500 words).\n"
-                "Format with clean Markdown ## numbered sections and full Markdown data tables (|---|---|) for all financial metrics, segment breakdowns, valuation scenarios (bear/base/bull), and risk matrices.\n"
-                "Ground your analysis with live web search across latest 10-K, 10-Q, 8-K filings, conference calls, and current market data."
-            )
-
-            using_custom_gem = "/gem/" in page.url
-            if (not using_custom_gem) and system_instruction.strip():
-                full_input = (
-                    f"# ANALYTICAL MANDATE & SPECIALIZED PERSONA:\n"
-                    f"{system_instruction.strip()}\n\n---\n\n"
-                    f"{depth_directive}\n\n---\n\n"
-                    f"{prompt.strip()}"
-                )
-            else:
-                full_input = f"{depth_directive}\n\n---\n\n{prompt.strip()}"
-
-            # Snapshot existing response count BEFORE submitting so we only read the new reply
-            initial_resp_count = int(
-                page.evaluate(
-                    "() => document.querySelectorAll('[data-test-id=\"model-response\"], model-response, message-content').length"
-                )
-                or 0
-            )
-
-            # 4. Insert prompt cleanly via synthetic paste (prevents garbled multi-line prompts)
-            _insert_prompt_cleanly(page, editor, full_input)
-            check_cancelled()
-
-            # 5. Click Send and verify submission
-            send_btn = page.locator(
-                "[data-test-id='send-button'], button[aria-label*='Send message' i], button[aria-label*='Send' i], button[aria-label*='Submit' i], button.send-button"
-            ).first
-            submitted = False
-            for _ in range(12):
-                try:
-                    if send_btn.is_visible() and send_btn.is_enabled():
-                        send_btn.click()
-                        submitted = True
-                        break
-                except Exception:
-                    pass
-                page.wait_for_timeout(400)
-
-            if not submitted:
-                editor.press("Enter")
-
-            think(
-                "think",
-                f"Prompt submitted to {gem_name or 'Gemini Web'} via {selected_model_label}. Waiting for generation to complete…",
-            )
-            progress(
-                "generating",
-                f"{selected_model_label} is generating institutional research for {gem_name or gem_id}…",
-            )
-
-            # 6. Poll for generation start, streaming progress, and clean completion
-            extract_fn = _extract_latest_response_js()
-            t0 = time.monotonic()
-            base_max_wait = min(timeout_seconds, 420)
-            hard_max_wait = min(timeout_seconds, 600)
-            last_text_len = 0
-            last_growth_ts = t0
-            stable_ticks = 0
-            final_html = ""
-            final_text = ""
-
-            while True:
-                check_cancelled()
-                time.sleep(2)
-                check_cancelled()
-                now_ts = time.monotonic()
-                elapsed = int(now_ts - t0)
-
-                info = page.evaluate(extract_fn, initial_resp_count)
-                has_stop = bool(info.get("hasStop"))
-                has_actions = bool(info.get("hasActions"))
-                has_new = bool(info.get("hasNewResp"))
-                text_len = int(info.get("textLen") or 0)
-                is_err = bool(info.get("isErr"))
-
-                if is_err and (has_actions or not has_stop):
-                    raise RuntimeError(
-                        f"Google Gemini ({selected_model_label}) returned an error for {gem_name or gem_id}: {info.get('errorText')}"
-                    )
-
-                if text_len > 100:
-                    progress(
-                        "generating",
-                        f"{selected_model_label} streaming {gem_name or gem_id} ({text_len:,} chars, {elapsed}s elapsed)…",
-                    )
-                else:
-                    progress(
-                        "generating",
-                        f"{selected_model_label} reasoning & searching web for {gem_name or gem_id} ({elapsed}s elapsed)…",
-                    )
-
-                # Track text growth & stabilization (independent of false-positive stop buttons)
-                if text_len > last_text_len:
-                    last_text_len = text_len
-                    last_growth_ts = now_ts
-                    stable_ticks = 0
-                elif has_new and text_len > 0:
-                    stable_ticks += 1
-                else:
-                    stable_ticks = 0
-
-                idle_since_growth = now_ts - last_growth_ts
-
-                # Completion conditions:
-                # 1. Response actions toolbar appeared inside the new response AND substantive text stabilized (>=2 ticks = 4s)
-                # 2. Stop button is gone AND substantive text (>=400 chars) stabilized (>=2 ticks = 4s) after 10s
-                # 3. Large response (>=1,500 chars) stopped growing for >=24s (protects against stuck stop-button DOM)
-                if has_new and (
-                    (has_actions and text_len >= 500 and stable_ticks >= 2)
-                    or (not has_stop and text_len >= 400 and stable_ticks >= 2 and elapsed >= 10)
-                    or (text_len >= 1500 and idle_since_growth >= 24)
-                ):
-                    final_html = str(info.get("html") or "")
-                    final_text = str(info.get("text") or "")
-                    think(
-                        "think",
-                        f"[DONE] {selected_model_label} finished in {elapsed}s with {len(final_text):,} characters.",
-                    )
-                    break
-
-                # Short finished response (only after 20s so initial thinking transitions aren't cut short)
-                if has_new and has_actions and not has_stop and 0 < text_len < 500 and stable_ticks >= 4 and elapsed >= 20:
-                    final_html = str(info.get("html") or "")
-                    final_text = str(info.get("text") or "")
-                    break
-
-                # Fast-stall guard: don't burn 10 minutes on a hung/rate-limited tab producing <150 chars
-                if text_len < 150 and (
-                    (not has_stop and elapsed >= 120)
-                    or (elapsed >= 210 and idle_since_growth >= 180)
-                ):
-                    raise RuntimeError(
-                        f"Gemini Web ({selected_model_label}) stalled for {elapsed}s with only {text_len} chars for {gem_name or gem_id}."
-                    )
-
-                # Respect base_max_wait unless actively streaming new text (up to hard_max_wait)
-                if elapsed >= hard_max_wait or (elapsed >= base_max_wait and idle_since_growth >= 20):
-                    final_html = str(info.get("html") or "")
-                    final_text = str(info.get("text") or "")
-                    break
-
-            # Final extraction pass if loop ended by timeout with partial content
-            if not final_html and not final_text:
-                info = page.evaluate(extract_fn, initial_resp_count)
-                final_html = str(info.get("html") or "")
-                final_text = str(info.get("text") or "")
-
-            report_md = ""
-            if final_html:
-                try:
-                    report_md = markdownify.markdownify(final_html, heading_style="ATX", autolinks=True).strip()
-                except Exception as exc:  # noqa: BLE001
-                    logger.warning("markdownify failed (%s); falling back to raw text", exc)
-                    report_md = final_text.strip()
-            else:
-                report_md = final_text.strip()
-
-            # Validate against known Gemini error strings
-            for phrase in _GEMINI_ERROR_PHRASES:
-                if phrase in report_md and len(report_md) < 800:
-                    raise RuntimeError(
-                        f"Gemini Web ({selected_model_label}) returned an error instead of research for {gem_name or gem_id}: '{report_md[:160]}'"
-                    )
-
-            if not report_md or len(report_md) < 800:
-                raise RuntimeError(
-                    f"Gemini Web ({selected_model_label}) did not return a valid report for {gem_name or gem_id} "
-                    f"(extracted only {len(report_md)} chars)."
-                )
-
-            think(
-                "think",
-                f"Successfully extracted institutional report ({len(report_md):,} chars) via {selected_model_label} for {gem_name or gem_id}.",
-            )
-            return report_md
-
-        finally:
-            if page:
-                try:
-                    page.close()
-                except Exception:
-                    pass
-            try:
-                context.close()
-            except Exception:
-                pass
+    with GeminiWebSession(headless=headless) as session:
+        return session.run_gem(
+            prompt,
+            system_instruction=system_instruction,
+            gem_id=gem_id,
+            gem_name=gem_name,
+            progress=progress,
+            think=think,
+            on_model_selected=on_model_selected,
+            timeout_seconds=timeout_seconds,
+        )

@@ -1826,7 +1826,9 @@ async def gem_job_page(request: Request, job_id: str) -> Any:
     chosen_model = res.get("model") or (gem_reports[0].get("model") if gem_reports else "")
     email_status = res.get("email_status") or {}
     completed_count = int(res.get("completed_count") or sum(1 for r in gem_reports if r.get("status") == "completed"))
+    failed_count = sum(1 for r in gem_reports if r.get("status") != "completed")
     total_gems = int(res.get("total_gems") or len(gem_reports) or 0)
+    current_round = int(res.get("current_round") or res.get("rounds_executed") or 0)
 
     return templates.TemplateResponse(
         request,
@@ -1844,12 +1846,111 @@ async def gem_job_page(request: Request, job_id: str) -> Any:
             "created_at": job.created_at,
             "gem_reports": gem_reports,
             "completed_count": completed_count,
+            "failed_count": failed_count,
             "total_gems": total_gems,
+            "current_round": current_round,
             "email_status": email_status,
             "recipient_email": settings.report_recipient_email,
             "active_nav": "gems",
         },
     )
+
+
+@app.post("/gems/{job_id}/retry-failed")
+async def retry_failed_gems(job_id: str) -> RedirectResponse:
+    """Retry only failed Gems on an existing job in a brand-new fresh session, emailing newly solved PDFs."""
+    job = job_store.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Gem job not found")
+    if job.status in {"running", "starting", "queued"}:
+        return RedirectResponse(url=f"/gems/{job_id}", status_code=303)
+
+    res = job.result or {}
+    gem_reports = res.get("gem_reports") or []
+    existing_completed = {
+        r["id"]: r for r in gem_reports if isinstance(r, dict) and r.get("status") == "completed"
+    }
+    all_ids = [r["id"] for r in gem_reports if isinstance(r, dict) and r.get("id")]
+    failed_ids = [gid for gid in all_ids if gid not in existing_completed]
+    if not failed_ids:
+        return RedirectResponse(url=f"/gems/{job_id}", status_code=303)
+
+    already_emailed = set(res.get("emailed_gem_ids") or [])
+    if not already_emailed and (res.get("email_status") or {}).get("sent"):
+        already_emailed = set(existing_completed.keys())
+
+    provider = job.llm_provider or "gemini_web"
+    chosen_model = "gemini-web-pro" if provider == "gemini_web" else (res.get("model") or "")
+    company_name = res.get("company_name") or ""
+    ticker = job.ticker
+    goal = job.goal or ""
+
+    job_store.update(
+        job.id,
+        status="running",
+        stage="retrying",
+        message=f"Retrying {len(failed_ids)} failed Gem(s) in a fresh session…",
+        error=None,
+    )
+
+    def _retry_worker():
+        from src.gem_runner import run_gem_research
+        from src.job_control import JobCancelled, bind_job, unbind_job
+
+        token = bind_job(job.id)
+        try:
+            result = run_gem_research(
+                ticker=ticker,
+                company_name=company_name,
+                selected_gem_ids=all_ids,
+                goal=goal,
+                job_id=job.id,
+                llm_provider=provider,
+                model=chosen_model,
+                progress=lambda stage, msg: job_store.update(job.id, stage=stage, message=msg),
+                think=lambda kind, msg: job_store.append_thought(job.id, kind, msg),
+                on_partial_result=lambda partial: job_store.update(job.id, result=partial),
+                existing_completed_reports=existing_completed,
+                already_emailed_ids=already_emailed,
+            )
+            now = datetime.now(timezone.utc).isoformat()
+            final_model = result.get("model") or chosen_model
+            job_store.update(
+                job.id,
+                status="completed",
+                stage="done",
+                message=f"Completed {result.get('completed_count', 0)}/{result.get('report_count', 0)} Gem reports via {final_model}",
+                finished_at=now,
+                result=result,
+            )
+            _export_job_sync(job.id)
+        except JobCancelled:
+            now = datetime.now(timezone.utc).isoformat()
+            job_store.update(
+                job.id,
+                status="cancelled",
+                stage="cancelled",
+                message="Gem retry cancelled by user.",
+                finished_at=now,
+            )
+            _export_job_sync(job.id)
+        except Exception as exc:  # noqa: BLE001
+            now = datetime.now(timezone.utc).isoformat()
+            logger.exception("Gem retry worker failed for %s", job.id)
+            job_store.update(
+                job.id,
+                status="failed",
+                stage="error",
+                message=str(exc),
+                error=str(exc),
+                finished_at=now,
+            )
+            _export_job_sync(job.id)
+        finally:
+            unbind_job(token, job.id)
+
+    threading.Thread(target=_retry_worker, daemon=True).start()
+    return RedirectResponse(url=f"/gems/{job_id}", status_code=303)
 
 
 @app.post("/gems/{job_id}/email")
@@ -1947,12 +2048,12 @@ async def gem_result_md(job_id: str, gem_id: str) -> str:
 @app.get("/gems/{job_id}/all-reports.zip")
 async def gem_all_reports_zip(job_id: str) -> Response:
     job = job_store.get(job_id)
-    if not job or job.status != "completed":
-        raise HTTPException(status_code=404, detail="Job report not ready")
+    if not job:
+        raise HTTPException(status_code=404, detail="Job report not found")
 
     zip_file = OUTPUT_DIR / "gems" / job_id / f"{job.ticker}_all_gem_reports.zip"
     if not zip_file.is_file():
-        raise HTTPException(status_code=404, detail="ZIP package not found")
+        raise HTTPException(status_code=404, detail="ZIP package not ready yet")
 
     data = zip_file.read_bytes()
     filename = f"{job.ticker}_all_gem_reports.zip"

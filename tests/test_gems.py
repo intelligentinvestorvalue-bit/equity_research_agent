@@ -434,5 +434,98 @@ def test_generate_google_auto_fallback_on_quota_or_retired_model(monkeypatch) ->
     assert attempted == ["gemini-4-neon", "gemini-3.8-flash"]
 
 
+def test_fresh_round_single_session_and_incremental_email(tmp_path, monkeypatch) -> None:
+    """Verify single browser session per round, incremental email of solved Gems, and fresh retries until all solved."""
+    monkeypatch.setattr("src.gem_runner.OUTPUT_DIR", tmp_path)
+    monkeypatch.setattr("src.gem_runner._cancellable_sleep", lambda s: None)
+
+    long_report = ("# Institutional Analysis\n\n## Valuation & Financials\n" + ("Detailed financial model and metrics. " * 30))
+
+    session_launches = 0
+    session_closes = 0
+    gem_calls: list[tuple[int, str]] = []
+    emailed_batches: list[list[str]] = []
+
+    class FakeWebSession:
+        def __init__(self, headless: bool = True):
+            self.session_num = 0
+
+        def __enter__(self):
+            nonlocal session_launches
+            session_launches += 1
+            self.session_num = session_launches
+            return self
+
+        def close(self):
+            nonlocal session_closes
+            session_closes += 1
+
+        def __exit__(self, *args):
+            self.close()
+
+        def run_gem(self, prompt, *, system_instruction="", gem_id="", gem_name="", progress=None, think=None, on_model_selected=None, timeout_seconds=900):
+            gem_calls.append((self.session_num, gem_id))
+            if on_model_selected:
+                on_model_selected("Deeper analysis · Neon")
+            # Round 1: first gem succeeds, second gem fails transiently
+            if self.session_num == 1 and gem_id == "forensic_accounting_bear":
+                raise RuntimeError("Transient Gemini error")
+            return long_report
+
+    def fake_send_email(*, ticker, company_name="", job_id="", gem_reports=None, pdf_files=None, recipient=None, model_name="", batch_note=""):
+        names = [f[0] for f in (pdf_files or [])]
+        emailed_batches.append(names)
+        return {
+            "sent": True,
+            "recipient": "intelligentinvestorvalue@gmail.com",
+            "pdf_count": len(names),
+            "attached_files": names,
+        }
+
+    with patch("src.gemini_web_engine.GeminiWebSession", FakeWebSession), \
+         patch("src.email_service.send_gem_pdf_reports", side_effect=fake_send_email), \
+         patch("src.gem_runner.markdown_to_pdf_bytes", return_value=b"%PDF-1.4 mock"), \
+         patch("src.gem_runner.markdown_to_docx_bytes", return_value=b"PK\x03\x04mock"), \
+         patch("src.gem_runner._collect_context_for_gems", return_value={
+             "ticker": "GOOG",
+             "company_name": "Alphabet Inc.",
+             "fundamentals": {"price": 195.0, "revenue": 3.5e11},
+             "sec_business": "Search, Cloud, YouTube.",
+             "sec_risks": "Antitrust.",
+             "valuation_summary": "DCF $220",
+         }):
+
+        result = run_gem_research(
+            ticker="GOOG",
+            company_name="Alphabet Inc.",
+            selected_gem_ids=["fundamental_deep_dive", "forensic_accounting_bear"],
+            goal="Test fresh rounds",
+            job_id="test_fresh_round_job",
+            llm_provider="gemini_web",
+            model="gemini-web-pro",
+            max_rounds=5,
+        )
+
+    # 1. Exactly 2 fresh browser sessions launched (1 per round), NOT 3 (one per gem attempt)
+    assert session_launches == 2
+    assert session_closes == 2
+    # Round 1 ran both gems in session 1; Round 2 ran ONLY the failed gem in fresh session 2
+    assert gem_calls == [(1, "fundamental_deep_dive"), (1, "forensic_accounting_bear"), (2, "forensic_accounting_bear")]
+
+    # 2. Email batch 1 sent ONLY the solved gem from Round 1; batch 2 sent ONLY the newly solved gem from Round 2
+    assert emailed_batches == [
+        ["GOOG_fundamental_deep_dive.pdf"],
+        ["GOOG_forensic_accounting_bear.pdf"],
+    ]
+
+    # 3. Final result has all 2/2 solved with best model preserved
+    assert result["completed_count"] == 2
+    assert result["rounds_executed"] == 2
+    assert result["email_status"]["batches_sent"] == 2
+    assert result["email_status"]["pdf_count"] == 2
+    assert "Deeper analysis · Neon" in result["model"]
+
+
+
 
 
