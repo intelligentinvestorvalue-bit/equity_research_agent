@@ -52,9 +52,11 @@ _LOCKED_OR_UPSELL_TOKENS = (
 
 _GEMINI_ERROR_PHRASES = (
     "I encountered an error doing what you asked",
+    "I seem to be encountering an error",
     "Sorry, something went wrong",
     "I'm having a hard time fulfilling your request",
     "Something went wrong and I couldn't",
+    "Can't reach Gemini",
     "You've reached your limit",
 )
 
@@ -405,9 +407,11 @@ def _extract_latest_response_js() -> str:
     return r"""(initialCount) => {
         const errorPhrases = [
             "I encountered an error doing what you asked",
+            "I seem to be encountering an error",
             "Sorry, something went wrong",
             "I'm having a hard time fulfilling your request",
             "Something went wrong and I couldn't",
+            "Can't reach Gemini",
             "You've reached your limit"
         ];
 
